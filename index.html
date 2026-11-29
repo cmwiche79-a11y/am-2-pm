@@ -16,6 +16,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --green: #10b981;
+      --green-soft: #ecfdf5;
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --red: #dc2626;
@@ -270,6 +271,37 @@
       white-space: nowrap;
     }
 
+    /* First-Thing Callbacks Box */
+    .callback-box {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--royal-border);
+      border-left: 4px solid var(--royal);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .callback-box.show { display: block; }
+    .callback-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .callback-box-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--royal);
+    }
+    .callback-box-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     /* 4 Quick Action Tiles */
     .quick-grid {
       display: grid;
@@ -368,6 +400,10 @@
       transition: opacity 0.2s ease;
     }
     .task-card.done { opacity: 0.62; }
+    .task-card.callback-card {
+      border-color: var(--royal-border);
+      background: #fafcff;
+    }
     .task-top-row {
       display: flex;
       align-items: center;
@@ -429,6 +465,24 @@
       font-weight: 700;
       font-size: 0.68rem;
     }
+    .val-tag {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.66rem;
+    }
+    .val-firm { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
+    .val-career { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
+    .val-bounded { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+    .cb-tag {
+      background: var(--royal);
+      color: var(--white);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.66rem;
+    }
+
     .due-tag {
       padding: 2px 7px;
       border-radius: 999px;
@@ -946,6 +1000,7 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -1012,6 +1067,15 @@
           <div class="bringup-banner-sub" id="bringupBannerSub">Tap to review your Matter &amp; Bring-Up Register</div>
         </div>
         <div class="bringup-banner-cta">Review &rarr;</div>
+      </div>
+
+      <!-- First-Thing Morning Callbacks Queue -->
+      <div class="callback-box" id="homeCallbackBox">
+        <div class="callback-box-head">
+          <span class="callback-box-title">First-Thing Callbacks / Outreach</span>
+          <span class="callback-box-sub">Initiate first on your terms</span>
+        </div>
+        <div id="homeCallbackList" class="task-list"></div>
       </div>
 
       <!-- 4 Quick Action Tiles -->
@@ -1098,6 +1162,11 @@
         <div class="big-stat-sub" id="amPmRatioText">0 AM Shift  /  0 PM Shift</div>
         <div class="bar-chart" id="weeklyBarChart"></div>
       </div>
+
+      <div class="sec-head">
+        <span class="sec-title">Time Allocation (Value Tiers)</span>
+      </div>
+      <div class="white-card" id="valueBreakdown"></div>
 
       <div class="sec-head">
         <span class="sec-title">Category Breakdown</span>
@@ -1213,8 +1282,21 @@
     <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
-        <div class="sheet-title">New Task or Action</div>
-        <input id="taskInput" type="text" placeholder="e.g., Draft Affidavit, Registry Filing, Gym, Study..." oninput="recomputeAutoShift()" />
+        <div class="sheet-title">New Task or Callback</div>
+        <input id="taskInput" type="text" placeholder="e.g., Draft Affidavit, Monday callback to..., Study..." oninput="recomputeAutoShift()" />
+
+        <div class="chip-label">Value &amp; Time Boundary</div>
+        <div class="chip-row" id="valueChips">
+          <button type="button" class="choice-chip selected" data-val="firm" onclick="manualPickValue(this)">Firm / Billable</button>
+          <button type="button" class="choice-chip" data-val="career" onclick="manualPickValue(this)">Career / Strategic</button>
+          <button type="button" class="choice-chip" data-val="bounded" onclick="manualPickValue(this)">Bounded / Unpaid</button>
+        </div>
+
+        <div class="chip-label">Outreach / After-Hours Callback</div>
+        <div class="chip-row" id="callbackChips">
+          <button type="button" class="choice-chip selected" data-val="no" onclick="manualPickCallback(this)">Standard Task</button>
+          <button type="button" class="choice-chip" data-val="yes" onclick="manualPickCallback(this)">Callback / First-Thing AM</button>
+        </div>
 
         <div class="chip-label">Category (Optional for PM / After-Hours)</div>
         <div class="chip-row" id="catChips">
@@ -1342,6 +1424,7 @@
     let editingWinId = null;
     let userOverrodeShift = false;
     let userOverrodeCategory = false;
+    let userOverrodeValue = false;
 
     const CATEGORIES = {
       litigation: { name: 'Litigation', code: 'LIT', bg: 'bg-litigation' },
@@ -1349,6 +1432,12 @@
       probate: { name: 'Probate', code: 'PRB', bg: 'bg-probate' },
       corporate: { name: 'Corporate Advisory & Compliance', code: 'COR', bg: 'bg-corporate' },
       general: { name: 'General / Personal', code: 'GEN', bg: 'bg-general' }
+    };
+
+    const VALUE_TIERS = {
+      firm: { label: 'Firm / Billable', cls: 'val-firm' },
+      career: { label: 'Career / Strategic', cls: 'val-career' },
+      bounded: { label: 'Bounded / Unpaid', cls: 'val-bounded' }
     };
 
     const MILESTONES = [
@@ -1399,21 +1488,34 @@
       document.getElementById('onboardingModal').classList.add('open');
     }
 
-    function determineAutoShift(title) {
+    function isWeekendOrAfterHours() {
       const sched = getActiveSchedule();
       const now = new Date();
+      const day = now.getDay();
+      if (day === 0 || day === 6) return true;
       const nowMins = now.getHours() * 60 + now.getMinutes();
-      const startMins = timeToMinutes(sched.start);
-      const endMins = timeToMinutes(sched.end);
+      return nowMins >= timeToMinutes(sched.end) || nowMins < timeToMinutes(sched.start);
+    }
+
+    function determineAutoShift(title) {
+      const sched = getActiveSchedule();
+      const isCallback = getChipVal('callbackChips') === 'yes';
+
+      if (isCallback) {
+        return {
+          shift: 'AM',
+          reason: `AM Shift (First-Thing Callback) — initiate outreach at ${sched.start}`
+        };
+      }
 
       const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|branding|portfolio|course|study|skill|linkedin)\b/i;
       const isCareerWork = careerKeywords.test(title || '');
-      const isAfterHours = nowMins >= endMins || nowMins < startMins;
+      const isAfterHours = isWeekendOrAfterHours();
 
       if (isCareerWork && isAfterHours) {
         return {
           shift: 'PM',
-          reason: `PM Shift — career work & after hours (outside ${sched.start} – ${sched.end})`
+          reason: `PM Shift — career work & after hours / weekend`
         };
       }
       if (isCareerWork) {
@@ -1425,7 +1527,7 @@
       if (isAfterHours) {
         return {
           shift: 'PM',
-          reason: `PM Shift — after-hours task (outside ${sched.start} – ${sched.end})`
+          reason: `PM Shift — after-hours / weekend task`
         };
       }
       return {
@@ -1436,20 +1538,51 @@
 
     function syncDefaultCategoryForShift(shift) {
       if (userOverrodeCategory) return;
-      setChipGroupValue('catChips', shift === 'PM' ? 'general' : 'litigation');
+      const isCallback = getChipVal('callbackChips') === 'yes';
+      setChipGroupValue('catChips', (shift === 'PM' || isCallback) ? 'general' : 'litigation');
+    }
+
+    function syncDefaultValueTier(title, shift) {
+      if (userOverrodeValue) return;
+      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|branding|portfolio|course|study|skill|linkedin)\b/i;
+      if (careerKeywords.test(title || '')) {
+        setChipGroupValue('valueChips', 'career');
+      } else if (shift === 'PM') {
+        setChipGroupValue('valueChips', 'bounded');
+      } else {
+        setChipGroupValue('valueChips', 'firm');
+      }
     }
 
     function recomputeAutoShift() {
-      if (userOverrodeShift) return;
       const title = document.getElementById('taskInput').value;
-      const decision = determineAutoShift(title);
-      setChipGroupValue('shiftChips', decision.shift);
-      document.getElementById('shiftAutoReason').textContent = decision.reason;
-      syncDefaultCategoryForShift(decision.shift);
+      if (!userOverrodeShift) {
+        const decision = determineAutoShift(title);
+        setChipGroupValue('shiftChips', decision.shift);
+        document.getElementById('shiftAutoReason').textContent = decision.reason;
+        syncDefaultCategoryForShift(decision.shift);
+        syncDefaultValueTier(title, decision.shift);
+      }
     }
 
     function pickTaskRuleChip(groupId, btn) {
       pickChip(groupId, btn);
+      recomputeAutoShift();
+    }
+
+    function manualPickValue(btn) {
+      userOverrodeValue = true;
+      pickChip('valueChips', btn);
+    }
+
+    function manualPickCallback(btn) {
+      pickChip('callbackChips', btn);
+      const isCb = btn.getAttribute('data-val') === 'yes';
+      if (isCb) {
+        setChipGroupValue('prioChips', '1');
+        if (!userOverrodeCategory) setChipGroupValue('catChips', 'general');
+      }
+      userOverrodeShift = false;
       recomputeAutoShift();
     }
 
@@ -1468,6 +1601,10 @@
 
     function normalizeCategory(cat) {
       return CATEGORIES[cat] ? cat : 'general';
+    }
+
+    function normalizeValueTier(val) {
+      return VALUE_TIERS[val] ? val : 'firm';
     }
 
     function todayISO() {
@@ -1497,6 +1634,9 @@
     function openSheet() {
       userOverrodeShift = false;
       userOverrodeCategory = false;
+      userOverrodeValue = false;
+      setChipGroupValue('callbackChips', 'no');
+      setChipGroupValue('prioChips', '2');
       recomputeAutoShift();
       document.getElementById('sheetBackdrop').classList.add('open');
       setTimeout(() => document.getElementById('taskInput').focus(), 100);
@@ -1613,6 +1753,8 @@
         id: newTaskId,
         title: taskTitle,
         category: normalizeCategory(m.category),
+        valueTier: 'firm',
+        isCallback: false,
         shift: 'AM',
         priority: 1,
         power: 'Needs Power/Data',
@@ -1763,7 +1905,7 @@
         tasks = tasks.map(t => {
           if (t.id !== pendingWinSourceTaskId) return t;
           const cat = normalizeCategory(t.category);
-          recordHistory(t.id, cat, t.shift, t.power);
+          recordHistory(t.id, cat, t.shift, t.power, normalizeValueTier(t.valueTier));
           const updatedStages = Array.isArray(t.stages)
             ? t.stages.map(s => ({ ...s, done: true }))
             : [];
@@ -1833,6 +1975,8 @@
       const shift = getChipVal('shiftChips') || 'AM';
       const rawCat = getChipVal('catChips');
       const cat = rawCat ? normalizeCategory(rawCat) : (shift === 'PM' ? 'general' : 'litigation');
+      const valueTier = normalizeValueTier(getChipVal('valueChips') || 'firm');
+      const isCallback = getChipVal('callbackChips') === 'yes';
       const tracksHurdles = getChipVal('modeChips') === 'hurdles';
 
       const newId = Date.now();
@@ -1840,8 +1984,10 @@
         id: newId,
         title: input.value.trim(),
         category: cat,
-        shift,
-        priority: Number(getChipVal('prioChips') || 2),
+        valueTier,
+        isCallback,
+        shift: isCallback ? 'AM' : shift,
+        priority: isCallback ? 1 : Number(getChipVal('prioChips') || 2),
         power: getChipVal('powerChips') || 'Needs Power/Data',
         tracksHurdles,
         stages: [],
@@ -1858,11 +2004,12 @@
       save();
     }
 
-    function recordHistory(id, cat, shift, power) {
+    function recordHistory(id, cat, shift, power, valueTier = 'firm') {
       if (!history.some(h => h.taskId === id)) {
         history.push({
           taskId: id,
           category: cat,
+          valueTier: normalizeValueTier(valueTier),
           shift,
           power,
           completedAt: new Date().toISOString()
@@ -1875,8 +2022,9 @@
         if (t.id !== id) return t;
         const becomingDone = !t.done;
         const cat = normalizeCategory(t.category);
+        const valTier = normalizeValueTier(t.valueTier);
         if (becomingDone) {
-          recordHistory(id, cat, t.shift, t.power);
+          recordHistory(id, cat, t.shift, t.power, valTier);
         } else {
           history = history.filter(h => h.taskId !== id);
         }
@@ -1896,11 +2044,12 @@
 
         const updatedStages = t.stages.map((s, idx) => idx === nextIdx ? { ...s, done: true } : s);
         const cat = normalizeCategory(t.category);
-        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, t.power);
+        const valTier = normalizeValueTier(t.valueTier);
+        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, t.power, valTier);
 
         const allCleared = updatedStages.every(s => s.done);
         if (allCleared) {
-          recordHistory(id, cat, t.shift, t.power);
+          recordHistory(id, cat, t.shift, t.power, valTier);
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -1911,17 +2060,18 @@
       tasks = tasks.map(t => {
         if (t.id !== taskId || !Array.isArray(t.stages)) return t;
         const cat = normalizeCategory(t.category);
+        const valTier = normalizeValueTier(t.valueTier);
         const updatedStages = t.stages.map((s, idx) => {
           if (idx !== stageIdx) return s;
           const nextState = !s.done;
           if (nextState) {
-            recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, t.power);
+            recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, t.power, valTier);
           }
           return { ...s, done: nextState };
         });
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
         if (allCleared && !t.done) {
-          recordHistory(taskId, cat, t.shift, t.power);
+          recordHistory(taskId, cat, t.shift, t.power, valTier);
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -2024,6 +2174,7 @@
     function sortList(list) {
       return [...list].sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
+        if (!!a.isCallback !== !!b.isCallback) return a.isCallback ? -1 : 1;
         return (a.priority || 2) - (b.priority || 2);
       });
     }
@@ -2031,6 +2182,7 @@
     function buildTaskCard(task) {
       const catKey = normalizeCategory(task.category);
       const cat = CATEGORIES[catKey];
+      const valTier = VALUE_TIERS[normalizeValueTier(task.valueTier)];
       const isOffline = (task.power || '').toLowerCase().includes('offline');
       const hasStages = Array.isArray(task.stages) && task.stages.length > 0;
       const showStagePanel = hasStages || task.tracksHurdles;
@@ -2075,14 +2227,16 @@
       }
 
       const div = document.createElement('div');
-      div.className = `task-card ${task.done ? 'done' : ''}`;
+      div.className = `task-card ${task.done ? 'done' : ''} ${task.isCallback && !task.done ? 'callback-card' : ''}`;
       div.innerHTML = `
         <div class="task-top-row">
           <div class="cat-badge ${cat.bg}">${cat.code}</div>
           <div class="task-body" onclick="${showStagePanel ? `toggleDrawer(${task.id})` : ''}">
             <div class="task-title">${task.title}</div>
             <div class="task-meta">
-              ${task.priority === 1 ? '<span class="prio-tag">URGENT</span>' : ''}
+              ${task.isCallback && !task.done ? '<span class="cb-tag">CALLBACK</span>' : ''}
+              <span class="val-tag ${valTier.cls}">${valTier.label}</span>
+              ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
               <span>${cat.name}</span>
               <span>/</span>
@@ -2112,7 +2266,7 @@
       document.getElementById('heroWindowLabel').textContent = `Today's Focus (${sched.start} – ${sched.end})`;
       document.getElementById('heroScore').textContent = `${done} / ${total} Done`;
       document.getElementById('heroSub').textContent =
-        total === 0 ? 'Tap + Add Task to plan your AM and PM shifts' : `${pct}% of today's active queue completed`;
+        total === 0 ? 'Tap + Add Task to plan your AM, PM, and morning callbacks' : `${pct}% of today's active queue completed`;
       document.getElementById('heroBar').style.width = `${pct}%`;
 
       const dueCount = getDueMattersCount();
@@ -2125,9 +2279,20 @@
         bannerEl.classList.remove('show');
       }
 
-      let filtered = tasks;
+      const activeCallbacks = tasks.filter(t => t.isCallback && !t.done);
+      const cbBox = document.getElementById('homeCallbackBox');
+      const cbList = document.getElementById('homeCallbackList');
+      cbList.innerHTML = '';
+      if (activeCallbacks.length > 0 && homeCatFilter === 'all') {
+        cbBox.classList.add('show');
+        activeCallbacks.forEach(t => cbList.appendChild(buildTaskCard(t)));
+      } else {
+        cbBox.classList.remove('show');
+      }
+
+      let filtered = tasks.filter(t => !(t.isCallback && !t.done && homeCatFilter === 'all'));
       if (homeCatFilter !== 'all') {
-        filtered = filtered.filter(t => normalizeCategory(t.category) === homeCatFilter);
+        filtered = tasks.filter(t => normalizeCategory(t.category) === homeCatFilter);
       }
       if (blackoutMode) {
         filtered = filtered.filter(t => (t.power || '').toLowerCase().includes('offline'));
@@ -2145,8 +2310,8 @@
       const listEl = document.getElementById('homeTaskList');
       listEl.innerHTML = '';
       const sorted = sortList(filtered);
-      if (sorted.length === 0) {
-        listEl.innerHTML = `<div class="empty-box">No items match this view. Tap <strong>+ Add Task</strong> above to log a task.</div>`;
+      if (sorted.length === 0 && activeCallbacks.length === 0) {
+        listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add Task</strong> above to log workday tasks, after-hours items, or next-morning callbacks.</div>`;
         return;
       }
       sorted.forEach(t => listEl.appendChild(buildTaskCard(t)));
@@ -2156,7 +2321,7 @@
       const sched = getActiveSchedule();
       document.getElementById('shiftHeading').textContent =
         currentShiftTab === 'AM'
-          ? `AM Shift (${sched.start} – ${sched.end}) — Workday Matters`
+          ? `AM Shift (${sched.start} – ${sched.end}) — Callbacks & Workday Matters`
           : `PM Shift (After ${sched.end} & Career / Personal)`;
 
       const listEl = document.getElementById('shiftTaskList');
@@ -2320,9 +2485,29 @@
         `;
       }).join('');
 
+      const valCounts = { firm: 0, career: 0, bounded: 0 };
+      scoped.forEach(e => valCounts[normalizeValueTier(e.valueTier)]++);
+      const totalScoped = scoped.length || 1;
+
+      document.getElementById('valueBreakdown').innerHTML = Object.keys(VALUE_TIERS).map(k => {
+        const v = VALUE_TIERS[k];
+        const count = valCounts[k];
+        const pct = scoped.length === 0 ? 0 : Math.round((count / totalScoped) * 100);
+        return `
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">${v.label}</div>
+              <div class="breakdown-sub">${count} item${count === 1 ? '' : 's'} completed</div>
+            </div>
+            <div class="breakdown-right">
+              <div class="breakdown-pct">${pct}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       const counts = { litigation: 0, conveyancing: 0, probate: 0, corporate: 0, general: 0 };
       scoped.forEach(e => counts[normalizeCategory(e.category)]++);
-      const totalScoped = scoped.length || 1;
 
       document.getElementById('practiceBreakdown').innerHTML = Object.keys(CATEGORIES).map(k => {
         const c = CATEGORIES[k];
@@ -2428,12 +2613,15 @@
     function copyReport() {
       const total = history.length;
       const activeFiles = matters.filter(m => m.status !== 'closed').length;
+      const firmCount = history.filter(h => normalizeValueTier(h.valueTier) === 'firm').length;
+      const careerCount = history.filter(h => normalizeValueTier(h.valueTier) === 'career').length;
+      const boundedCount = history.filter(h => normalizeValueTier(h.valueTier) === 'bounded').length;
       const lit = history.filter(h => normalizeCategory(h.category) === 'litigation').length;
       const conv = history.filter(h => normalizeCategory(h.category) === 'conveyancing').length;
       const prob = history.filter(h => normalizeCategory(h.category) === 'probate').length;
       const corp = history.filter(h => normalizeCategory(h.category) === 'corporate').length;
       const gen = history.filter(h => normalizeCategory(h.category) === 'general').length;
-      const text = `Am2Pm Progress Summary:\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
+      const text = `Am2Pm Progress Summary:\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm/Billable (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
       navigator.clipboard.writeText(text);
       alert('Progress summary copied to clipboard.');
     }
