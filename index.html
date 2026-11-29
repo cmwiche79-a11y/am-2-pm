@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Am2Pm — Daily Focus, Matter Register & Wins Folder</title>
+  <title>Am2Pm — Daily Focus, Matter Register, System & Wins</title>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -21,6 +21,8 @@
       --amber-soft: #fef3c7;
       --red: #dc2626;
       --red-soft: #fef2f2;
+      --purple: #7e22ce;
+      --purple-soft: #f3e8ff;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
 
@@ -399,7 +401,7 @@
       color: var(--muted);
     }
 
-    /* Full-Width Readable Task & Matter Cards */
+    /* Full-Width Readable Task, Matter & System Cards */
     .task-list {
       display: flex;
       flex-direction: column;
@@ -441,6 +443,8 @@
     .bg-probate { background: #e0f2fe; color: #0369a1; }
     .bg-corporate { background: #dcfce7; color: #15803d; }
     .bg-general { background: #f1f5f9; color: #334155; }
+    .bg-admin { background: var(--royal-soft); color: var(--royal); }
+    .bg-brand { background: var(--purple-soft); color: var(--purple); }
 
     .task-body { flex: 1; min-width: 0; cursor: pointer; }
     .task-title {
@@ -508,6 +512,10 @@
     .due-overdue { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
     .due-today { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .due-upcoming { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
+
+    .sop-stage-draft { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+    .sop-stage-refining { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
+    .sop-stage-standard { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
 
     /* Clean Bottom Action Bar inside Card */
     .card-footer-bar {
@@ -828,7 +836,7 @@
       border-radius: 999px;
     }
 
-    /* Wins Folder Cards */
+    /* Wins & System Cards */
     .win-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -845,21 +853,27 @@
       margin-bottom: 10px;
     }
     .win-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+      line-height: 1.35;
     }
     .win-date {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .win-field {
       margin-top: 8px;
       font-size: 0.8rem;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--text);
+      white-space: pre-line;
     }
     .win-field-label {
       font-size: 0.68rem;
@@ -902,7 +916,7 @@
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       cursor: pointer;
       padding: 4px 1px;
@@ -955,7 +969,7 @@
       font-family: inherit;
     }
     .sheet textarea {
-      min-height: 64px;
+      min-height: 74px;
       resize: vertical;
     }
     .sheet input:focus,
@@ -1094,7 +1108,7 @@
         <div class="bringup-banner-cta">Review &rarr;</div>
       </div>
 
-      <!-- First-Thing Morning Callbacks Queue -->
+      <!-- First-Thing Callbacks Queue -->
       <div class="callback-box" id="homeCallbackBox">
         <div class="callback-box-head">
           <span class="callback-box-title">First-Thing Callbacks / Outreach</span>
@@ -1103,7 +1117,7 @@
         <div id="homeCallbackList" class="task-list"></div>
       </div>
 
-      <!-- Single Compact Action + Category Filter Row -->
+      <!-- Single Compact Action + Filter Row -->
       <div class="compact-controls">
         <button class="compact-add-btn" onclick="openSheet()">+ Add Task</button>
         <div class="compact-filter-bar">
@@ -1156,7 +1170,26 @@
       <div id="mattersList" class="task-list"></div>
     </div>
 
-    <!-- VIEW 4: ANALYTICS & TRACK RECORD -->
+    <!-- VIEW 4: SYSTEM (ADMIN, BRAND & SOP BUILDER) -->
+    <div id="view-systems" class="view">
+      <div class="sec-head">
+        <span class="sec-title">System</span>
+        <div class="sec-actions">
+          <button class="sec-action secondary" onclick="copyAllSystems()">Copy All</button>
+          <button class="sec-action" onclick="openSystemSheet()">+ Log Improvement</button>
+        </div>
+      </div>
+
+      <div class="segmented three">
+        <button class="seg-btn active" id="sys-filter-all" onclick="setSystemFilter('all')">All</button>
+        <button class="seg-btn" id="sys-filter-admin" onclick="setSystemFilter('admin')">Admin &amp; Forms</button>
+        <button class="seg-btn" id="sys-filter-brand" onclick="setSystemFilter('brand')">Brand &amp; Identity</button>
+      </div>
+
+      <div id="systemsList"></div>
+    </div>
+
+    <!-- VIEW 5: ANALYTICS & TRACK RECORD -->
     <div id="view-analytics" class="view">
       <div class="segmented three">
         <button class="seg-btn active" id="range-week" onclick="setAnalyticsRange('week')">Week</button>
@@ -1187,72 +1220,85 @@
       <div class="white-card" id="milestoneCard"></div>
     </div>
 
-    <!-- VIEW 5: WINS FOLDER -->
+    <!-- VIEW 6: WINS FOLDER & PROFILE -->
     <div id="view-wins" class="view">
-      <div class="sec-head">
-        <span class="sec-title">Wins Folder</span>
-        <div class="sec-actions">
-          <button class="sec-action secondary" onclick="copyAllWins()">Copy All</button>
-          <button class="sec-action" onclick="openWinSheet()">+ Log Win</button>
-        </div>
+      <div class="segmented">
+        <button class="seg-btn active" id="subtab-wins" onclick="setWinsSubTab('wins')">Wins Folder</button>
+        <button class="seg-btn" id="subtab-profile" onclick="setWinsSubTab('profile')">Profile &amp; Settings</button>
       </div>
 
-      <div class="segmented six">
-        <button class="seg-btn active" id="win-filter-all" onclick="setWinFilter('all')">All</button>
-        <button class="seg-btn" id="win-filter-litigation" onclick="setWinFilter('litigation')">LIT</button>
-        <button class="seg-btn" id="win-filter-conveyancing" onclick="setWinFilter('conveyancing')">CON</button>
-        <button class="seg-btn" id="win-filter-probate" onclick="setWinFilter('probate')">PRB</button>
-        <button class="seg-btn" id="win-filter-corporate" onclick="setWinFilter('corporate')">COR</button>
-        <button class="seg-btn" id="win-filter-general" onclick="setWinFilter('general')">GEN</button>
+      <div id="winsSubView">
+        <div class="sec-head">
+          <span class="sec-title">Wins Folder</span>
+          <div class="sec-actions">
+            <button class="sec-action secondary" onclick="copyAllWins()">Copy All</button>
+            <button class="sec-action" onclick="openWinSheet()">+ Log Win</button>
+          </div>
+        </div>
+
+        <div class="segmented six">
+          <button class="seg-btn active" id="win-filter-all" onclick="setWinFilter('all')">All</button>
+          <button class="seg-btn" id="win-filter-litigation" onclick="setWinFilter('litigation')">LIT</button>
+          <button class="seg-btn" id="win-filter-conveyancing" onclick="setWinFilter('conveyancing')">CON</button>
+          <button class="seg-btn" id="win-filter-probate" onclick="setWinFilter('probate')">PRB</button>
+          <button class="seg-btn" id="win-filter-corporate" onclick="setWinFilter('corporate')">COR</button>
+          <button class="seg-btn" id="win-filter-general" onclick="setWinFilter('general')">GEN</button>
+        </div>
+
+        <div id="winsList"></div>
       </div>
 
-      <div id="winsList"></div>
-    </div>
+      <div id="profileSubView" style="display:none;">
+        <div class="white-card" style="text-align: center; padding: 24px 18px;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--royal-soft); color: var(--royal); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; margin: 0 auto 10px;">A2P</div>
+          <div style="font-size: 1.1rem; font-weight: 800;">Am2Pm Workspace</div>
+          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Offline-First Legal, System &amp; Career Planner</div>
+          <div id="profileRankBadge" style="display: inline-block; margin-top: 12px; background: var(--royal); color: var(--white); padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">Getting Started</div>
+        </div>
 
-    <!-- VIEW 6: PROFILE & SETTINGS -->
-    <div id="view-profile" class="view">
-      <div class="white-card" style="text-align: center; padding: 24px 18px;">
-        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--royal-soft); color: var(--royal); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; margin: 0 auto 10px;">A2P</div>
-        <div style="font-size: 1.1rem; font-weight: 800;">Am2Pm Workspace</div>
-        <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Offline-First Legal &amp; Career Planner</div>
-        <div id="profileRankBadge" style="display: inline-block; margin-top: 12px; background: var(--royal); color: var(--white); padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">Getting Started</div>
-      </div>
-
-      <div class="white-card">
-        <div class="breakdown-row">
-          <div>
-            <div class="breakdown-name">Working Hours</div>
-            <div class="breakdown-sub" id="profScheduleSub">08:00 – 17:00 (PM: 17:00+ &amp; career/personal)</div>
+        <div class="white-card">
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Working Hours</div>
+              <div class="breakdown-sub" id="profScheduleSub">08:00 – 17:00 (PM: 17:00+ &amp; career/personal)</div>
+            </div>
+            <button class="sec-action" onclick="openScheduleEditor()">Edit</button>
           </div>
-          <button class="sec-action" onclick="openScheduleEditor()">Edit</button>
-        </div>
-        <div class="breakdown-row">
-          <div>
-            <div class="breakdown-name">Active Files in Register</div>
-            <div class="breakdown-sub">Ongoing matters tracked across days</div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">System Entries &amp; SOPs</div>
+              <div class="breakdown-sub">Forms, brand assets &amp; operating procedures</div>
+            </div>
+            <div class="breakdown-pct" id="profSystemsCount">0</div>
           </div>
-          <div class="breakdown-pct" id="profActiveMatters">0</div>
-        </div>
-        <div class="breakdown-row">
-          <div>
-            <div class="breakdown-name">Total Milestones &amp; Stages Cleared</div>
-            <div class="breakdown-sub">All-time recorded completions</div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Active Files in Register</div>
+              <div class="breakdown-sub">Ongoing matters tracked across days</div>
+            </div>
+            <div class="breakdown-pct" id="profActiveMatters">0</div>
           </div>
-          <div class="breakdown-pct" id="profTotal">0</div>
-        </div>
-        <div class="breakdown-row">
-          <div>
-            <div class="breakdown-name">Recorded Wins</div>
-            <div class="breakdown-sub">Saved achievements in Wins Folder</div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Total Milestones &amp; Stages Cleared</div>
+              <div class="breakdown-sub">All-time recorded completions</div>
+            </div>
+            <div class="breakdown-pct" id="profTotal">0</div>
           </div>
-          <div class="breakdown-pct" id="profWins">0</div>
-        </div>
-        <div class="breakdown-row">
-          <div>
-            <div class="breakdown-name">Copy Progress Summary</div>
-            <div class="breakdown-sub">Copy summary report to clipboard</div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Recorded Wins</div>
+              <div class="breakdown-sub">Saved achievements in Wins Folder</div>
+            </div>
+            <div class="breakdown-pct" id="profWins">0</div>
           </div>
-          <button class="sec-action" onclick="copyReport()">Copy</button>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Copy Progress Summary</div>
+              <div class="breakdown-sub">Copy summary report to clipboard</div>
+            </div>
+            <button class="sec-action" onclick="copyReport()">Copy</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1268,14 +1314,14 @@
       <button class="nav-btn" id="nav-matters" onclick="switchView('matters')">
         <span>Files</span>
       </button>
+      <button class="nav-btn" id="nav-systems" onclick="switchView('systems')">
+        <span>System</span>
+      </button>
       <button class="nav-btn" id="nav-analytics" onclick="switchView('analytics')">
         <span>Record</span>
       </button>
       <button class="nav-btn" id="nav-wins" onclick="switchView('wins')">
         <span>Wins</span>
-      </button>
-      <button class="nav-btn" id="nav-profile" onclick="switchView('profile')">
-        <span>Profile</span>
       </button>
     </nav>
 
@@ -1288,7 +1334,7 @@
 
         <div class="chip-label">Value &amp; Time Boundary</div>
         <div class="chip-row" id="valueChips">
-          <button type="button" class="choice-chip selected" data-val="firm" onclick="manualPickValue(this)">Firm / Billable</button>
+          <button type="button" class="choice-chip selected" data-val="firm" onclick="manualPickValue(this)">Firm</button>
           <button type="button" class="choice-chip" data-val="career" onclick="manualPickValue(this)">Career / Strategic</button>
           <button type="button" class="choice-chip" data-val="bounded" onclick="manualPickValue(this)">Bounded / Unpaid</button>
         </div>
@@ -1364,6 +1410,41 @@
       </div>
     </div>
 
+    <!-- Slide-Up System Entry / SOP Bottom Sheet -->
+    <div class="sheet-backdrop" id="systemSheetBackdrop" onclick="closeSystemSheetOnBg(event)">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title" id="systemSheetTitle">Log System Improvement / SOP</div>
+
+        <div class="chip-label">Area</div>
+        <div class="chip-row" id="sysAreaChips">
+          <button type="button" class="choice-chip selected" data-val="admin" onclick="pickChip('sysAreaChips', this)">Administration &amp; Forms</button>
+          <button type="button" class="choice-chip" data-val="brand" onclick="pickChip('sysAreaChips', this)">Brand &amp; Identity</button>
+        </div>
+
+        <div class="chip-label">Maturity Stage</div>
+        <div class="chip-row" id="sysStageChips">
+          <button type="button" class="choice-chip selected" data-val="draft" onclick="pickChip('sysStageChips', this)">Drafted / In Use</button>
+          <button type="button" class="choice-chip" data-val="refining" onclick="pickChip('sysStageChips', this)">Refining</button>
+          <button type="button" class="choice-chip" data-val="standard" onclick="pickChip('sysStageChips', this)">Standard SOP</button>
+        </div>
+
+        <div class="chip-label">System / Form / Brand Asset Title</div>
+        <input id="sysTitleInput" type="text" placeholder="e.g., Client Intake Form, Appellate Record Checklist, Firm Letterhead" />
+
+        <div class="chip-label">Trigger / Gap Addressed</div>
+        <textarea id="sysTriggerInput" placeholder="What bottleneck, missing form, or delegated task prompted you to build this?"></textarea>
+
+        <div class="chip-label">Standard Procedure / Structure Built</div>
+        <textarea id="sysProcedureInput" placeholder="Write the step-by-step workflow, form sections, or brand rules you established..."></textarea>
+
+        <div class="chip-label">Form / Template / Asset Reference (Optional)</div>
+        <input id="sysAssetInput" type="text" placeholder="e.g., Form CF-01, Canva Brand Kit v2, Registry Filing Checklist..." />
+
+        <button class="save-task-btn" onclick="saveSystemEntry()">Save Improvement</button>
+      </div>
+    </div>
+
     <!-- Slide-Up Wins Folder Sheet -->
     <div class="sheet-backdrop" id="winSheetBackdrop" onclick="closeWinSheetOnBg(event)">
       <div class="sheet">
@@ -1407,17 +1488,21 @@
     let history = JSON.parse(localStorage.getItem('am2pm_history')) || [];
     let wins = JSON.parse(localStorage.getItem('am2pm_wins')) || [];
     let matters = JSON.parse(localStorage.getItem('am2pm_matters')) || [];
+    let systems = JSON.parse(localStorage.getItem('am2pm_systems')) || [];
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
 
     let openDrawers = {};
     let openMatterDrawers = {};
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
+    let systemAreaFilter = 'all';
     let matterFilter = 'active';
     let currentShiftTab = 'AM';
     let analyticsRange = 'week';
+    let winsSubTab = 'wins';
     let pendingWinSourceTaskId = null;
     let editingWinId = null;
+    let editingSystemId = null;
     let userOverrodeShift = false;
     let userOverrodeCategory = false;
     let userOverrodeValue = false;
@@ -1431,9 +1516,20 @@
     };
 
     const VALUE_TIERS = {
-      firm: { label: 'Firm / Billable', cls: 'val-firm' },
+      firm: { label: 'Firm', cls: 'val-firm' },
       career: { label: 'Career / Strategic', cls: 'val-career' },
       bounded: { label: 'Bounded / Unpaid', cls: 'val-bounded' }
+    };
+
+    const SYSTEM_AREAS = {
+      admin: { name: 'Administration & Forms', code: 'ADM', bg: 'bg-admin' },
+      brand: { name: 'Brand & Identity', code: 'BRD', bg: 'bg-brand' }
+    };
+
+    const SYSTEM_STAGES = {
+      draft: { label: 'Drafted / In Use', cls: 'sop-stage-draft' },
+      refining: { label: 'Refining', cls: 'sop-stage-refining' },
+      standard: { label: 'Standard SOP', cls: 'sop-stage-standard' }
     };
 
     const MILESTONES = [
@@ -1504,7 +1600,7 @@
         };
       }
 
-      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|branding|portfolio|course|study|skill|linkedin)\b/i;
+      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i;
       const isCareerWork = careerKeywords.test(title || '');
       const isAfterHours = isWeekendOrAfterHours();
 
@@ -1540,7 +1636,7 @@
 
     function syncDefaultValueTier(title, shift) {
       if (userOverrodeValue) return;
-      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|branding|portfolio|course|study|skill|linkedin)\b/i;
+      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i;
       if (careerKeywords.test(title || '')) {
         setChipGroupValue('valueChips', 'career');
       } else if (shift === 'PM') {
@@ -1616,6 +1712,7 @@
       localStorage.setItem('am2pm_history', JSON.stringify(history));
       localStorage.setItem('am2pm_wins', JSON.stringify(wins));
       localStorage.setItem('am2pm_matters', JSON.stringify(matters));
+      localStorage.setItem('am2pm_systems', JSON.stringify(systems));
       renderAll();
     }
 
@@ -1625,6 +1722,15 @@
       document.getElementById(`view-${viewName}`).classList.add('active');
       document.getElementById(`nav-${viewName}`).classList.add('active');
       renderAll();
+    }
+
+    function setWinsSubTab(tab) {
+      winsSubTab = tab;
+      document.getElementById('subtab-wins').classList.toggle('active', tab === 'wins');
+      document.getElementById('subtab-profile').classList.toggle('active', tab === 'profile');
+      document.getElementById('winsSubView').style.display = tab === 'wins' ? 'block' : 'none';
+      document.getElementById('profileSubView').style.display = tab === 'profile' ? 'block' : 'none';
+      renderAnalytics();
     }
 
     function openSheet() {
@@ -1648,6 +1754,150 @@
       document.querySelectorAll(`#${groupId} .choice-chip`).forEach(c => {
         c.classList.toggle('selected', c.getAttribute('data-val') === val);
       });
+    }
+
+    /* System & SOP Functions */
+    function openSystemSheet(existingSys = null) {
+      editingSystemId = existingSys ? existingSys.id : null;
+      document.getElementById('systemSheetTitle').textContent = existingSys
+        ? 'Edit System Improvement / SOP'
+        : 'Log System Improvement / SOP';
+
+      setChipGroupValue('sysAreaChips', existingSys ? existingSys.area : 'admin');
+      setChipGroupValue('sysStageChips', existingSys ? existingSys.stage : 'draft');
+      document.getElementById('sysTitleInput').value = existingSys ? existingSys.title : '';
+      document.getElementById('sysTriggerInput').value = existingSys ? existingSys.trigger : '';
+      document.getElementById('sysProcedureInput').value = existingSys ? existingSys.procedure : '';
+      document.getElementById('sysAssetInput').value = existingSys ? existingSys.asset : '';
+
+      document.getElementById('systemSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('sysTitleInput').focus(), 100);
+    }
+
+    function closeSystemSheetOnBg(e) {
+      if (e.target.id === 'systemSheetBackdrop') {
+        document.getElementById('systemSheetBackdrop').classList.remove('open');
+        editingSystemId = null;
+      }
+    }
+
+    function saveSystemEntry() {
+      const title = document.getElementById('sysTitleInput').value.trim();
+      if (!title) return;
+
+      const entry = {
+        id: editingSystemId || Date.now(),
+        area: getChipVal('sysAreaChips') || 'admin',
+        stage: getChipVal('sysStageChips') || 'draft',
+        title,
+        trigger: document.getElementById('sysTriggerInput').value.trim(),
+        procedure: document.getElementById('sysProcedureInput').value.trim(),
+        asset: document.getElementById('sysAssetInput').value.trim(),
+        updatedAt: todayISO()
+      };
+
+      if (editingSystemId) {
+        systems = systems.map(s => s.id === editingSystemId ? entry : s);
+      } else {
+        systems.unshift(entry);
+      }
+
+      editingSystemId = null;
+      document.getElementById('systemSheetBackdrop').classList.remove('open');
+      save();
+      switchView('systems');
+    }
+
+    function cycleSystemStage(sysId) {
+      const order = ['draft', 'refining', 'standard'];
+      systems = systems.map(s => {
+        if (s.id !== sysId) return s;
+        const nextIdx = (order.indexOf(s.stage) + 1) % order.length;
+        return { ...s, stage: order[nextIdx], updatedAt: todayISO() };
+      });
+      save();
+    }
+
+    function deleteSystem(sysId) {
+      systems = systems.filter(s => s.id !== sysId);
+      save();
+    }
+
+    function setSystemFilter(area) {
+      systemAreaFilter = area;
+      ['all', 'admin', 'brand'].forEach(k => {
+        document.getElementById(`sys-filter-${k}`).classList.toggle('active', systemAreaFilter === k);
+      });
+      renderSystems();
+    }
+
+    function formatSystemText(s) {
+      const areaName = SYSTEM_AREAS[s.area] ? SYSTEM_AREAS[s.area].name : 'Administration & Forms';
+      const stageLabel = SYSTEM_STAGES[s.stage] ? SYSTEM_STAGES[s.stage].label : 'Drafted / In Use';
+      const lines = [
+        `SYSTEM / SOP: ${s.title}`,
+        `Area: ${areaName} | Status: ${stageLabel} | Updated: ${s.updatedAt || todayISO()}`
+      ];
+      if (s.asset) lines.push(`Form / Asset Ref: ${s.asset}`);
+      if (s.trigger) lines.push(`Trigger / Gap Addressed:\n${s.trigger}`);
+      if (s.procedure) lines.push(`Standard Procedure / Structure:\n${s.procedure}`);
+      return lines.join('\n');
+    }
+
+    function copySingleSystem(sysId) {
+      const s = systems.find(item => item.id === sysId);
+      if (!s) return;
+      navigator.clipboard.writeText(formatSystemText(s));
+      alert('System entry copied to clipboard.');
+    }
+
+    function copyAllSystems() {
+      if (systems.length === 0) return;
+      const text = systems.map(formatSystemText).join('\n\n====================================\n\n');
+      navigator.clipboard.writeText(text);
+      alert('All system entries and SOPs copied to clipboard.');
+    }
+
+    function renderSystems() {
+      const container = document.getElementById('systemsList');
+      const filtered = systemAreaFilter === 'all'
+        ? systems
+        : systems.filter(s => s.area === systemAreaFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-box">No system improvements logged yet. Tap <strong>+ Log Improvement</strong> above to record a form, brand asset, or workflow procedure you built for the firm.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const areaInfo = SYSTEM_AREAS[s.area] || SYSTEM_AREAS.admin;
+        const stageInfo = SYSTEM_STAGES[s.stage] || SYSTEM_STAGES.draft;
+        return `
+          <div class="win-card">
+            <div class="win-top">
+              <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
+                <div class="cat-badge ${areaInfo.bg}">${areaInfo.code}</div>
+                <div style="flex:1; min-width:0;">
+                  <div class="win-title">${s.title}</div>
+                  <div class="win-date">
+                    <span class="val-tag ${stageInfo.cls}" style="cursor:pointer;" onclick="cycleSystemStage(${s.id})">${stageInfo.label}</span>
+                    <span>${areaInfo.name}</span>
+                    ${s.asset ? `<span>/ ${s.asset}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${s.trigger ? `<div class="win-field"><span class="win-field-label">Trigger / Gap Addressed</span>${s.trigger}</div>` : ''}
+            ${s.procedure ? `<div class="win-field"><span class="win-field-label">Standard Procedure / Structure</span>${s.procedure}</div>` : ''}
+            <div class="win-footer">
+              <button class="sec-action secondary" onclick="cycleSystemStage(${s.id})">Advance Status</button>
+              <button class="sec-action" onclick="copySingleSystem(${s.id})">Copy</button>
+              <button class="sec-action secondary" onclick="openSystemSheet(systems.find(x => x.id === ${s.id}))">Edit</button>
+              <button class="del-btn" onclick="deleteSystem(${s.id})">DEL</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     /* Matters & Bring-Up Register Functions */
@@ -2555,6 +2805,7 @@
       const sched = getActiveSchedule();
       document.getElementById('profScheduleSub').textContent = `${sched.start} – ${sched.end} (PM: ${sched.end}+ & career/personal)`;
       document.getElementById('profileRankBadge').textContent = currentBadge;
+      document.getElementById('profSystemsCount').textContent = systems.length;
       document.getElementById('profActiveMatters').textContent = matters.filter(m => m.status !== 'closed').length;
       document.getElementById('profTotal').textContent = totalAll;
       document.getElementById('profWins').textContent = wins.length;
@@ -2609,7 +2860,7 @@
       const prob = history.filter(h => normalizeCategory(h.category) === 'probate').length;
       const corp = history.filter(h => normalizeCategory(h.category) === 'corporate').length;
       const gen = history.filter(h => normalizeCategory(h.category) === 'general').length;
-      const text = `Am2Pm Progress Summary:\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm/Billable (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
+      const text = `Am2Pm Progress Summary:\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
       navigator.clipboard.writeText(text);
       alert('Progress summary copied to clipboard.');
     }
@@ -2626,6 +2877,7 @@
       renderHome();
       renderShifts();
       renderMatters();
+      renderSystems();
       renderAnalytics();
       renderWins();
     }
