@@ -203,16 +203,6 @@
       opacity: 0.92;
       margin-bottom: 6px;
     }
-    .power-toggle {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: var(--white);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
     .hero-main-row {
       display: flex;
       align-items: baseline;
@@ -594,13 +584,6 @@
     /* Stage Progress Banner inside Card */
     .stage-strip {
       margin-top: 8px;
-    }
-    .stage-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
     }
     .advance-btn {
       background: var(--royal-soft);
@@ -1085,7 +1068,6 @@
       <div class="hero-card">
         <div class="hero-top">
           <span id="heroWindowLabel">Today's Focus</span>
-          <button class="power-toggle" id="powerModeBtn" onclick="toggleBlackoutMode()">Power &amp; Data On</button>
         </div>
         <div class="hero-main-row">
           <div class="hero-score" id="heroScore">0 / 0 Done</div>
@@ -1267,13 +1249,6 @@
         </div>
         <div class="breakdown-row">
           <div>
-            <div class="breakdown-name">Offline / Blackout Work Done</div>
-            <div class="breakdown-sub">Executed without power or data</div>
-          </div>
-          <div class="breakdown-pct" id="profOffline">0</div>
-        </div>
-        <div class="breakdown-row">
-          <div>
             <div class="breakdown-name">Copy Progress Summary</div>
             <div class="breakdown-sub">Copy summary report to clipboard</div>
           </div>
@@ -1339,14 +1314,10 @@
           <button type="button" class="choice-chip" data-val="single" onclick="pickChip('modeChips', this)">Single Task</button>
         </div>
 
-        <div class="chip-label">Priority &amp; Connectivity</div>
+        <div class="chip-label">Priority</div>
         <div class="chip-row" id="prioChips">
           <button type="button" class="choice-chip" data-val="1" onclick="pickTaskRuleChip('prioChips', this)">High Priority</button>
           <button type="button" class="choice-chip selected" data-val="2" onclick="pickTaskRuleChip('prioChips', this)">Normal</button>
-        </div>
-        <div class="chip-row" id="powerChips" style="margin-top: 8px;">
-          <button type="button" class="choice-chip selected" data-val="Needs Power/Data" onclick="pickTaskRuleChip('powerChips', this)">Needs Power/Data</button>
-          <button type="button" class="choice-chip" data-val="Offline / Low-Battery" onclick="pickTaskRuleChip('powerChips', this)">Offline Ready</button>
         </div>
 
         <div class="chip-label">Assigned Shift (Auto-Routed, Tap to Override)</div>
@@ -1443,7 +1414,6 @@
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
     let matterFilter = 'active';
-    let blackoutMode = false;
     let currentShiftTab = 'AM';
     let analyticsRange = 'week';
     let pendingWinSourceTaskId = null;
@@ -1783,7 +1753,6 @@
         isCallback: false,
         shift: 'AM',
         priority: 1,
-        power: 'Needs Power/Data',
         tracksHurdles: true,
         stages: [],
         done: false,
@@ -1931,7 +1900,7 @@
         tasks = tasks.map(t => {
           if (t.id !== pendingWinSourceTaskId) return t;
           const cat = normalizeCategory(t.category);
-          recordHistory(t.id, cat, t.shift, t.power, normalizeValueTier(t.valueTier));
+          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier));
           const updatedStages = Array.isArray(t.stages)
             ? t.stages.map(s => ({ ...s, done: true }))
             : [];
@@ -2014,7 +1983,6 @@
         isCallback,
         shift: isCallback ? 'AM' : shift,
         priority: isCallback ? 1 : Number(getChipVal('prioChips') || 2),
-        power: getChipVal('powerChips') || 'Needs Power/Data',
         tracksHurdles,
         stages: [],
         done: false,
@@ -2030,14 +1998,13 @@
       save();
     }
 
-    function recordHistory(id, cat, shift, power, valueTier = 'firm') {
+    function recordHistory(id, cat, shift, valueTier = 'firm') {
       if (!history.some(h => h.taskId === id)) {
         history.push({
           taskId: id,
           category: cat,
           valueTier: normalizeValueTier(valueTier),
           shift,
-          power,
           completedAt: new Date().toISOString()
         });
       }
@@ -2050,7 +2017,7 @@
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
         if (becomingDone) {
-          recordHistory(id, cat, t.shift, t.power, valTier);
+          recordHistory(id, cat, t.shift, valTier);
         } else {
           history = history.filter(h => h.taskId !== id);
         }
@@ -2071,11 +2038,11 @@
         const updatedStages = t.stages.map((s, idx) => idx === nextIdx ? { ...s, done: true } : s);
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
-        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, t.power, valTier);
+        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, valTier);
 
         const allCleared = updatedStages.every(s => s.done);
         if (allCleared) {
-          recordHistory(id, cat, t.shift, t.power, valTier);
+          recordHistory(id, cat, t.shift, valTier);
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -2091,13 +2058,13 @@
           if (idx !== stageIdx) return s;
           const nextState = !s.done;
           if (nextState) {
-            recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, t.power, valTier);
+            recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, valTier);
           }
           return { ...s, done: nextState };
         });
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
         if (allCleared && !t.done) {
-          recordHistory(taskId, cat, t.shift, t.power, valTier);
+          recordHistory(taskId, cat, t.shift, valTier);
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -2172,13 +2139,6 @@
       renderHome();
     }
 
-    function toggleBlackoutMode() {
-      blackoutMode = !blackoutMode;
-      const btn = document.getElementById('powerModeBtn');
-      btn.textContent = blackoutMode ? 'Blackout Mode' : 'Power & Data On';
-      renderHome();
-    }
-
     function setShiftTab(shift) {
       currentShiftTab = shift;
       document.getElementById('tab-AM').classList.toggle('active', shift === 'AM');
@@ -2206,7 +2166,6 @@
       const catKey = normalizeCategory(task.category);
       const cat = CATEGORIES[catKey];
       const valTier = VALUE_TIERS[normalizeValueTier(task.valueTier)];
-      const isOffline = (task.power || '').toLowerCase().includes('offline');
       const hasStages = Array.isArray(task.stages) && task.stages.length > 0;
       const showStagePanel = hasStages || task.tracksHurdles;
       const isOpen = !!openDrawers[task.id];
@@ -2263,8 +2222,6 @@
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
               <span>${task.shift} Shift</span>
-              <span>/</span>
-              <span>${isOffline ? 'Offline' : 'Power & Data'}</span>
             </div>
           </div>
         </div>
@@ -2296,7 +2253,6 @@
       document.getElementById('heroSub').textContent = `${pct}% complete`;
       document.getElementById('heroBar').style.width = `${pct}%`;
 
-      // Up Next Focus Anchor in Hero Card
       const pendingSorted = sortList(tasks.filter(t => !t.done));
       const upNextStrip = document.getElementById('heroUpNextStrip');
       if (pendingSorted.length > 0) {
@@ -2335,14 +2291,9 @@
       if (homeCatFilter !== 'all') {
         filtered = tasks.filter(t => normalizeCategory(t.category) === homeCatFilter);
       }
-      if (blackoutMode) {
-        filtered = filtered.filter(t => (t.power || '').toLowerCase().includes('offline'));
-      }
 
       const titleEl = document.getElementById('homeListTitle');
-      if (blackoutMode) {
-        titleEl.textContent = 'Offline / Low-Battery Matters';
-      } else if (homeCatFilter !== 'all') {
+      if (homeCatFilter !== 'all') {
         titleEl.textContent = `${CATEGORIES[homeCatFilter].name} Tasks`;
       } else {
         titleEl.textContent = "Today's Queue";
@@ -2607,8 +2558,6 @@
       document.getElementById('profActiveMatters').textContent = matters.filter(m => m.status !== 'closed').length;
       document.getElementById('profTotal').textContent = totalAll;
       document.getElementById('profWins').textContent = wins.length;
-      document.getElementById('profOffline').textContent =
-        history.filter(h => (h.power || '').toLowerCase().includes('offline')).length;
     }
 
     function renderWins() {
