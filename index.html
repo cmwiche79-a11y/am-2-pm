@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Am2Pm — Daily Focus, Matter Register, System & Wins</title>
+  <title>Am2Pm — Daily Focus, Matter Register, System, Journal & Wins</title>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -893,6 +893,114 @@
       border-top: 1px solid var(--bg);
     }
 
+    /* Journal Day Cards */
+    .journal-day-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .journal-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--bg);
+      gap: 8px;
+    }
+    .journal-day-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .journal-day-stats {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--royal);
+      background: var(--royal-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .journal-section-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .journal-win-box {
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
+      border-left: 3.5px solid var(--royal);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .journal-win-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--royal-dark);
+      margin-bottom: 4px;
+    }
+    .journal-win-detail {
+      font-size: 0.77rem;
+      color: var(--text);
+      line-height: 1.42;
+      margin-top: 3px;
+    }
+    .journal-task-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--bg);
+    }
+    .journal-task-row:last-of-type {
+      border-bottom: none;
+    }
+    .journal-task-text {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .journal-task-meta {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .journal-note-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .journal-note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+      min-height: 54px;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+    }
+    .journal-note-input:focus {
+      border-color: var(--royal);
+      background: var(--white);
+    }
+
     /* Bottom Navigation Bar (6 tabs) */
     .bottom-nav {
       position: fixed;
@@ -1189,35 +1297,62 @@
       <div id="systemsList"></div>
     </div>
 
-    <!-- VIEW 5: ANALYTICS & TRACK RECORD -->
+    <!-- VIEW 5: ANALYTICS & JOURNAL (RECORD) -->
     <div id="view-analytics" class="view">
-      <div class="segmented three">
-        <button class="seg-btn active" id="range-week" onclick="setAnalyticsRange('week')">Week</button>
-        <button class="seg-btn" id="range-month" onclick="setAnalyticsRange('month')">Month</button>
-        <button class="seg-btn" id="range-all" onclick="setAnalyticsRange('all')">All Time</button>
+      <div class="segmented">
+        <button class="seg-btn active" id="rec-subtab-analytics" onclick="setRecordSubTab('analytics')">Analytics</button>
+        <button class="seg-btn" id="rec-subtab-journal" onclick="setRecordSubTab('journal')">Journal</button>
       </div>
 
-      <div class="white-card">
-        <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
-        <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
-        <div class="big-stat-sub" id="amPmRatioText">0 AM Shift  /  0 PM Shift</div>
-        <div class="bar-chart" id="weeklyBarChart"></div>
+      <!-- Analytics Sub-View -->
+      <div id="analyticsSubView">
+        <div class="segmented three">
+          <button class="seg-btn active" id="range-week" onclick="setAnalyticsRange('week')">Week</button>
+          <button class="seg-btn" id="range-month" onclick="setAnalyticsRange('month')">Month</button>
+          <button class="seg-btn" id="range-all" onclick="setAnalyticsRange('all')">All Time</button>
+        </div>
+
+        <div class="white-card">
+          <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
+          <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
+          <div class="big-stat-sub" id="amPmRatioText">0 AM Shift  /  0 PM Shift</div>
+          <div class="bar-chart" id="weeklyBarChart"></div>
+        </div>
+
+        <div class="sec-head">
+          <span class="sec-title">Time Allocation (Value Tiers)</span>
+        </div>
+        <div class="white-card" id="valueBreakdown"></div>
+
+        <div class="sec-head">
+          <span class="sec-title">Category Breakdown</span>
+        </div>
+        <div class="white-card" id="practiceBreakdown"></div>
+
+        <div class="sec-head">
+          <span class="sec-title">Milestone Progress</span>
+        </div>
+        <div class="white-card" id="milestoneCard"></div>
       </div>
 
-      <div class="sec-head">
-        <span class="sec-title">Time Allocation (Value Tiers)</span>
-      </div>
-      <div class="white-card" id="valueBreakdown"></div>
+      <!-- Journal Sub-View -->
+      <div id="journalSubView" style="display:none;">
+        <div class="sec-head">
+          <span class="sec-title">Work &amp; Wins Journal</span>
+          <div class="sec-actions">
+            <button class="sec-action secondary" onclick="copyAllJournal()">Copy Journal</button>
+            <button class="sec-action" onclick="openWinSheet()">+ Log Win</button>
+          </div>
+        </div>
 
-      <div class="sec-head">
-        <span class="sec-title">Category Breakdown</span>
-      </div>
-      <div class="white-card" id="practiceBreakdown"></div>
+        <div class="segmented three">
+          <button class="seg-btn active" id="journal-filter-all" onclick="setJournalFilter('all')">All Entries</button>
+          <button class="seg-btn" id="journal-filter-wins" onclick="setJournalFilter('wins')">Wins Only</button>
+          <button class="seg-btn" id="journal-filter-tasks" onclick="setJournalFilter('tasks')">Completed Tasks</button>
+        </div>
 
-      <div class="sec-head">
-        <span class="sec-title">Milestone Progress</span>
+        <div id="journalList"></div>
       </div>
-      <div class="white-card" id="milestoneCard"></div>
     </div>
 
     <!-- VIEW 6: WINS FOLDER & PROFILE -->
@@ -1489,6 +1624,7 @@
     let wins = JSON.parse(localStorage.getItem('am2pm_wins')) || [];
     let matters = JSON.parse(localStorage.getItem('am2pm_matters')) || [];
     let systems = JSON.parse(localStorage.getItem('am2pm_systems')) || [];
+    let journalNotes = JSON.parse(localStorage.getItem('am2pm_journal_notes')) || {};
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
 
     let openDrawers = {};
@@ -1499,6 +1635,8 @@
     let matterFilter = 'active';
     let currentShiftTab = 'AM';
     let analyticsRange = 'week';
+    let recordSubTab = 'analytics';
+    let journalFilter = 'all';
     let winsSubTab = 'wins';
     let pendingWinSourceTaskId = null;
     let editingWinId = null;
@@ -1707,12 +1845,62 @@
       return `${y}-${m}-${d}`;
     }
 
+    function isoToLocalDate(isoStr) {
+      if (!isoStr) return todayISO();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return todayISO();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const today = todayISO();
+      const label = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      return isoDate === today ? `Today — ${label}` : label;
+    }
+
+    function backfillDoneTasksToHistory() {
+      let changed = false;
+      tasks.forEach(t => {
+        if (t.done) {
+          const existing = history.find(h => h.taskId === t.id);
+          if (!existing) {
+            history.push({
+              taskId: t.id,
+              title: t.title,
+              category: normalizeCategory(t.category),
+              valueTier: normalizeValueTier(t.valueTier),
+              shift: t.shift || 'AM',
+              entryType: 'task',
+              completedAt: new Date().toISOString()
+            });
+            changed = true;
+          } else if (!existing.title) {
+            existing.title = t.title;
+            existing.entryType = existing.entryType || 'task';
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        localStorage.setItem('am2pm_history', JSON.stringify(history));
+      }
+    }
+
     function save() {
       localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
       localStorage.setItem('am2pm_history', JSON.stringify(history));
       localStorage.setItem('am2pm_wins', JSON.stringify(wins));
       localStorage.setItem('am2pm_matters', JSON.stringify(matters));
       localStorage.setItem('am2pm_systems', JSON.stringify(systems));
+      localStorage.setItem('am2pm_journal_notes', JSON.stringify(journalNotes));
       renderAll();
     }
 
@@ -1722,6 +1910,19 @@
       document.getElementById(`view-${viewName}`).classList.add('active');
       document.getElementById(`nav-${viewName}`).classList.add('active');
       renderAll();
+    }
+
+    function setRecordSubTab(tab) {
+      recordSubTab = tab;
+      document.getElementById('rec-subtab-analytics').classList.toggle('active', tab === 'analytics');
+      document.getElementById('rec-subtab-journal').classList.toggle('active', tab === 'journal');
+      document.getElementById('analyticsSubView').style.display = tab === 'analytics' ? 'block' : 'none';
+      document.getElementById('journalSubView').style.display = tab === 'journal' ? 'block' : 'none';
+      if (tab === 'journal') {
+        renderJournal();
+      } else {
+        renderAnalytics();
+      }
     }
 
     function setWinsSubTab(tab) {
@@ -2056,7 +2257,7 @@
     }
 
     /* Wins Folder Functions */
-    function openWinSheet(prefillTask = null, existingWin = null) {
+    function openWinSheet(prefillTask = null, existingWin = null, prefillHistoryItem = null) {
       editingWinId = existingWin ? existingWin.id : null;
       pendingWinSourceTaskId = prefillTask ? prefillTask.id : null;
 
@@ -2064,13 +2265,12 @@
         ? 'Edit Win Entry'
         : prefillTask
           ? 'Complete & Save to Wins Folder'
-          : 'Log a Win';
+          : prefillHistoryItem
+            ? 'Promote Completed Task to Win'
+            : 'Log a Win';
 
-      const defaultCat = existingWin
-        ? normalizeCategory(existingWin.category)
-        : prefillTask
-          ? normalizeCategory(prefillTask.category)
-          : 'litigation';
+      const sourceObj = existingWin || prefillTask || prefillHistoryItem;
+      const defaultCat = sourceObj ? normalizeCategory(sourceObj.category) : 'litigation';
 
       setChipGroupValue('winCatChips', defaultCat);
 
@@ -2078,14 +2278,12 @@
         ? prefillTask.stages.filter(s => s.done).map(s => s.label).join('; ')
         : '';
 
-      document.getElementById('winTitleInput').value = existingWin
-        ? existingWin.title
-        : prefillTask
-          ? prefillTask.title
-          : '';
+      document.getElementById('winTitleInput').value = sourceObj ? (sourceObj.title || '') : '';
       document.getElementById('winDateInput').value = existingWin
         ? existingWin.date
-        : todayISO();
+        : prefillHistoryItem
+          ? isoToLocalDate(prefillHistoryItem.completedAt)
+          : todayISO();
       document.getElementById('winProblemInput').value = existingWin
         ? existingWin.problem
         : '';
@@ -2108,13 +2306,19 @@
     function openWinFromTask(taskId) {
       const task = tasks.find(t => t.id === taskId);
       if (!task) return;
-      openWinSheet(task, null);
+      openWinSheet(task, null, null);
+    }
+
+    function promoteHistoryToWin(histIdx) {
+      const item = history[histIdx];
+      if (!item) return;
+      openWinSheet(null, null, item);
     }
 
     function openEditWin(winId) {
       const win = wins.find(w => w.id === winId);
       if (!win) return;
-      openWinSheet(null, win);
+      openWinSheet(null, win, null);
     }
 
     function closeWinSheetOnBg(e) {
@@ -2150,7 +2354,7 @@
         tasks = tasks.map(t => {
           if (t.id !== pendingWinSourceTaskId) return t;
           const cat = normalizeCategory(t.category);
-          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier));
+          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task');
           const updatedStages = Array.isArray(t.stages)
             ? t.stages.map(s => ({ ...s, done: true }))
             : [];
@@ -2248,13 +2452,15 @@
       save();
     }
 
-    function recordHistory(id, cat, shift, valueTier = 'firm') {
+    function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task') {
       if (!history.some(h => h.taskId === id)) {
         history.push({
           taskId: id,
+          title: title || 'Completed item',
           category: cat,
           valueTier: normalizeValueTier(valueTier),
           shift,
+          entryType,
           completedAt: new Date().toISOString()
         });
       }
@@ -2267,7 +2473,7 @@
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
         if (becomingDone) {
-          recordHistory(id, cat, t.shift, valTier);
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
         } else {
           history = history.filter(h => h.taskId !== id);
         }
@@ -2285,14 +2491,22 @@
         const nextIdx = t.stages.findIndex(s => !s.done);
         if (nextIdx === -1) return t;
 
+        const clearedStage = t.stages[nextIdx];
         const updatedStages = t.stages.map((s, idx) => idx === nextIdx ? { ...s, done: true } : s);
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
-        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, valTier);
+        recordHistory(
+          `${id}_stage_${nextIdx}_${Date.now()}`,
+          cat,
+          t.shift,
+          valTier,
+          `${t.title} — Stage: ${clearedStage.label}`,
+          'stage'
+        );
 
         const allCleared = updatedStages.every(s => s.done);
         if (allCleared) {
-          recordHistory(id, cat, t.shift, valTier);
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -2308,13 +2522,20 @@
           if (idx !== stageIdx) return s;
           const nextState = !s.done;
           if (nextState) {
-            recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, valTier);
+            recordHistory(
+              `${taskId}_req_${stageIdx}_${Date.now()}`,
+              cat,
+              t.shift,
+              valTier,
+              `${t.title} — Stage: ${s.label}`,
+              'stage'
+            );
           }
           return { ...s, done: nextState };
         });
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
         if (allCleared && !t.done) {
-          recordHistory(taskId, cat, t.shift, valTier);
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
         }
         return { ...t, category: cat, stages: updatedStages, done: allCleared };
       });
@@ -2402,6 +2623,185 @@
         document.getElementById(`range-${r}`).classList.toggle('active', r === range);
       });
       renderAnalytics();
+    }
+
+    /* Journal Functions */
+    function setJournalFilter(filter) {
+      journalFilter = filter;
+      ['all', 'wins', 'tasks'].forEach(k => {
+        document.getElementById(`journal-filter-${k}`).classList.toggle('active', journalFilter === k);
+      });
+      renderJournal();
+    }
+
+    function saveJournalNote(dateKey, text) {
+      const trimmed = text.trim();
+      if (trimmed) {
+        journalNotes[dateKey] = trimmed;
+      } else {
+        delete journalNotes[dateKey];
+      }
+      localStorage.setItem('am2pm_journal_notes', JSON.stringify(journalNotes));
+    }
+
+    function buildJournalByDate() {
+      const map = {};
+
+      wins.forEach(w => {
+        const d = isoToLocalDate(w.date);
+        if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
+        map[d].wins.push(w);
+      });
+
+      history.forEach((h, idx) => {
+        const d = isoToLocalDate(h.completedAt);
+        if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
+        map[d].tasks.push({ ...h, _histIndex: idx });
+      });
+
+      Object.keys(journalNotes).forEach(d => {
+        if (journalNotes[d] && !map[d]) {
+          map[d] = { date: d, wins: [], tasks: [] };
+        }
+      });
+
+      return Object.values(map).sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function formatJournalDayText(dayObj) {
+      const lines = [`=== ${formatDisplayDate(dayObj.date)} (${dayObj.date}) ===`];
+
+      if (dayObj.wins.length > 0) {
+        lines.push('\nSAVED WINS:');
+        dayObj.wins.forEach(w => {
+          const catName = CATEGORIES[normalizeCategory(w.category)].name;
+          lines.push(`* ${w.title} [${catName}]`);
+          if (w.problem) lines.push(`  Problem: ${w.problem}`);
+          if (w.action) lines.push(`  Action: ${w.action}`);
+          if (w.impact) lines.push(`  Impact: ${w.impact}`);
+          if (w.evidence) lines.push(`  Evidence: ${w.evidence}`);
+        });
+      }
+
+      if (dayObj.tasks.length > 0) {
+        lines.push('\nCOMPLETED TASKS & STAGES:');
+        dayObj.tasks.forEach(t => {
+          const catCode = CATEGORIES[normalizeCategory(t.category)].code;
+          const titleText = t.title || `Completed ${CATEGORIES[normalizeCategory(t.category)].name} item`;
+          lines.push(`- [${t.shift || 'AM'} | ${catCode}] ${titleText}`);
+        });
+      }
+
+      if (journalNotes[dayObj.date]) {
+        lines.push(`\nREFLECTION NOTE:\n${journalNotes[dayObj.date]}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function copyJournalDay(dateKey) {
+      const days = buildJournalByDate();
+      const target = days.find(d => d.date === dateKey);
+      if (!target) return;
+      navigator.clipboard.writeText(formatJournalDayText(target));
+      alert(`Journal entry for ${dateKey} copied to clipboard.`);
+    }
+
+    function copyAllJournal() {
+      const days = buildJournalByDate();
+      if (days.length === 0) return;
+      const fullText = days.map(formatJournalDayText).join('\n\n------------------------------------\n\n');
+      navigator.clipboard.writeText(fullText);
+      alert('Full work & wins journal copied to clipboard.');
+    }
+
+    function renderJournal() {
+      const container = document.getElementById('journalList');
+      let days = buildJournalByDate();
+
+      if (journalFilter === 'wins') {
+        days = days.filter(d => d.wins.length > 0);
+      } else if (journalFilter === 'tasks') {
+        days = days.filter(d => d.tasks.length > 0);
+      }
+
+      if (days.length === 0) {
+        container.innerHTML = `<div class="empty-box">Your journal is empty for this filter. Complete tasks on <strong>Today</strong> or save entries to your <strong>Wins Folder</strong> to automatically build your chronological work journal.</div>`;
+        return;
+      }
+
+      container.innerHTML = days.map(dayObj => {
+        const showWins = journalFilter !== 'tasks' && dayObj.wins.length > 0;
+        const showTasks = journalFilter !== 'wins' && dayObj.tasks.length > 0;
+        const noteVal = journalNotes[dayObj.date] || '';
+
+        const winsHtml = showWins ? `
+          <div class="journal-section-label">Saved Wins (${dayObj.wins.length})</div>
+          ${dayObj.wins.map(w => {
+            const cat = CATEGORIES[normalizeCategory(w.category)];
+            return `
+              <div class="journal-win-box">
+                <div class="journal-win-title">${w.title} <span style="font-size:0.68rem; font-weight:700; color:var(--royal);">(${cat.code})</span></div>
+                ${w.problem ? `<div class="journal-win-detail"><strong>Problem:</strong> ${w.problem}</div>` : ''}
+                ${w.action ? `<div class="journal-win-detail"><strong>Action:</strong> ${w.action}</div>` : ''}
+                ${w.impact ? `<div class="journal-win-detail"><strong>Impact:</strong> ${w.impact}</div>` : ''}
+                ${w.evidence ? `<div class="journal-win-detail"><strong>Evidence:</strong> ${w.evidence}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        ` : '';
+
+        const tasksHtml = showTasks ? `
+          <div class="journal-section-label">Completed Work Log (${dayObj.tasks.length})</div>
+          ${dayObj.tasks.map(t => {
+            const cat = CATEGORIES[normalizeCategory(t.category)];
+            const valTier = VALUE_TIERS[normalizeValueTier(t.valueTier)];
+            const displayTitle = t.title || `${cat.name} task cleared`;
+            const alreadyWin = wins.some(w => w.title.toLowerCase() === displayTitle.toLowerCase() && isoToLocalDate(w.date) === dayObj.date);
+            return `
+              <div class="journal-task-row">
+                <div style="flex:1; min-width:0;">
+                  <div class="journal-task-text">${displayTitle}</div>
+                  <div class="journal-task-meta">
+                    <span>${t.shift || 'AM'} Shift</span>
+                    <span>/</span>
+                    <span>${cat.code}</span>
+                    <span>/</span>
+                    <span>${valTier.label}</span>
+                  </div>
+                </div>
+                ${!alreadyWin ? `<button class="win-pill-btn" onclick="promoteHistoryToWin(${t._histIndex})">+ Win</button>` : `<span class="val-tag val-firm">In Wins</span>`}
+              </div>
+            `;
+          }).join('')}
+        ` : '';
+
+        return `
+          <div class="journal-day-card">
+            <div class="journal-day-head">
+              <div>
+                <div class="journal-day-title">${formatDisplayDate(dayObj.date)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="journal-day-stats">${dayObj.wins.length} Win${dayObj.wins.length === 1 ? '' : 's'} · ${dayObj.tasks.length} Done</span>
+                <button class="sec-action" onclick="copyJournalDay('${dayObj.date}')">Copy</button>
+              </div>
+            </div>
+
+            ${winsHtml}
+            ${tasksHtml}
+
+            <div class="journal-note-box">
+              <div class="journal-section-label" style="margin-top:0;">Daily Reflection / Lesson Note</div>
+              <textarea
+                class="journal-note-input"
+                placeholder="Optional end-of-day takeaway, courtroom observation, or system note for ${dayObj.date}..."
+                onchange="saveJournalNote('${dayObj.date}', this.value)"
+              >${noteVal}</textarea>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function sortList(list) {
@@ -2879,6 +3279,7 @@
       renderMatters();
       renderSystems();
       renderAnalytics();
+      renderJournal();
       renderWins();
     }
 
@@ -2891,6 +3292,7 @@
       document.getElementById('onboardingModal').classList.add('open');
     }
 
+    backfillDoneTasksToHistory();
     renderAll();
   </script>
 </body>
