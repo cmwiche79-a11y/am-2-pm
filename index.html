@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Am2Pm — Daily Focus, Matter Register, System, Journal & Wins</title>
+  <title>Am2Pm — Daily Focus, Matter Register, Disbursements, System & Wins</title>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -140,37 +140,66 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       font-weight: 500;
     }
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--text);
       margin-top: 1px;
     }
     .brand-title span { color: var(--royal); }
-    .status-pill {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .disb-shortcut-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--royal-dark);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+    .disb-shortcut-btn:hover {
+      background: var(--royal);
+      color: var(--white);
+      border-color: var(--royal);
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       background: var(--white);
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      color: var(--royal);
+      color: var(--muted);
       box-shadow: var(--shadow);
+      white-space: nowrap;
     }
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--green);
     }
@@ -502,6 +531,15 @@
       font-weight: 700;
       font-size: 0.66rem;
     }
+    .disb-pill {
+      background: var(--green-soft);
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.66rem;
+    }
 
     .due-tag {
       padding: 2px 7px;
@@ -737,6 +775,120 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    /* Consolidated Disbursements Table */
+    .disb-summary-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .disb-total-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .disb-total-amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .disb-filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .disb-select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .disb-select:focus { border-color: var(--royal); }
+
+    .disb-table-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .disb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      min-width: 440px;
+    }
+    .disb-table th {
+      background: var(--royal-soft);
+      color: var(--royal-dark);
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--royal-border);
+      white-space: nowrap;
+    }
+    .disb-table th.num,
+    .disb-table td.num {
+      text-align: right;
+    }
+    .disb-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--bg);
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.35;
+    }
+    .disb-table tr:last-child td {
+      border-bottom: none;
+    }
+    .disb-matter-cell {
+      font-weight: 700;
+      color: var(--royal-dark);
+      font-size: 0.74rem;
+    }
+    .disb-cat-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .disb-amt-cell {
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .disb-table tfoot td {
+      background: var(--royal-soft);
+      border-top: 1.5px solid var(--royal-border);
+      font-weight: 800;
+      color: var(--royal-dark);
+      padding: 11px 10px;
     }
 
     /* Segmented Control */
@@ -1065,7 +1217,9 @@
       margin-bottom: 12px;
     }
     .sheet input[type="text"],
+    .sheet input[type="number"],
     .sheet input[type="date"],
+    .sheet select,
     .sheet textarea {
       width: 100%;
       padding: 12px 14px;
@@ -1075,12 +1229,14 @@
       margin-bottom: 10px;
       outline: none;
       font-family: inherit;
+      background: var(--white);
     }
     .sheet textarea {
       min-height: 74px;
       resize: vertical;
     }
     .sheet input:focus,
+    .sheet select:focus,
     .sheet textarea:focus { border-color: var(--royal); }
     .chip-label {
       font-size: 0.72rem;
@@ -1180,8 +1336,13 @@
         <div class="brand-sub" id="greetingDate">Good Morning</div>
         <div class="brand-title"><span>Am</span>2<span>Pm</span></div>
       </div>
-      <div class="status-pill">
-        <span class="dot"></span> Offline Ready
+      <div class="topbar-right">
+        <button type="button" class="disb-shortcut-btn" onclick="openDisbursementsTable()">
+          Disbursements (<span id="topDisbTotal">K 0.00</span>)
+        </button>
+        <div class="status-pill">
+          <span class="dot"></span> Offline
+        </div>
       </div>
     </div>
 
@@ -1261,21 +1422,64 @@
       <div id="shiftTaskList" class="task-list"></div>
     </div>
 
-    <!-- VIEW 3: MATTERS & BRING-UP REGISTER -->
+    <!-- VIEW 3: MATTERS & CONSOLIDATED DISBURSEMENTS -->
     <div id="view-matters" class="view">
-      <div class="sec-head">
-        <span class="sec-title">Matter &amp; Bring-Up Register</span>
-        <button class="sec-action" onclick="openMatterSheet()">+ Log File</button>
+      <div class="segmented">
+        <button class="seg-btn active" id="files-subtab-register" onclick="setFilesSubTab('register')">Matter Register</button>
+        <button class="seg-btn" id="files-subtab-disbursements" onclick="setFilesSubTab('disbursements')">Disbursements Table</button>
       </div>
 
-      <div class="segmented four">
-        <button class="seg-btn active" id="matter-filter-due" onclick="setMatterFilter('due')">Due / Overdue</button>
-        <button class="seg-btn" id="matter-filter-active" onclick="setMatterFilter('active')">Active Files</button>
-        <button class="seg-btn" id="matter-filter-closed" onclick="setMatterFilter('closed')">Closed</button>
-        <button class="seg-btn" id="matter-filter-all" onclick="setMatterFilter('all')">All</button>
+      <!-- Matter Register Sub-View -->
+      <div id="filesRegisterSubView">
+        <div class="sec-head">
+          <span class="sec-title">Matter &amp; Bring-Up Register</span>
+          <button class="sec-action" onclick="openMatterSheet()">+ Log File</button>
+        </div>
+
+        <div class="segmented four">
+          <button class="seg-btn active" id="matter-filter-due" onclick="setMatterFilter('due')">Due / Overdue</button>
+          <button class="seg-btn" id="matter-filter-active" onclick="setMatterFilter('active')">Active Files</button>
+          <button class="seg-btn" id="matter-filter-closed" onclick="setMatterFilter('closed')">Closed</button>
+          <button class="seg-btn" id="matter-filter-all" onclick="setMatterFilter('all')">All</button>
+        </div>
+
+        <div id="mattersList" class="task-list"></div>
       </div>
 
-      <div id="mattersList" class="task-list"></div>
+      <!-- Consolidated Disbursements Sub-View -->
+      <div id="filesDisbursementsSubView" style="display:none;">
+        <div class="sec-head">
+          <span class="sec-title">Disbursements Schedule (ZMW)</span>
+          <div class="sec-actions">
+            <button class="sec-action secondary" onclick="copyDisbursementsTable()">Copy Table</button>
+            <button class="sec-action" onclick="openDisbursementSheet()">+ Log Expense</button>
+          </div>
+        </div>
+
+        <div class="disb-summary-bar">
+          <div>
+            <div class="disb-total-label" id="disbScopeLabel">Total Filtered Disbursements</div>
+            <div class="disb-total-amount" id="disbFilteredTotal">K 0.00</div>
+          </div>
+          <button class="compact-add-btn" onclick="openDisbursementSheet()">+ Add Expense</button>
+        </div>
+
+        <div class="disb-filter-row">
+          <select id="disbMatterFilter" class="disb-select" onchange="renderDisbursements()">
+            <option value="all">All Matters / Files</option>
+          </select>
+          <select id="disbCatFilter" class="disb-select" onchange="renderDisbursements()">
+            <option value="all">All Categories</option>
+            <option value="court">Court / Registry Fees</option>
+            <option value="searches">Searches &amp; Statutory</option>
+            <option value="transport">Transport &amp; Logistics</option>
+            <option value="printing">Printing &amp; Commissioning</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div id="disbursementsTableContainer"></div>
+      </div>
     </div>
 
     <!-- VIEW 4: SYSTEM (ADMIN, BRAND & SOP BUILDER) -->
@@ -1398,6 +1602,13 @@
               <div class="breakdown-sub" id="profScheduleSub">08:00 – 17:00 (PM: 17:00+ &amp; career/personal)</div>
             </div>
             <button class="sec-action" onclick="openScheduleEditor()">Edit</button>
+          </div>
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-name">Total Disbursements Logged (ZMW)</div>
+              <div class="breakdown-sub">Out-of-pocket expenses across matters</div>
+            </div>
+            <div class="breakdown-pct" id="profDisbTotal">K 0.00</div>
           </div>
           <div class="breakdown-row">
             <div>
@@ -1545,6 +1756,37 @@
       </div>
     </div>
 
+    <!-- Slide-Up Log Disbursement Bottom Sheet -->
+    <div class="sheet-backdrop" id="disbSheetBackdrop" onclick="closeDisbSheetOnBg(event)">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Log Disbursement / Expense (ZMW)</div>
+
+        <div class="chip-label">Matter / File</div>
+        <select id="disbMatterSelect"></select>
+
+        <div class="chip-label">Disbursement / Expense Description</div>
+        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, Transport to Registry" />
+
+        <div class="chip-label">Amount (Kwacha — K)</div>
+        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="e.g., 250.00" />
+
+        <div class="chip-label">Date Paid</div>
+        <input id="disbDateInput" type="date" />
+
+        <div class="chip-label">Expense Category</div>
+        <div class="chip-row" id="disbCatChips">
+          <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry</button>
+          <button type="button" class="choice-chip" data-val="searches" onclick="pickChip('disbCatChips', this)">Searches &amp; Statutory</button>
+          <button type="button" class="choice-chip" data-val="transport" onclick="pickChip('disbCatChips', this)">Transport &amp; Logistics</button>
+          <button type="button" class="choice-chip" data-val="printing" onclick="pickChip('disbCatChips', this)">Printing &amp; Commissioning</button>
+          <button type="button" class="choice-chip" data-val="other" onclick="pickChip('disbCatChips', this)">Other</button>
+        </div>
+
+        <button class="save-task-btn" onclick="saveDisbursement()">Save Disbursement</button>
+      </div>
+    </div>
+
     <!-- Slide-Up System Entry / SOP Bottom Sheet -->
     <div class="sheet-backdrop" id="systemSheetBackdrop" onclick="closeSystemSheetOnBg(event)">
       <div class="sheet">
@@ -1623,6 +1865,7 @@
     let history = JSON.parse(localStorage.getItem('am2pm_history')) || [];
     let wins = JSON.parse(localStorage.getItem('am2pm_wins')) || [];
     let matters = JSON.parse(localStorage.getItem('am2pm_matters')) || [];
+    let disbursements = JSON.parse(localStorage.getItem('am2pm_disbursements')) || [];
     let systems = JSON.parse(localStorage.getItem('am2pm_systems')) || [];
     let journalNotes = JSON.parse(localStorage.getItem('am2pm_journal_notes')) || {};
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
@@ -1632,6 +1875,7 @@
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
     let systemAreaFilter = 'all';
+    let filesSubTab = 'register';
     let matterFilter = 'active';
     let currentShiftTab = 'AM';
     let analyticsRange = 'week';
@@ -1651,6 +1895,14 @@
       probate: { name: 'Probate', code: 'PRB', bg: 'bg-probate' },
       corporate: { name: 'Corporate Advisory & Compliance', code: 'COR', bg: 'bg-corporate' },
       general: { name: 'General / Personal', code: 'GEN', bg: 'bg-general' }
+    };
+
+    const DISB_CATEGORIES = {
+      court: 'Court / Registry',
+      searches: 'Searches & Statutory',
+      transport: 'Transport & Logistics',
+      printing: 'Printing & Commissioning',
+      other: 'Other'
     };
 
     const VALUE_TIERS = {
@@ -1677,6 +1929,11 @@
       { target: 100, label: 'Century Achiever' },
       { target: 250, label: 'Unstoppable' }
     ];
+
+    function formatKwacha(amount) {
+      const num = Number(amount) || 0;
+      return `K ${num.toLocaleString('en-ZM', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
 
     function timeToMinutes(hhmm) {
       const [h, m] = (hhmm || '08:00').split(':').map(Number);
@@ -1899,6 +2156,7 @@
       localStorage.setItem('am2pm_history', JSON.stringify(history));
       localStorage.setItem('am2pm_wins', JSON.stringify(wins));
       localStorage.setItem('am2pm_matters', JSON.stringify(matters));
+      localStorage.setItem('am2pm_disbursements', JSON.stringify(disbursements));
       localStorage.setItem('am2pm_systems', JSON.stringify(systems));
       localStorage.setItem('am2pm_journal_notes', JSON.stringify(journalNotes));
       renderAll();
@@ -1910,6 +2168,29 @@
       document.getElementById(`view-${viewName}`).classList.add('active');
       document.getElementById(`nav-${viewName}`).classList.add('active');
       renderAll();
+    }
+
+    function setFilesSubTab(tab) {
+      filesSubTab = tab;
+      document.getElementById('files-subtab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('files-subtab-disbursements').classList.toggle('active', tab === 'disbursements');
+      document.getElementById('filesRegisterSubView').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('filesDisbursementsSubView').style.display = tab === 'disbursements' ? 'block' : 'none';
+      if (tab === 'disbursements') {
+        renderDisbursements();
+      } else {
+        renderMatters();
+      }
+    }
+
+    function openDisbursementsTable(matterId = null) {
+      switchView('matters');
+      setFilesSubTab('disbursements');
+      if (matterId !== null) {
+        const sel = document.getElementById('disbMatterFilter');
+        if (sel) sel.value = String(matterId);
+        renderDisbursements();
+      }
     }
 
     function setRecordSubTab(tab) {
@@ -1955,6 +2236,188 @@
       document.querySelectorAll(`#${groupId} .choice-chip`).forEach(c => {
         c.classList.toggle('selected', c.getAttribute('data-val') === val);
       });
+    }
+
+    /* Disbursements Functions */
+    function getMatterLabel(matterId) {
+      if (!matterId || matterId === 'general') return 'General / Office Petty Cash';
+      const m = matters.find(item => String(item.id) === String(matterId));
+      if (!m) return 'Unassigned File';
+      return m.ref ? `${m.ref} — ${m.title}` : m.title;
+    }
+
+    function getMatterDisbursementTotal(matterId) {
+      return disbursements
+        .filter(d => String(d.matterId) === String(matterId))
+        .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+    }
+
+    function getAllDisbursementsTotal() {
+      return disbursements.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+    }
+
+    function populateMatterDropdowns() {
+      const sheetSel = document.getElementById('disbMatterSelect');
+      const filterSel = document.getElementById('disbMatterFilter');
+      const prevFilterVal = filterSel ? filterSel.value : 'all';
+
+      const matterOptions = matters.map(m => {
+        const label = m.ref ? `${m.ref} — ${m.title}` : m.title;
+        return `<option value="${m.id}">${label}</option>`;
+      }).join('');
+
+      if (sheetSel) {
+        sheetSel.innerHTML = matterOptions + `<option value="general">General / Office Petty Cash</option>`;
+      }
+
+      if (filterSel) {
+        filterSel.innerHTML =
+          `<option value="all">All Matters / Files</option>` +
+          matterOptions +
+          `<option value="general">General / Office Petty Cash</option>`;
+        if ([...filterSel.options].some(o => o.value === prevFilterVal)) {
+          filterSel.value = prevFilterVal;
+        }
+      }
+    }
+
+    function openDisbursementSheet(preselectedMatterId = null) {
+      populateMatterDropdowns();
+      const sheetSel = document.getElementById('disbMatterSelect');
+      if (preselectedMatterId !== null && sheetSel) {
+        sheetSel.value = String(preselectedMatterId);
+      } else {
+        const currentFilter = document.getElementById('disbMatterFilter');
+        if (currentFilter && currentFilter.value !== 'all' && sheetSel) {
+          sheetSel.value = currentFilter.value;
+        }
+      }
+
+      document.getElementById('disbDescInput').value = '';
+      document.getElementById('disbAmountInput').value = '';
+      document.getElementById('disbDateInput').value = todayISO();
+      setChipGroupValue('disbCatChips', 'court');
+
+      document.getElementById('disbSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('disbDescInput').focus(), 100);
+    }
+
+    function closeDisbSheetOnBg(e) {
+      if (e.target.id === 'disbSheetBackdrop') {
+        document.getElementById('disbSheetBackdrop').classList.remove('open');
+      }
+    }
+
+    function saveDisbursement() {
+      const desc = document.getElementById('disbDescInput').value.trim();
+      const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
+      if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
+
+      const matterId = document.getElementById('disbMatterSelect').value || 'general';
+      const date = document.getElementById('disbDateInput').value || todayISO();
+      const category = getChipVal('disbCatChips') || 'other';
+
+      disbursements.unshift({
+        id: Date.now(),
+        matterId,
+        description: desc,
+        amount: Math.round(rawAmt * 100) / 100,
+        date,
+        category
+      });
+
+      document.getElementById('disbSheetBackdrop').classList.remove('open');
+      save();
+      openDisbursementsTable();
+    }
+
+    function deleteDisbursement(disbId) {
+      disbursements = disbursements.filter(d => d.id !== disbId);
+      save();
+    }
+
+    function getFilteredDisbursements() {
+      const matterVal = document.getElementById('disbMatterFilter') ? document.getElementById('disbMatterFilter').value : 'all';
+      const catVal = document.getElementById('disbCatFilter') ? document.getElementById('disbCatFilter').value : 'all';
+
+      return disbursements
+        .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
+        .filter(d => catVal === 'all' || d.category === catVal)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function copyDisbursementsTable() {
+      const rows = getFilteredDisbursements();
+      if (rows.length === 0) return;
+      const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+      const lines = [
+        'DISBURSEMENTS SCHEDULE (ZMW)',
+        'Date | Matter / File | Expense | Category | Amount (ZMW)',
+        '----------------------------------------------------------------------'
+      ];
+      rows.forEach(d => {
+        const catLabel = DISB_CATEGORIES[d.category] || 'Other';
+        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
+      });
+      lines.push('----------------------------------------------------------------------');
+      lines.push(`TOTAL DISBURSEMENTS: ${formatKwacha(total)}`);
+      navigator.clipboard.writeText(lines.join('\n'));
+      alert('Disbursements table copied to clipboard.');
+    }
+
+    function renderDisbursements() {
+      populateMatterDropdowns();
+      const rows = getFilteredDisbursements();
+      const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+
+      const matterVal = document.getElementById('disbMatterFilter').value;
+      document.getElementById('disbScopeLabel').textContent =
+        matterVal === 'all'
+          ? `Total Disbursements (${rows.length} item${rows.length === 1 ? '' : 's'})`
+          : `${getMatterLabel(matterVal)} (${rows.length} item${rows.length === 1 ? '' : 's'})`;
+      document.getElementById('disbFilteredTotal').textContent = formatKwacha(total);
+
+      const container = document.getElementById('disbursementsTableContainer');
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, transport, or printing in Kwacha.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="disb-table-card">
+          <table class="disb-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Matter</th>
+                <th>Disbursement</th>
+                <th>Category</th>
+                <th class="num">Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(d => `
+                <tr>
+                  <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
+                  <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
+                  <td>${d.description}</td>
+                  <td><span class="disb-cat-badge">${DISB_CATEGORIES[d.category] || 'Other'}</span></td>
+                  <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
+                  <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Total Disbursements (${rows.length})</td>
+                <td class="num">${formatKwacha(total)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
     }
 
     /* System & SOP Functions */
@@ -2156,6 +2619,7 @@
       document.getElementById('matterSheetBackdrop').classList.remove('open');
       save();
       switchView('matters');
+      setFilesSubTab('register');
     }
 
     function addMatterLog(matterId) {
@@ -2249,6 +2713,7 @@
     function openDueMatters() {
       matterFilter = 'due';
       switchView('matters');
+      setFilesSubTab('register');
     }
 
     function getDueMattersCount() {
@@ -3010,6 +3475,7 @@
         const cat = CATEGORIES[normalizeCategory(m.category)];
         const isClosed = m.status === 'closed';
         const isOpen = !!openMatterDrawers[m.id];
+        const matterDisbSum = getMatterDisbursementTotal(m.id);
 
         let dueBadge = '';
         if (!isClosed && m.followUpDate) {
@@ -3032,6 +3498,7 @@
                 <div class="task-title">${m.ref ? `${m.ref} — ` : ''}${m.title}</div>
                 <div class="task-meta">
                   ${dueBadge}
+                  ${matterDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable(${m.id})">Disb: ${formatKwacha(matterDisbSum)}</span>` : ''}
                   <span>${cat.name}</span>
                   <span>/</span>
                   <span>${logs.length} log${logs.length === 1 ? '' : 's'}</span>
@@ -3044,7 +3511,8 @@
                 Next: ${m.nextStep} <span>(${isOpen ? 'Hide' : 'Log & Follow-Up'})</span>
               </div>
               <div class="task-actions">
-                ${!isClosed ? `<button class="win-pill-btn" onclick="pushMatterToToday(${m.id})">+ To Today</button>` : ''}
+                <button class="win-pill-btn" onclick="openDisbursementSheet(${m.id})">+ K</button>
+                ${!isClosed ? `<button class="win-pill-btn" onclick="pushMatterToToday(${m.id})">+ Today</button>` : ''}
                 <button class="check-circle" onclick="toggleMatterClosed(${m.id})">${isClosed ? 'REOPEN' : 'CLOSE'}</button>
                 <button class="del-btn" onclick="deleteMatter(${m.id})">DEL</button>
               </div>
@@ -3205,6 +3673,7 @@
       const sched = getActiveSchedule();
       document.getElementById('profScheduleSub').textContent = `${sched.start} – ${sched.end} (PM: ${sched.end}+ & career/personal)`;
       document.getElementById('profileRankBadge').textContent = currentBadge;
+      document.getElementById('profDisbTotal').textContent = formatKwacha(getAllDisbursementsTotal());
       document.getElementById('profSystemsCount').textContent = systems.length;
       document.getElementById('profActiveMatters').textContent = matters.filter(m => m.status !== 'closed').length;
       document.getElementById('profTotal').textContent = totalAll;
@@ -3252,6 +3721,7 @@
     function copyReport() {
       const total = history.length;
       const activeFiles = matters.filter(m => m.status !== 'closed').length;
+      const disbTotal = formatKwacha(getAllDisbursementsTotal());
       const firmCount = history.filter(h => normalizeValueTier(h.valueTier) === 'firm').length;
       const careerCount = history.filter(h => normalizeValueTier(h.valueTier) === 'career').length;
       const boundedCount = history.filter(h => normalizeValueTier(h.valueTier) === 'bounded').length;
@@ -3260,7 +3730,7 @@
       const prob = history.filter(h => normalizeCategory(h.category) === 'probate').length;
       const corp = history.filter(h => normalizeCategory(h.category) === 'corporate').length;
       const gen = history.filter(h => normalizeCategory(h.category) === 'general').length;
-      const text = `Am2Pm Progress Summary:\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
+      const text = `Am2Pm Progress Summary:\n- Total Disbursements Logged: ${disbTotal}\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
       navigator.clipboard.writeText(text);
       alert('Progress summary copied to clipboard.');
     }
@@ -3274,9 +3744,11 @@
 
     function renderAll() {
       setGreeting();
+      document.getElementById('topDisbTotal').textContent = formatKwacha(getAllDisbursementsTotal());
       renderHome();
       renderShifts();
       renderMatters();
+      renderDisbursements();
       renderSystems();
       renderAnalytics();
       renderJournal();
