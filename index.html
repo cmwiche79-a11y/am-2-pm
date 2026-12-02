@@ -539,6 +539,7 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.66rem;
+      cursor: pointer;
     }
 
     .due-tag {
@@ -807,6 +808,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-bottom: 8px;
+    }
+    .disb-filter-row-full {
       margin-bottom: 12px;
     }
     .disb-select {
@@ -834,7 +838,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.76rem;
-      min-width: 440px;
+      min-width: 520px;
     }
     .disb-table th {
       background: var(--royal-soft);
@@ -866,6 +870,11 @@
       font-weight: 700;
       color: var(--royal-dark);
       font-size: 0.74rem;
+    }
+    .disb-task-cell {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
     }
     .disb-cat-badge {
       display: inline-block;
@@ -1478,6 +1487,12 @@
           </select>
         </div>
 
+        <div class="disb-filter-row-full">
+          <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()">
+            <option value="all">All Tasks</option>
+          </select>
+        </div>
+
         <div id="disbursementsTableContainer"></div>
       </div>
     </div>
@@ -1606,7 +1621,7 @@
           <div class="breakdown-row">
             <div>
               <div class="breakdown-name">Total Disbursements Logged (ZMW)</div>
-              <div class="breakdown-sub">Out-of-pocket expenses across matters</div>
+              <div class="breakdown-sub">Out-of-pocket expenses across matters &amp; tasks</div>
             </div>
             <div class="breakdown-pct" id="profDisbTotal">K 0.00</div>
           </div>
@@ -1761,6 +1776,9 @@
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title">Log Disbursement / Expense (ZMW)</div>
+
+        <div class="chip-label">Related Task (Optional)</div>
+        <select id="disbTaskSelect"></select>
 
         <div class="chip-label">Matter / File</div>
         <select id="disbMatterSelect"></select>
@@ -2183,14 +2201,19 @@
       }
     }
 
-    function openDisbursementsTable(matterId = null) {
+    function openDisbursementsTable({ matterId = null, taskId = null } = {}) {
       switchView('matters');
       setFilesSubTab('disbursements');
+      populateDisbursementDropdowns();
       if (matterId !== null) {
-        const sel = document.getElementById('disbMatterFilter');
-        if (sel) sel.value = String(matterId);
-        renderDisbursements();
+        const mSel = document.getElementById('disbMatterFilter');
+        if (mSel) mSel.value = String(matterId);
       }
+      if (taskId !== null) {
+        const tSel = document.getElementById('disbTaskFilter');
+        if (tSel) tSel.value = String(taskId);
+      }
+      renderDisbursements();
     }
 
     function setRecordSubTab(tab) {
@@ -2246,9 +2269,24 @@
       return m.ref ? `${m.ref} — ${m.title}` : m.title;
     }
 
+    function getTaskLabel(taskId, fallbackTitle = '') {
+      if (!taskId || taskId === 'none') return fallbackTitle || '—';
+      const t = tasks.find(item => String(item.id) === String(taskId));
+      if (t) return t.title;
+      const h = history.find(item => String(item.taskId) === String(taskId));
+      if (h && h.title) return h.title;
+      return fallbackTitle || '—';
+    }
+
     function getMatterDisbursementTotal(matterId) {
       return disbursements
         .filter(d => String(d.matterId) === String(matterId))
+        .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+    }
+
+    function getTaskDisbursementTotal(taskId) {
+      return disbursements
+        .filter(d => d.taskId && String(d.taskId) === String(taskId))
         .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
     }
 
@@ -2256,40 +2294,75 @@
       return disbursements.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
     }
 
-    function populateMatterDropdowns() {
-      const sheetSel = document.getElementById('disbMatterSelect');
-      const filterSel = document.getElementById('disbMatterFilter');
-      const prevFilterVal = filterSel ? filterSel.value : 'all';
+    function populateDisbursementDropdowns() {
+      const taskSheetSel = document.getElementById('disbTaskSelect');
+      const taskFilterSel = document.getElementById('disbTaskFilter');
+      const matterSheetSel = document.getElementById('disbMatterSelect');
+      const matterFilterSel = document.getElementById('disbMatterFilter');
+
+      const prevTaskFilter = taskFilterSel ? taskFilterSel.value : 'all';
+      const prevMatterFilter = matterFilterSel ? matterFilterSel.value : 'all';
+
+      const taskOptions = tasks.map(t => {
+        const statusTag = t.done ? ' [Done]' : '';
+        return `<option value="${t.id}">${t.title}${statusTag}</option>`;
+      }).join('');
+
+      if (taskSheetSel) {
+        taskSheetSel.innerHTML = `<option value="none">No Specific Task (Matter / General)</option>` + taskOptions;
+      }
+
+      if (taskFilterSel) {
+        taskFilterSel.innerHTML =
+          `<option value="all">All Tasks</option>` +
+          `<option value="none">No Specific Task</option>` +
+          taskOptions;
+        if ([...taskFilterSel.options].some(o => o.value === prevTaskFilter)) {
+          taskFilterSel.value = prevTaskFilter;
+        }
+      }
 
       const matterOptions = matters.map(m => {
         const label = m.ref ? `${m.ref} — ${m.title}` : m.title;
         return `<option value="${m.id}">${label}</option>`;
       }).join('');
 
-      if (sheetSel) {
-        sheetSel.innerHTML = matterOptions + `<option value="general">General / Office Petty Cash</option>`;
+      if (matterSheetSel) {
+        matterSheetSel.innerHTML = matterOptions + `<option value="general">General / Office Petty Cash</option>`;
       }
 
-      if (filterSel) {
-        filterSel.innerHTML =
+      if (matterFilterSel) {
+        matterFilterSel.innerHTML =
           `<option value="all">All Matters / Files</option>` +
           matterOptions +
           `<option value="general">General / Office Petty Cash</option>`;
-        if ([...filterSel.options].some(o => o.value === prevFilterVal)) {
-          filterSel.value = prevFilterVal;
+        if ([...matterFilterSel.options].some(o => o.value === prevMatterFilter)) {
+          matterFilterSel.value = prevMatterFilter;
         }
       }
     }
 
-    function openDisbursementSheet(preselectedMatterId = null) {
-      populateMatterDropdowns();
-      const sheetSel = document.getElementById('disbMatterSelect');
-      if (preselectedMatterId !== null && sheetSel) {
-        sheetSel.value = String(preselectedMatterId);
-      } else {
-        const currentFilter = document.getElementById('disbMatterFilter');
-        if (currentFilter && currentFilter.value !== 'all' && sheetSel) {
-          sheetSel.value = currentFilter.value;
+    function openDisbursementSheet({ matterId = null, taskId = null } = {}) {
+      populateDisbursementDropdowns();
+
+      const taskSel = document.getElementById('disbTaskSelect');
+      const matterSel = document.getElementById('disbMatterSelect');
+
+      if (taskSel) {
+        if (taskId !== null) {
+          taskSel.value = String(taskId);
+        } else {
+          const tFilter = document.getElementById('disbTaskFilter');
+          taskSel.value = (tFilter && tFilter.value !== 'all') ? tFilter.value : 'none';
+        }
+      }
+
+      if (matterSel) {
+        if (matterId !== null) {
+          matterSel.value = String(matterId);
+        } else {
+          const mFilter = document.getElementById('disbMatterFilter');
+          matterSel.value = (mFilter && mFilter.value !== 'all') ? mFilter.value : (matters[0] ? String(matters[0].id) : 'general');
         }
       }
 
@@ -2313,12 +2386,19 @@
       const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
       if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
 
+      const taskVal = document.getElementById('disbTaskSelect').value || 'none';
+      const taskId = taskVal === 'none' ? null : taskVal;
+      const linkedTask = taskId ? tasks.find(t => String(t.id) === String(taskId)) : null;
+      const taskTitle = linkedTask ? linkedTask.title : '';
+
       const matterId = document.getElementById('disbMatterSelect').value || 'general';
       const date = document.getElementById('disbDateInput').value || todayISO();
       const category = getChipVal('disbCatChips') || 'other';
 
       disbursements.unshift({
         id: Date.now(),
+        taskId,
+        taskTitle,
         matterId,
         description: desc,
         amount: Math.round(rawAmt * 100) / 100,
@@ -2339,10 +2419,16 @@
     function getFilteredDisbursements() {
       const matterVal = document.getElementById('disbMatterFilter') ? document.getElementById('disbMatterFilter').value : 'all';
       const catVal = document.getElementById('disbCatFilter') ? document.getElementById('disbCatFilter').value : 'all';
+      const taskVal = document.getElementById('disbTaskFilter') ? document.getElementById('disbTaskFilter').value : 'all';
 
       return disbursements
         .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
         .filter(d => catVal === 'all' || d.category === catVal)
+        .filter(d => {
+          if (taskVal === 'all') return true;
+          if (taskVal === 'none') return !d.taskId;
+          return String(d.taskId) === String(taskVal);
+        })
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
 
@@ -2352,29 +2438,34 @@
       const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
       const lines = [
         'DISBURSEMENTS SCHEDULE (ZMW)',
-        'Date | Matter / File | Expense | Category | Amount (ZMW)',
-        '----------------------------------------------------------------------'
+        'Date | Matter / File | Task | Expense | Category | Amount (ZMW)',
+        '------------------------------------------------------------------------------'
       ];
       rows.forEach(d => {
         const catLabel = DISB_CATEGORIES[d.category] || 'Other';
-        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
+        const taskName = getTaskLabel(d.taskId, d.taskTitle);
+        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
       });
-      lines.push('----------------------------------------------------------------------');
+      lines.push('------------------------------------------------------------------------------');
       lines.push(`TOTAL DISBURSEMENTS: ${formatKwacha(total)}`);
       navigator.clipboard.writeText(lines.join('\n'));
       alert('Disbursements table copied to clipboard.');
     }
 
     function renderDisbursements() {
-      populateMatterDropdowns();
+      populateDisbursementDropdowns();
       const rows = getFilteredDisbursements();
       const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
 
       const matterVal = document.getElementById('disbMatterFilter').value;
-      document.getElementById('disbScopeLabel').textContent =
-        matterVal === 'all'
-          ? `Total Disbursements (${rows.length} item${rows.length === 1 ? '' : 's'})`
-          : `${getMatterLabel(matterVal)} (${rows.length} item${rows.length === 1 ? '' : 's'})`;
+      const taskVal = document.getElementById('disbTaskFilter').value;
+      let scopeText = `Total Disbursements (${rows.length} item${rows.length === 1 ? '' : 's'})`;
+      if (taskVal !== 'all' && taskVal !== 'none') {
+        scopeText = `Task: ${getTaskLabel(taskVal)} (${rows.length})`;
+      } else if (matterVal !== 'all') {
+        scopeText = `${getMatterLabel(matterVal)} (${rows.length})`;
+      }
+      document.getElementById('disbScopeLabel').textContent = scopeText;
       document.getElementById('disbFilteredTotal').textContent = formatKwacha(total);
 
       const container = document.getElementById('disbursementsTableContainer');
@@ -2390,6 +2481,7 @@
               <tr>
                 <th>Date</th>
                 <th>Matter</th>
+                <th>Task</th>
                 <th>Disbursement</th>
                 <th>Category</th>
                 <th class="num">Amount</th>
@@ -2397,20 +2489,24 @@
               </tr>
             </thead>
             <tbody>
-              ${rows.map(d => `
-                <tr>
-                  <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
-                  <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
-                  <td>${d.description}</td>
-                  <td><span class="disb-cat-badge">${DISB_CATEGORIES[d.category] || 'Other'}</span></td>
-                  <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
-                  <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
-                </tr>
-              `).join('')}
+              ${rows.map(d => {
+                const taskName = getTaskLabel(d.taskId, d.taskTitle);
+                return `
+                  <tr>
+                    <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
+                    <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
+                    <td class="disb-task-cell">${taskName}</td>
+                    <td>${d.description}</td>
+                    <td><span class="disb-cat-badge">${DISB_CATEGORIES[d.category] || 'Other'}</span></td>
+                    <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
+                    <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
             <tfoot>
               <tr>
-                <td colspan="4">Total Disbursements (${rows.length})</td>
+                <td colspan="5">Total Disbursements (${rows.length})</td>
                 <td class="num">${formatKwacha(total)}</td>
                 <td></td>
               </tr>
@@ -3284,6 +3380,7 @@
       const hasStages = Array.isArray(task.stages) && task.stages.length > 0;
       const showStagePanel = hasStages || task.tracksHurdles;
       const isOpen = !!openDrawers[task.id];
+      const taskDisbSum = getTaskDisbursementTotal(task.id);
 
       let hurdleSummary = 'Hurdles';
       let stageDrawerHtml = '';
@@ -3334,6 +3431,7 @@
             <div class="task-meta">
               ${task.isCallback && !task.done ? '<span class="cb-tag">CALLBACK</span>' : ''}
               <span class="val-tag ${valTier.cls}">${valTier.label}</span>
+              ${taskDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ taskId: ${task.id} })">Disb: ${formatKwacha(taskDisbSum)}</span>` : ''}
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
               <span>${task.shift} Shift</span>
@@ -3346,6 +3444,7 @@
             : `<div class="stage-inline-trigger" style="color:var(--muted); font-weight:500;">Single action</div>`
           }
           <div class="task-actions">
+            <button class="win-pill-btn" onclick="openDisbursementSheet({ taskId: ${task.id} })">+ K</button>
             <button class="win-pill-btn" onclick="openWinFromTask(${task.id})">Save Win</button>
             <button class="check-circle" onclick="toggleTask(${task.id})">${task.done ? 'DONE' : 'CLOSE'}</button>
             <button class="del-btn" onclick="deleteTask(${task.id})">DEL</button>
@@ -3498,7 +3597,7 @@
                 <div class="task-title">${m.ref ? `${m.ref} — ` : ''}${m.title}</div>
                 <div class="task-meta">
                   ${dueBadge}
-                  ${matterDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable(${m.id})">Disb: ${formatKwacha(matterDisbSum)}</span>` : ''}
+                  ${matterDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ matterId: ${m.id} })">Disb: ${formatKwacha(matterDisbSum)}</span>` : ''}
                   <span>${cat.name}</span>
                   <span>/</span>
                   <span>${logs.length} log${logs.length === 1 ? '' : 's'}</span>
@@ -3511,7 +3610,7 @@
                 Next: ${m.nextStep} <span>(${isOpen ? 'Hide' : 'Log & Follow-Up'})</span>
               </div>
               <div class="task-actions">
-                <button class="win-pill-btn" onclick="openDisbursementSheet(${m.id})">+ K</button>
+                <button class="win-pill-btn" onclick="openDisbursementSheet({ matterId: ${m.id} })">+ K</button>
                 ${!isClosed ? `<button class="win-pill-btn" onclick="pushMatterToToday(${m.id})">+ Today</button>` : ''}
                 <button class="check-circle" onclick="toggleMatterClosed(${m.id})">${isClosed ? 'REOPEN' : 'CLOSE'}</button>
                 <button class="del-btn" onclick="deleteMatter(${m.id})">DEL</button>
