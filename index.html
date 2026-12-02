@@ -882,6 +882,9 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+    .disb-filter-row-full {
+      margin-bottom: 12px;
+    }
     .disb-select {
       width: 100%;
       padding: 9px 10px;
@@ -896,56 +899,6 @@
     }
     .disb-select:focus { border-color: var(--royal); }
 
-    .consent-box {
-      background: var(--royal-soft);
-      border: 1px solid var(--royal-border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin: 6px 0 10px;
-    }
-    .consent-check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--royal-dark);
-      line-height: 1.35;
-      cursor: pointer;
-    }
-    .consent-check-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin-top: 1px;
-      accent-color: var(--royal);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .consent-hint {
-      font-size: 0.71rem;
-      color: var(--muted);
-      margin-top: 4px;
-      padding-left: 26px;
-      line-height: 1.35;
-    }
-    .paycat-badge {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      font-size: 0.62rem;
-      font-weight: 800;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-    .paycat-badge.unassigned {
-      background: var(--bg);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
     .disb-table-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -957,7 +910,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.76rem;
-      min-width: 560px;
+      min-width: 540px;
     }
     .disb-table th {
       background: var(--royal-soft);
@@ -997,10 +950,11 @@
     }
     .disb-cat-badge {
       display: inline-block;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: var(--bg);
-      color: var(--muted);
+      background: var(--royal-soft);
+      color: var(--royal-dark);
+      border: 1px solid var(--royal-border);
       font-size: 0.64rem;
       font-weight: 700;
       white-space: nowrap;
@@ -1617,23 +1571,18 @@
             <option value="all">All Matters / Files</option>
           </select>
           <select id="disbCatFilter" class="disb-select" onchange="renderDisbursements()">
-            <option value="all">All Categories</option>
+            <option value="all">All Payment Categories</option>
             <option value="court">Court / Registry Fees</option>
-            <option value="searches">Searches &amp; Statutory</option>
+            <option value="searches">Searches &amp; Statutory Fees</option>
+            <option value="state_consent">State Consent to Assign</option>
             <option value="transport">Transport &amp; Logistics</option>
             <option value="printing">Printing &amp; Commissioning</option>
-            <option value="other">Other</option>
           </select>
         </div>
 
-        <div class="disb-filter-row">
+        <div class="disb-filter-row-full">
           <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()">
             <option value="all">All Tasks</option>
-          </select>
-          <select id="disbPayConsentFilter" class="disb-select" onchange="renderDisbursements()">
-            <option value="all">All Payment Consent</option>
-            <option value="consented">Payment Category Assigned</option>
-            <option value="unassigned">Unassigned</option>
           </select>
         </div>
 
@@ -1929,7 +1878,7 @@
         <select id="disbMatterSelect"></select>
 
         <div class="chip-label">Disbursement / Expense Description</div>
-        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, Transport to Registry" />
+        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, Consent to Assign Fee" />
 
         <div class="chip-label">Amount (Kwacha — K)</div>
         <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="e.g., 250.00" />
@@ -1937,23 +1886,13 @@
         <div class="chip-label">Date Paid</div>
         <input id="disbDateInput" type="date" />
 
-        <div class="chip-label">Expense Category</div>
+        <div class="chip-label">Payment Category</div>
         <div class="chip-row" id="disbCatChips">
-          <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry</button>
-          <button type="button" class="choice-chip" data-val="searches" onclick="pickChip('disbCatChips', this)">Searches &amp; Statutory</button>
+          <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry Fees</button>
+          <button type="button" class="choice-chip" data-val="searches" onclick="pickChip('disbCatChips', this)">Searches &amp; Statutory Fees</button>
+          <button type="button" class="choice-chip" data-val="state_consent" onclick="pickChip('disbCatChips', this)">State Consent to Assign</button>
           <button type="button" class="choice-chip" data-val="transport" onclick="pickChip('disbCatChips', this)">Transport &amp; Logistics</button>
           <button type="button" class="choice-chip" data-val="printing" onclick="pickChip('disbCatChips', this)">Printing &amp; Commissioning</button>
-          <button type="button" class="choice-chip" data-val="other" onclick="pickChip('disbCatChips', this)">Other</button>
-        </div>
-
-        <div class="consent-box">
-          <label class="consent-check-label" for="disbPaymentConsent">
-            <input id="disbPaymentConsent" type="checkbox" checked />
-            <span>Consent to assign this entry to a payment category</span>
-          </label>
-          <div class="consent-hint">
-            Confirms this entry is classified under its selected payment category for billing &amp; expense reporting.
-          </div>
         </div>
 
         <button class="save-task-btn" onclick="saveDisbursement()">Save Disbursement</button>
@@ -2045,7 +1984,7 @@
 
     let openDrawers = {};
     let openMatterDrawers = {};
-    let editingHurdleKey = null; // `${taskId}_${stageIdx}`
+    let editingHurdleKey = null;
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
     let systemAreaFilter = 'all';
@@ -2073,11 +2012,11 @@
     };
 
     const DISB_CATEGORIES = {
-      court: 'Court / Registry',
-      searches: 'Searches & Statutory',
+      court: 'Court / Registry Fees',
+      searches: 'Searches & Statutory Fees',
+      state_consent: 'State Consent to Assign',
       transport: 'Transport & Logistics',
-      printing: 'Printing & Commissioning',
-      other: 'Other'
+      printing: 'Printing & Commissioning'
     };
 
     const VALUE_TIERS = {
@@ -2104,6 +2043,12 @@
       { target: 100, label: 'Century Achiever' },
       { target: 250, label: 'Unstoppable' }
     ];
+
+    function normalizeDisbCategory(cat) {
+      if (DISB_CATEGORIES[cat]) return cat;
+      if (cat === 'other') return 'state_consent';
+      return 'court';
+    }
 
     function formatKwacha(amount) {
       const num = Number(amount) || 0;
@@ -2581,8 +2526,6 @@
       document.getElementById('disbAmountInput').value = '';
       document.getElementById('disbDateInput').value = todayISO();
       setChipGroupValue('disbCatChips', 'court');
-      const consentCheckbox = document.getElementById('disbPaymentConsent');
-      if (consentCheckbox) consentCheckbox.checked = true;
 
       document.getElementById('disbSheetBackdrop').classList.add('open');
       setTimeout(() => document.getElementById('disbDescInput').focus(), 100);
@@ -2599,9 +2542,6 @@
       const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
       if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
 
-      const consentCheckbox = document.getElementById('disbPaymentConsent');
-      const paymentConsent = consentCheckbox ? !!consentCheckbox.checked : true;
-
       const taskVal = document.getElementById('disbTaskSelect').value || 'none';
       const taskId = taskVal === 'none' ? null : taskVal;
       const linkedTask = taskId ? tasks.find(t => String(t.id) === String(taskId)) : null;
@@ -2609,7 +2549,7 @@
 
       const matterId = document.getElementById('disbMatterSelect').value || 'general';
       const date = document.getElementById('disbDateInput').value || todayISO();
-      const category = getChipVal('disbCatChips') || 'other';
+      const category = normalizeDisbCategory(getChipVal('disbCatChips') || 'court');
 
       disbursements.unshift({
         id: Date.now(),
@@ -2619,22 +2559,12 @@
         description: desc,
         amount: Math.round(rawAmt * 100) / 100,
         date,
-        category,
-        paymentCategoryAssigned: paymentConsent
+        category
       });
 
       document.getElementById('disbSheetBackdrop').classList.remove('open');
       save();
       openDisbursementsTable();
-    }
-
-    function toggleDisbPaymentConsent(disbId) {
-      disbursements = disbursements.map(d => {
-        if (d.id !== disbId) return d;
-        const current = d.paymentCategoryAssigned !== false;
-        return { ...d, paymentCategoryAssigned: !current };
-      });
-      save();
     }
 
     function deleteDisbursement(disbId) {
@@ -2646,21 +2576,14 @@
       const matterVal = document.getElementById('disbMatterFilter') ? document.getElementById('disbMatterFilter').value : 'all';
       const catVal = document.getElementById('disbCatFilter') ? document.getElementById('disbCatFilter').value : 'all';
       const taskVal = document.getElementById('disbTaskFilter') ? document.getElementById('disbTaskFilter').value : 'all';
-      const payVal = document.getElementById('disbPayConsentFilter') ? document.getElementById('disbPayConsentFilter').value : 'all';
 
       return disbursements
         .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
-        .filter(d => catVal === 'all' || d.category === catVal)
+        .filter(d => catVal === 'all' || normalizeDisbCategory(d.category) === catVal)
         .filter(d => {
           if (taskVal === 'all') return true;
           if (taskVal === 'none') return !d.taskId;
           return String(d.taskId) === String(taskVal);
-        })
-        .filter(d => {
-          const assigned = d.paymentCategoryAssigned !== false;
-          if (payVal === 'consented') return assigned;
-          if (payVal === 'unassigned') return !assigned;
-          return true;
         })
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
@@ -2675,11 +2598,9 @@
         '--------------------------------------------------------------------------------------'
       ];
       rows.forEach(d => {
-        const catLabel = DISB_CATEGORIES[d.category] || 'Other';
-        const assigned = d.paymentCategoryAssigned !== false;
-        const payLabel = assigned ? `${catLabel} [Consented]` : 'Unassigned';
+        const catLabel = DISB_CATEGORIES[normalizeDisbCategory(d.category)];
         const taskName = getTaskLabel(d.taskId, d.taskTitle);
-        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${payLabel} | ${formatKwacha(d.amount)}`);
+        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
       });
       lines.push('--------------------------------------------------------------------------------------');
       lines.push(`TOTAL DISBURSEMENTS: ${formatKwacha(total)}`);
@@ -2705,7 +2626,7 @@
 
       const container = document.getElementById('disbursementsTableContainer');
       if (rows.length === 0) {
-        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, transport, or printing in Kwacha.</div>`;
+        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, state consent to assign, transport, or printing in Kwacha.</div>`;
         return;
       }
 
@@ -2726,20 +2647,14 @@
             <tbody>
               ${rows.map(d => {
                 const taskName = getTaskLabel(d.taskId, d.taskTitle);
-                const catLabel = DISB_CATEGORIES[d.category] || 'Other';
-                const assigned = d.paymentCategoryAssigned !== false;
+                const catLabel = DISB_CATEGORIES[normalizeDisbCategory(d.category)];
                 return `
                   <tr>
                     <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
                     <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
                     <td class="disb-task-cell">${taskName}</td>
                     <td>${d.description}</td>
-                    <td>
-                      <span class="disb-cat-badge">${catLabel}</span><br/>
-                      <span class="paycat-badge ${assigned ? '' : 'unassigned'}" style="cursor:pointer;" onclick="toggleDisbPaymentConsent(${d.id})" title="Tap to toggle payment category consent">
-                        ${assigned ? 'Consented' : 'No Consent'}
-                      </span>
-                    </td>
+                    <td><span class="disb-cat-badge">${catLabel}</span></td>
                     <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
                     <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
                   </tr>
