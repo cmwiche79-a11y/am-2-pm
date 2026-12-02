@@ -416,6 +416,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .sec-action {
       font-size: 0.76rem;
@@ -428,6 +429,20 @@
     }
     .sec-action.secondary {
       color: var(--muted);
+    }
+    .share-pill-btn {
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
+      color: var(--royal-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .share-pill-btn:hover {
+      background: var(--royal);
+      color: var(--white);
     }
 
     /* Full-Width Readable Task, Matter & System Cards */
@@ -514,6 +529,15 @@
       font-weight: 700;
       font-size: 0.66rem;
     }
+    .amended-tag {
+      color: #6d28d9;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.66rem;
+    }
     .val-tag {
       padding: 1px 7px;
       border-radius: 999px;
@@ -581,12 +605,12 @@
     .task-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .check-circle {
       height: 27px;
-      padding: 0 10px;
+      padding: 0 9px;
       border-radius: 999px;
       border: 1.5px solid var(--royal-border);
       background: var(--royal-soft);
@@ -605,7 +629,7 @@
     }
     .win-pill-btn {
       height: 27px;
-      padding: 0 9px;
+      padding: 0 8px;
       border-radius: 999px;
       border: 1px solid var(--royal-border);
       background: var(--white);
@@ -624,7 +648,7 @@
       font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 4px;
+      padding: 4px 3px;
     }
     .del-btn:hover { color: #dc2626; }
 
@@ -672,15 +696,23 @@
     .req-item {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       padding: 6px 0;
       font-size: 0.78rem;
       color: var(--text);
       border-bottom: 1px solid var(--border);
-      cursor: pointer;
     }
     .req-item:last-of-type { border-bottom: none; }
-    .req-item.req-done {
+    .req-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .req-item.req-done .req-label-text {
       text-decoration: line-through;
       color: var(--muted);
     }
@@ -700,6 +732,46 @@
     }
     .req-item.req-done .req-box {
       background: var(--royal);
+    }
+    .req-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .req-mini-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--royal-dark);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .req-mini-btn:hover {
+      background: var(--royal-soft);
+      border-color: var(--royal-border);
+    }
+    .req-mini-btn.danger:hover {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
+    }
+    .req-edit-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+    }
+    .req-edit-row input {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1.5px solid var(--royal);
+      font-size: 0.76rem;
+      background: var(--white);
+      outline: none;
     }
     .add-req-row {
       display: flex;
@@ -810,9 +882,6 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .disb-filter-row-full {
-      margin-bottom: 12px;
-    }
     .disb-select {
       width: 100%;
       padding: 9px 10px;
@@ -827,6 +896,56 @@
     }
     .disb-select:focus { border-color: var(--royal); }
 
+    .consent-box {
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 6px 0 10px;
+    }
+    .consent-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-dark);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .consent-check-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      accent-color: var(--royal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .consent-hint {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 26px;
+      line-height: 1.35;
+    }
+    .paycat-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 0.62rem;
+      font-weight: 800;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    .paycat-badge.unassigned {
+      background: var(--bg);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
     .disb-table-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -838,7 +957,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.76rem;
-      min-width: 520px;
+      min-width: 560px;
     }
     .disb-table th {
       background: var(--royal-soft);
@@ -1138,6 +1257,14 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .journal-amend-list {
+      margin-top: 5px;
+      padding-left: 10px;
+      border-left: 2px solid #ddd6fe;
+      font-size: 0.69rem;
+      color: #5b21b6;
+      line-height: 1.35;
     }
     .journal-note-box {
       margin-top: 10px;
@@ -1442,7 +1569,19 @@
       <div id="filesRegisterSubView">
         <div class="sec-head">
           <span class="sec-title">Matter &amp; Bring-Up Register</span>
-          <button class="sec-action" onclick="openMatterSheet()">+ Log File</button>
+          <div class="sec-actions">
+            <button class="share-pill-btn" onclick="shareMattersByCategory()">Share Category</button>
+            <button class="sec-action" onclick="openMatterSheet()">+ Log File</button>
+          </div>
+        </div>
+
+        <div class="segmented six" style="margin-bottom:8px;">
+          <button type="button" class="seg-btn active" id="matter-cat-filter-all" onclick="setMatterCatFilter('all')">All Cat</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-litigation" onclick="setMatterCatFilter('litigation')">LIT</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-conveyancing" onclick="setMatterCatFilter('conveyancing')">CON</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-probate" onclick="setMatterCatFilter('probate')">PRB</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-corporate" onclick="setMatterCatFilter('corporate')">COR</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-general" onclick="setMatterCatFilter('general')">GEN</button>
         </div>
 
         <div class="segmented four">
@@ -1487,9 +1626,14 @@
           </select>
         </div>
 
-        <div class="disb-filter-row-full">
+        <div class="disb-filter-row">
           <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()">
             <option value="all">All Tasks</option>
+          </select>
+          <select id="disbPayConsentFilter" class="disb-select" onchange="renderDisbursements()">
+            <option value="all">All Payment Consent</option>
+            <option value="consented">Payment Category Assigned</option>
+            <option value="unassigned">Unassigned</option>
           </select>
         </div>
 
@@ -1756,6 +1900,7 @@
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="pickChip('matterCatChips', this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('matterCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('matterCatChips', this)">Corporate Advisory &amp; Compliance</button>
+          <button type="button" class="choice-chip" data-val="general" onclick="pickChip('matterCatChips', this)">General / Personal</button>
         </div>
 
         <div class="chip-label">Next Expected Step / Follow-Up Action</div>
@@ -1799,6 +1944,16 @@
           <button type="button" class="choice-chip" data-val="transport" onclick="pickChip('disbCatChips', this)">Transport &amp; Logistics</button>
           <button type="button" class="choice-chip" data-val="printing" onclick="pickChip('disbCatChips', this)">Printing &amp; Commissioning</button>
           <button type="button" class="choice-chip" data-val="other" onclick="pickChip('disbCatChips', this)">Other</button>
+        </div>
+
+        <div class="consent-box">
+          <label class="consent-check-label" for="disbPaymentConsent">
+            <input id="disbPaymentConsent" type="checkbox" checked />
+            <span>Consent to assign this entry to a payment category</span>
+          </label>
+          <div class="consent-hint">
+            Confirms this entry is classified under its selected payment category for billing &amp; expense reporting.
+          </div>
         </div>
 
         <button class="save-task-btn" onclick="saveDisbursement()">Save Disbursement</button>
@@ -1890,10 +2045,12 @@
 
     let openDrawers = {};
     let openMatterDrawers = {};
+    let editingHurdleKey = null; // `${taskId}_${stageIdx}`
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
     let systemAreaFilter = 'all';
     let filesSubTab = 'register';
+    let matterCatFilter = 'all';
     let matterFilter = 'active';
     let currentShiftTab = 'AM';
     let analyticsRange = 'week';
@@ -2120,6 +2277,11 @@
       return `${y}-${m}-${d}`;
     }
 
+    function nowTimeLabel() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
     function isoToLocalDate(isoStr) {
       if (!isoStr) return todayISO();
       if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
@@ -2141,9 +2303,55 @@
       return isoDate === today ? `Today — ${label}` : label;
     }
 
+    function touchTaskAndLogAmendment(task, changeSummary) {
+      const stamp = Date.now();
+      const dateStr = todayISO();
+      const timeStr = nowTimeLabel();
+      const createdDate = task.createdDate || dateStr;
+      const amendments = Array.isArray(task.amendments) ? [...task.amendments] : [];
+      amendments.push({
+        date: dateStr,
+        time: timeStr,
+        summary: changeSummary
+      });
+
+      const histIdx = history.findIndex(h => h.taskId === task.id);
+      if (histIdx !== -1) {
+        history[histIdx] = {
+          ...history[histIdx],
+          title: task.title,
+          category: normalizeCategory(task.category),
+          valueTier: normalizeValueTier(task.valueTier),
+          shift: task.shift || 'AM',
+          createdDate,
+          amendments,
+          lastAmendedAt: new Date(stamp).toISOString()
+        };
+      }
+
+      return {
+        ...task,
+        createdDate,
+        lastTouchedAt: stamp,
+        amendments
+      };
+    }
+
     function backfillDoneTasksToHistory() {
       let changed = false;
       tasks.forEach(t => {
+        if (!t.createdDate) {
+          t.createdDate = todayISO();
+          changed = true;
+        }
+        if (!t.lastTouchedAt) {
+          t.lastTouchedAt = t.id || Date.now();
+          changed = true;
+        }
+        if (!Array.isArray(t.amendments)) {
+          t.amendments = [];
+          changed = true;
+        }
         if (t.done) {
           const existing = history.find(h => h.taskId === t.id);
           if (!existing) {
@@ -2154,6 +2362,8 @@
               valueTier: normalizeValueTier(t.valueTier),
               shift: t.shift || 'AM',
               entryType: 'task',
+              createdDate: t.createdDate,
+              amendments: t.amendments,
               completedAt: new Date().toISOString()
             });
             changed = true;
@@ -2165,6 +2375,7 @@
         }
       });
       if (changed) {
+        localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
         localStorage.setItem('am2pm_history', JSON.stringify(history));
       }
     }
@@ -2353,7 +2564,7 @@
           taskSel.value = String(taskId);
         } else {
           const tFilter = document.getElementById('disbTaskFilter');
-          taskSel.value = (tFilter && tFilter.value !== 'all') ? tFilter.value : 'none';
+          taskSel.value = (tFilter && tFilter.value !== 'all' && tFilter.value !== 'none') ? tFilter.value : 'none';
         }
       }
 
@@ -2370,6 +2581,8 @@
       document.getElementById('disbAmountInput').value = '';
       document.getElementById('disbDateInput').value = todayISO();
       setChipGroupValue('disbCatChips', 'court');
+      const consentCheckbox = document.getElementById('disbPaymentConsent');
+      if (consentCheckbox) consentCheckbox.checked = true;
 
       document.getElementById('disbSheetBackdrop').classList.add('open');
       setTimeout(() => document.getElementById('disbDescInput').focus(), 100);
@@ -2385,6 +2598,9 @@
       const desc = document.getElementById('disbDescInput').value.trim();
       const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
       if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
+
+      const consentCheckbox = document.getElementById('disbPaymentConsent');
+      const paymentConsent = consentCheckbox ? !!consentCheckbox.checked : true;
 
       const taskVal = document.getElementById('disbTaskSelect').value || 'none';
       const taskId = taskVal === 'none' ? null : taskVal;
@@ -2403,12 +2619,22 @@
         description: desc,
         amount: Math.round(rawAmt * 100) / 100,
         date,
-        category
+        category,
+        paymentCategoryAssigned: paymentConsent
       });
 
       document.getElementById('disbSheetBackdrop').classList.remove('open');
       save();
       openDisbursementsTable();
+    }
+
+    function toggleDisbPaymentConsent(disbId) {
+      disbursements = disbursements.map(d => {
+        if (d.id !== disbId) return d;
+        const current = d.paymentCategoryAssigned !== false;
+        return { ...d, paymentCategoryAssigned: !current };
+      });
+      save();
     }
 
     function deleteDisbursement(disbId) {
@@ -2420,6 +2646,7 @@
       const matterVal = document.getElementById('disbMatterFilter') ? document.getElementById('disbMatterFilter').value : 'all';
       const catVal = document.getElementById('disbCatFilter') ? document.getElementById('disbCatFilter').value : 'all';
       const taskVal = document.getElementById('disbTaskFilter') ? document.getElementById('disbTaskFilter').value : 'all';
+      const payVal = document.getElementById('disbPayConsentFilter') ? document.getElementById('disbPayConsentFilter').value : 'all';
 
       return disbursements
         .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
@@ -2428,6 +2655,12 @@
           if (taskVal === 'all') return true;
           if (taskVal === 'none') return !d.taskId;
           return String(d.taskId) === String(taskVal);
+        })
+        .filter(d => {
+          const assigned = d.paymentCategoryAssigned !== false;
+          if (payVal === 'consented') return assigned;
+          if (payVal === 'unassigned') return !assigned;
+          return true;
         })
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
@@ -2438,15 +2671,17 @@
       const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
       const lines = [
         'DISBURSEMENTS SCHEDULE (ZMW)',
-        'Date | Matter / File | Task | Expense | Category | Amount (ZMW)',
-        '------------------------------------------------------------------------------'
+        'Date | Matter / File | Task | Expense | Payment Category | Amount (ZMW)',
+        '--------------------------------------------------------------------------------------'
       ];
       rows.forEach(d => {
         const catLabel = DISB_CATEGORIES[d.category] || 'Other';
+        const assigned = d.paymentCategoryAssigned !== false;
+        const payLabel = assigned ? `${catLabel} [Consented]` : 'Unassigned';
         const taskName = getTaskLabel(d.taskId, d.taskTitle);
-        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
+        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${payLabel} | ${formatKwacha(d.amount)}`);
       });
-      lines.push('------------------------------------------------------------------------------');
+      lines.push('--------------------------------------------------------------------------------------');
       lines.push(`TOTAL DISBURSEMENTS: ${formatKwacha(total)}`);
       navigator.clipboard.writeText(lines.join('\n'));
       alert('Disbursements table copied to clipboard.');
@@ -2483,7 +2718,7 @@
                 <th>Matter</th>
                 <th>Task</th>
                 <th>Disbursement</th>
-                <th>Category</th>
+                <th>Payment Category</th>
                 <th class="num">Amount</th>
                 <th></th>
               </tr>
@@ -2491,13 +2726,20 @@
             <tbody>
               ${rows.map(d => {
                 const taskName = getTaskLabel(d.taskId, d.taskTitle);
+                const catLabel = DISB_CATEGORIES[d.category] || 'Other';
+                const assigned = d.paymentCategoryAssigned !== false;
                 return `
                   <tr>
                     <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
                     <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
                     <td class="disb-task-cell">${taskName}</td>
                     <td>${d.description}</td>
-                    <td><span class="disb-cat-badge">${DISB_CATEGORIES[d.category] || 'Other'}</span></td>
+                    <td>
+                      <span class="disb-cat-badge">${catLabel}</span><br/>
+                      <span class="paycat-badge ${assigned ? '' : 'unassigned'}" style="cursor:pointer;" onclick="toggleDisbPaymentConsent(${d.id})" title="Tap to toggle payment category consent">
+                        ${assigned ? 'Consented' : 'No Consent'}
+                      </span>
+                    </td>
                     <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
                     <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
                   </tr>
@@ -2755,6 +2997,7 @@
       const prefix = m.ref ? `[${m.ref}] ` : '';
       const taskTitle = `${prefix}${m.title} — ${m.nextStep}`;
       const newTaskId = Date.now();
+      const created = todayISO();
 
       tasks.unshift({
         id: newTaskId,
@@ -2767,7 +3010,10 @@
         tracksHurdles: true,
         stages: [],
         done: false,
-        carriedOver: false
+        carriedOver: false,
+        createdDate: created,
+        lastTouchedAt: newTaskId,
+        amendments: []
       });
 
       openDrawers[newTaskId] = true;
@@ -2798,12 +3044,91 @@
       renderMatters();
     }
 
+    function setMatterCatFilter(cat) {
+      matterCatFilter = cat;
+      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+        const btn = document.getElementById(`matter-cat-filter-${k}`);
+        if (btn) btn.classList.toggle('active', matterCatFilter === k);
+      });
+      renderMatters();
+    }
+
     function setMatterFilter(filter) {
       matterFilter = filter;
       ['due', 'active', 'closed', 'all'].forEach(k => {
         document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k);
       });
       renderMatters();
+    }
+
+    function getFilteredMattersList() {
+      const today = todayISO();
+      let list = [...matters];
+
+      if (matterCatFilter !== 'all') {
+        list = list.filter(m => normalizeCategory(m.category) === matterCatFilter);
+      }
+
+      if (matterFilter === 'due') {
+        list = list.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today);
+      } else if (matterFilter === 'active') {
+        list = list.filter(m => m.status !== 'closed');
+      } else if (matterFilter === 'closed') {
+        list = list.filter(m => m.status === 'closed');
+      }
+
+      list.sort((a, b) => {
+        if ((a.status === 'closed') !== (b.status === 'closed')) {
+          return a.status === 'closed' ? 1 : -1;
+        }
+        return (a.followUpDate || '9999-12-31').localeCompare(b.followUpDate || '9999-12-31');
+      });
+
+      return list;
+    }
+
+    async function shareMattersByCategory() {
+      const list = getFilteredMattersList();
+      const catLabel = matterCatFilter === 'all' ? 'All Categories' : CATEGORIES[matterCatFilter].name;
+      const statusLabel = matterFilter.toUpperCase();
+
+      if (list.length === 0) {
+        alert(`No matters found in ${catLabel} (${statusLabel}).`);
+        return;
+      }
+
+      const lines = [
+        `MATTERS — ${catLabel.toUpperCase()} (${statusLabel})`,
+        `Date: ${todayISO()} | Count: ${list.length}`,
+        '----------------------------------------'
+      ];
+      list.forEach((m, idx) => {
+        const refPart = m.ref ? `[${m.ref}] ` : '';
+        const bringUp = m.followUpDate ? ` | Bring-up: ${m.followUpDate}` : '';
+        lines.push(`${idx + 1}. ${refPart}${m.title}`);
+        lines.push(`   Next step: ${m.nextStep || '—'}${bringUp}`);
+      });
+
+      const shareText = lines.join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Matters — ${catLabel}`,
+            text: shareText
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareText);
+        alert(`${catLabel} matters list copied to clipboard for sharing.`);
+      } else {
+        alert(shareText);
+      }
     }
 
     function openDueMatters() {
@@ -2915,11 +3240,15 @@
         tasks = tasks.map(t => {
           if (t.id !== pendingWinSourceTaskId) return t;
           const cat = normalizeCategory(t.category);
-          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task');
+          const touched = touchTaskAndLogAmendment(
+            { ...t, category: cat, done: true },
+            `Completed & saved to Wins Folder: ${title}`
+          );
+          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task', touched.createdDate, touched.amendments);
           const updatedStages = Array.isArray(t.stages)
             ? t.stages.map(s => ({ ...s, done: true }))
             : [];
-          return { ...t, category: cat, stages: updatedStages, done: true };
+          return { ...touched, stages: updatedStages, done: true };
         });
       }
 
@@ -3001,7 +3330,10 @@
         tracksHurdles,
         stages: [],
         done: false,
-        carriedOver: false
+        carriedOver: false,
+        createdDate: todayISO(),
+        lastTouchedAt: newId,
+        amendments: []
       });
 
       if (tracksHurdles) {
@@ -3013,17 +3345,23 @@
       save();
     }
 
-    function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task') {
-      if (!history.some(h => h.taskId === id)) {
-        history.push({
-          taskId: id,
-          title: title || 'Completed item',
-          category: cat,
-          valueTier: normalizeValueTier(valueTier),
-          shift,
-          entryType,
-          completedAt: new Date().toISOString()
-        });
+    function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task', createdDate = '', amendments = []) {
+      const existingIdx = history.findIndex(h => h.taskId === id);
+      const item = {
+        taskId: id,
+        title: title || 'Completed item',
+        category: cat,
+        valueTier: normalizeValueTier(valueTier),
+        shift,
+        entryType,
+        createdDate: createdDate || todayISO(),
+        amendments: Array.isArray(amendments) ? amendments : [],
+        completedAt: new Date().toISOString()
+      };
+      if (existingIdx === -1) {
+        history.push(item);
+      } else {
+        history[existingIdx] = { ...history[existingIdx], ...item };
       }
     }
 
@@ -3033,15 +3371,19 @@
         const becomingDone = !t.done;
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
+        const touched = touchTaskAndLogAmendment(
+          { ...t, category: cat, done: becomingDone },
+          becomingDone ? `Marked task DONE` : `Reopened task`
+        );
         if (becomingDone) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
         } else {
           history = history.filter(h => h.taskId !== id);
         }
         const updatedStages = Array.isArray(t.stages)
           ? t.stages.map(s => ({ ...s, done: becomingDone ? true : s.done }))
           : [];
-        return { ...t, category: cat, stages: updatedStages, done: becomingDone };
+        return { ...touched, stages: updatedStages, done: becomingDone };
       });
       save();
     }
@@ -3056,50 +3398,134 @@
         const updatedStages = t.stages.map((s, idx) => idx === nextIdx ? { ...s, done: true } : s);
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
+        const allCleared = updatedStages.every(s => s.done);
+        const touched = touchTaskAndLogAmendment(
+          { ...t, category: cat, done: allCleared },
+          allCleared ? `Cleared final hurdle: "${clearedStage.label}" (task done)` : `Cleared hurdle: "${clearedStage.label}"`
+        );
+
         recordHistory(
           `${id}_stage_${nextIdx}_${Date.now()}`,
           cat,
           t.shift,
           valTier,
-          `${t.title} — Stage: ${clearedStage.label}`,
-          'stage'
+          `${t.title} — Hurdle cleared: ${clearedStage.label}`,
+          'stage',
+          touched.createdDate,
+          touched.amendments
         );
 
-        const allCleared = updatedStages.every(s => s.done);
         if (allCleared) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
         }
-        return { ...t, category: cat, stages: updatedStages, done: allCleared };
+        return { ...touched, stages: updatedStages, done: allCleared };
       });
       save();
     }
 
     function toggleStageItem(taskId, stageIdx) {
+      if (editingHurdleKey === `${taskId}_${stageIdx}`) return;
       tasks = tasks.map(t => {
         if (t.id !== taskId || !Array.isArray(t.stages)) return t;
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
+        let toggledLabel = '';
+        let toggledToDone = false;
+
         const updatedStages = t.stages.map((s, idx) => {
           if (idx !== stageIdx) return s;
-          const nextState = !s.done;
-          if (nextState) {
-            recordHistory(
-              `${taskId}_req_${stageIdx}_${Date.now()}`,
-              cat,
-              t.shift,
-              valTier,
-              `${t.title} — Stage: ${s.label}`,
-              'stage'
-            );
-          }
-          return { ...s, done: nextState };
+          toggledToDone = !s.done;
+          toggledLabel = s.label;
+          return { ...s, done: toggledToDone };
         });
+
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
-        if (allCleared && !t.done) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task');
+        const touched = touchTaskAndLogAmendment(
+          { ...t, category: cat, done: allCleared },
+          toggledToDone
+            ? `Completed hurdle: "${toggledLabel}"`
+            : `Unchecked hurdle: "${toggledLabel}"`
+        );
+
+        if (toggledToDone) {
+          recordHistory(
+            `${taskId}_req_${stageIdx}_${Date.now()}`,
+            cat,
+            t.shift,
+            valTier,
+            `${t.title} — Hurdle completed: ${toggledLabel}`,
+            'stage',
+            touched.createdDate,
+            touched.amendments
+          );
         }
-        return { ...t, category: cat, stages: updatedStages, done: allCleared };
+
+        if (allCleared && !t.done) {
+          recordHistory(taskId, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
+        }
+        return { ...touched, stages: updatedStages, done: allCleared };
       });
+      save();
+    }
+
+    function startEditHurdle(taskId, stageIdx) {
+      editingHurdleKey = `${taskId}_${stageIdx}`;
+      openDrawers[taskId] = true;
+      renderAll();
+      setTimeout(() => {
+        const input = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`);
+        if (input) {
+          input.focus();
+          input.select();
+        }
+      }, 40);
+    }
+
+    function cancelEditHurdle() {
+      editingHurdleKey = null;
+      renderAll();
+    }
+
+    function saveEditHurdle(taskId, stageIdx) {
+      const input = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`);
+      if (!input) return;
+      const newLabel = input.value.trim();
+      if (!newLabel) return;
+
+      tasks = tasks.map(t => {
+        if (t.id !== taskId || !Array.isArray(t.stages) || !t.stages[stageIdx]) return t;
+        const oldLabel = t.stages[stageIdx].label;
+        if (oldLabel === newLabel) return t;
+        const updatedStages = t.stages.map((s, idx) => idx === stageIdx ? { ...s, label: newLabel } : s);
+        const touched = touchTaskAndLogAmendment(
+          t,
+          `Amended hurdle "${oldLabel}" → "${newLabel}"`
+        );
+        return { ...touched, stages: updatedStages };
+      });
+
+      editingHurdleKey = null;
+      openDrawers[taskId] = true;
+      save();
+    }
+
+    function deleteHurdle(taskId, stageIdx) {
+      tasks = tasks.map(t => {
+        if (t.id !== taskId || !Array.isArray(t.stages) || !t.stages[stageIdx]) return t;
+        const removedLabel = t.stages[stageIdx].label;
+        const updatedStages = t.stages.filter((_, idx) => idx !== stageIdx);
+        const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
+        const touched = touchTaskAndLogAmendment(
+          { ...t, done: updatedStages.length > 0 ? allCleared : t.done },
+          `Removed hurdle "${removedLabel}"`
+        );
+        return { ...touched, stages: updatedStages, done: updatedStages.length > 0 ? allCleared : t.done };
+      });
+
+      if (editingHurdleKey === `${taskId}_${stageIdx}`) {
+        editingHurdleKey = null;
+      }
+      openDrawers[taskId] = true;
       save();
     }
 
@@ -3110,8 +3536,12 @@
       tasks = tasks.map(t => {
         if (t.id !== taskId) return t;
         const existing = Array.isArray(t.stages) ? t.stages : [];
+        const touched = touchTaskAndLogAmendment(
+          { ...t, done: false },
+          `Added hurdle "${label}"`
+        );
         return {
-          ...t,
+          ...touched,
           tracksHurdles: true,
           stages: [...existing, { label, done: false }],
           done: false
@@ -3147,10 +3577,11 @@
 
       if (!confirm(msg)) return;
 
-      tasks = unfinished.map(t => ({
-        ...t,
-        carriedOver: true
-      }));
+      const stamp = Date.now();
+      tasks = unfinished.map((t, idx) => touchTaskAndLogAmendment(
+        { ...t, carriedOver: true, lastTouchedAt: stamp - idx },
+        `Carried over to ${todayISO()} (initial date: ${t.createdDate || todayISO()})`
+      ));
       save();
     }
 
@@ -3220,6 +3651,15 @@
         map[d].tasks.push({ ...h, _histIndex: idx });
       });
 
+      tasks.forEach(t => {
+        if (Array.isArray(t.amendments) && t.amendments.length > 0) {
+          t.amendments.forEach(am => {
+            const d = isoToLocalDate(am.date);
+            if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
+          });
+        }
+      });
+
       Object.keys(journalNotes).forEach(d => {
         if (journalNotes[d] && !map[d]) {
           map[d] = { date: d, wins: [], tasks: [] };
@@ -3249,7 +3689,13 @@
         dayObj.tasks.forEach(t => {
           const catCode = CATEGORIES[normalizeCategory(t.category)].code;
           const titleText = t.title || `Completed ${CATEGORIES[normalizeCategory(t.category)].name} item`;
-          lines.push(`- [${t.shift || 'AM'} | ${catCode}] ${titleText}`);
+          const initDatePart = t.createdDate ? ` | Initial: ${t.createdDate}` : '';
+          lines.push(`- [${t.shift || 'AM'} | ${catCode}${initDatePart}] ${titleText}`);
+          if (Array.isArray(t.amendments) && t.amendments.length > 0) {
+            t.amendments.forEach(am => {
+              lines.push(`    * Amended ${am.date}${am.time ? ` (${am.time})` : ''}: ${am.summary}`);
+            });
+          }
         });
       }
 
@@ -3319,6 +3765,12 @@
             const valTier = VALUE_TIERS[normalizeValueTier(t.valueTier)];
             const displayTitle = t.title || `${cat.name} task cleared`;
             const alreadyWin = wins.some(w => w.title.toLowerCase() === displayTitle.toLowerCase() && isoToLocalDate(w.date) === dayObj.date);
+            const amends = Array.isArray(t.amendments) ? t.amendments : [];
+            const amendHtml = amends.length > 0 ? `
+              <div class="journal-amend-list">
+                ${amends.map(am => `<div><strong>${am.date}</strong>${am.time ? ` (${am.time})` : ''}: ${am.summary}</div>`).join('')}
+              </div>
+            ` : '';
             return `
               <div class="journal-task-row">
                 <div style="flex:1; min-width:0;">
@@ -3329,7 +3781,9 @@
                     <span>${cat.code}</span>
                     <span>/</span>
                     <span>${valTier.label}</span>
+                    ${t.createdDate ? `<span>/ Initial: ${t.createdDate}</span>` : ''}
                   </div>
+                  ${amendHtml}
                 </div>
                 ${!alreadyWin ? `<button class="win-pill-btn" onclick="promoteHistoryToWin(${t._histIndex})">+ Win</button>` : `<span class="val-tag val-firm">In Wins</span>`}
               </div>
@@ -3368,6 +3822,11 @@
     function sortList(list) {
       return [...list].sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
+        if (!a.done && !b.done) {
+          const touchA = a.lastTouchedAt || a.id || 0;
+          const touchB = b.lastTouchedAt || b.id || 0;
+          if (touchA !== touchB) return touchB - touchA;
+        }
         if (!!a.isCallback !== !!b.isCallback) return a.isCallback ? -1 : 1;
         return (a.priority || 2) - (b.priority || 2);
       });
@@ -3381,6 +3840,7 @@
       const showStagePanel = hasStages || task.tracksHurdles;
       const isOpen = !!openDrawers[task.id];
       const taskDisbSum = getTaskDisbursementTotal(task.id);
+      const amendCount = Array.isArray(task.amendments) ? task.amendments.length : 0;
 
       let hurdleSummary = 'Hurdles';
       let stageDrawerHtml = '';
@@ -3406,12 +3866,32 @@
                   <button class="advance-btn" onclick="advanceNextStage(${task.id})">Clear Current Stage</button>
                 </div>
               ` : ''}
-              ${task.stages.map((s, idx) => `
-                <div class="req-item ${s.done ? 'req-done' : ''}" onclick="toggleStageItem(${task.id}, ${idx})">
-                  <div class="req-box">${s.done ? 'X' : ''}</div>
-                  <span>${idx + 1}. ${s.label}</span>
-                </div>
-              `).join('')}
+              ${task.stages.map((s, idx) => {
+                const isEditingThis = editingHurdleKey === `${task.id}_${idx}`;
+                if (isEditingThis) {
+                  return `
+                    <div class="req-item">
+                      <div class="req-edit-row">
+                        <input id="edit-hurdle-input-${task.id}-${idx}" type="text" value="${s.label.replace(/"/g, '&quot;')}" onkeypress="if(event.key==='Enter') saveEditHurdle(${task.id}, ${idx})" />
+                        <button type="button" class="req-mini-btn" onclick="saveEditHurdle(${task.id}, ${idx})">Save</button>
+                        <button type="button" class="req-mini-btn" onclick="cancelEditHurdle()">Cancel</button>
+                      </div>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="req-item ${s.done ? 'req-done' : ''}">
+                    <div class="req-main" onclick="toggleStageItem(${task.id}, ${idx})">
+                      <div class="req-box">${s.done ? 'X' : ''}</div>
+                      <span class="req-label-text">${idx + 1}. ${s.label}</span>
+                    </div>
+                    <div class="req-actions">
+                      <button type="button" class="req-mini-btn" onclick="event.stopPropagation(); startEditHurdle(${task.id}, ${idx})">Edit</button>
+                      <button type="button" class="req-mini-btn danger" onclick="event.stopPropagation(); deleteHurdle(${task.id}, ${idx})">x</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
               <div class="add-req-row">
                 <input id="new-req-${task.id}" type="text" placeholder="Add hurdle or stage as it comes up..." onkeypress="if(event.key==='Enter') addCustomStage(${task.id})" />
                 <button type="button" onclick="addCustomStage(${task.id})">Add</button>
@@ -3434,7 +3914,9 @@
               ${taskDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ taskId: ${task.id} })">Disb: ${formatKwacha(taskDisbSum)}</span>` : ''}
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
+              ${amendCount > 0 ? `<span class="amended-tag">${amendCount} AMEND${amendCount === 1 ? '' : 'S'}</span>` : ''}
               <span>${task.shift} Shift</span>
+              ${task.createdDate ? `<span>/ Init: ${task.createdDate}</span>` : ''}
             </div>
           </div>
         </div>
@@ -3541,28 +4023,17 @@
     }
 
     function renderMatters() {
+      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+        const btn = document.getElementById(`matter-cat-filter-${k}`);
+        if (btn) btn.classList.toggle('active', matterCatFilter === k);
+      });
       ['due', 'active', 'closed', 'all'].forEach(k => {
         const btn = document.getElementById(`matter-filter-${k}`);
         if (btn) btn.classList.toggle('active', matterFilter === k);
       });
 
       const today = todayISO();
-      let list = [...matters];
-
-      if (matterFilter === 'due') {
-        list = list.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today);
-      } else if (matterFilter === 'active') {
-        list = list.filter(m => m.status !== 'closed');
-      } else if (matterFilter === 'closed') {
-        list = list.filter(m => m.status === 'closed');
-      }
-
-      list.sort((a, b) => {
-        if ((a.status === 'closed') !== (b.status === 'closed')) {
-          return a.status === 'closed' ? 1 : -1;
-        }
-        return (a.followUpDate || '9999-12-31').localeCompare(b.followUpDate || '9999-12-31');
-      });
+      const list = getFilteredMattersList();
 
       const container = document.getElementById('mattersList');
       if (list.length === 0) {
@@ -3694,12 +4165,11 @@
 
       const valCounts = { firm: 0, career: 0, bounded: 0 };
       scoped.forEach(e => valCounts[normalizeValueTier(e.valueTier)]++);
-      const totalScoped = scoped.length || 1;
 
       document.getElementById('valueBreakdown').innerHTML = Object.keys(VALUE_TIERS).map(k => {
         const v = VALUE_TIERS[k];
         const count = valCounts[k];
-        const pct = scoped.length === 0 ? 0 : Math.round((count / totalScoped) * 100);
+        const pct = scoped.length === 0 ? 0 : Math.round((count / scoped.length) * 100);
         return `
           <div class="breakdown-row">
             <div>
@@ -3719,7 +4189,7 @@
       document.getElementById('practiceBreakdown').innerHTML = Object.keys(CATEGORIES).map(k => {
         const c = CATEGORIES[k];
         const count = counts[k];
-        const pct = scoped.length === 0 ? 0 : Math.round((count / totalScoped) * 100);
+        const pct = scoped.length === 0 ? 0 : Math.round((count / scoped.length) * 100);
         return `
           <div class="breakdown-row">
             <div class="breakdown-left">
