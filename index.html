@@ -529,15 +529,6 @@
       font-weight: 700;
       font-size: 0.66rem;
     }
-    .amended-tag {
-      color: #6d28d9;
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.66rem;
-    }
     .val-tag {
       padding: 1px 7px;
       border-radius: 999px;
@@ -693,17 +684,49 @@
       display: none;
     }
     .stage-drawer.open { display: block; }
+    .req-item-wrap {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--red-soft);
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+    .req-item-wrap:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .req-swipe-delete-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--red);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
     .req-item {
+      position: relative;
+      z-index: 2;
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 0;
+      padding: 6px 4px;
       font-size: 0.78rem;
       color: var(--text);
-      border-bottom: 1px solid var(--border);
+      transition: transform 0.16s ease;
+      touch-action: pan-y;
     }
-    .req-item:last-of-type { border-bottom: none; }
+    .req-item.swiping {
+      transition: none;
+    }
     .req-main {
       display: flex;
       align-items: center;
@@ -752,11 +775,6 @@
     .req-mini-btn:hover {
       background: var(--royal-soft);
       border-color: var(--royal-border);
-    }
-    .req-mini-btn.danger:hover {
-      background: var(--red-soft);
-      color: var(--red);
-      border-color: #fecaca;
     }
     .req-edit-row {
       display: flex;
@@ -2002,6 +2020,7 @@
     let openDrawers = {};
     let openMatterDrawers = {};
     let editingHurdleKey = null;
+    let swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false };
     let homeCatFilter = 'all';
     let winCatFilter = 'all';
     let systemAreaFilter = 'all';
@@ -3357,7 +3376,10 @@
     }
 
     function toggleStageItem(taskId, stageIdx) {
-      if (editingHurdleKey === `${taskId}_${stageIdx}`) return;
+      if (editingHurdleKey === `${taskId}_${stageIdx}` || swipeState.swiped) {
+        swipeState.swiped = false;
+        return;
+      }
       tasks = tasks.map(t => {
         if (t.id !== taskId || !Array.isArray(t.stages)) return t;
         const cat = normalizeCategory(t.category);
@@ -3399,6 +3421,49 @@
         return { ...touched, stages: updatedStages, done: allCleared };
       });
       save();
+    }
+
+    function onHurdleTouchStart(e, rowEl) {
+      if (e.target.closest('button, input')) return;
+      const touch = e.touches && e.touches[0];
+      if (!touch) return;
+      swipeState = {
+        activeRow: rowEl,
+        startX: touch.clientX,
+        deltaX: 0,
+        swiped: false
+      };
+      rowEl.classList.add('swiping');
+    }
+
+    function onHurdleTouchMove(e) {
+      if (!swipeState.activeRow || !e.touches || !e.touches[0]) return;
+      const dx = e.touches[0].clientX - swipeState.startX;
+      if (dx < 0) {
+        swipeState.deltaX = Math.max(dx, -110);
+        swipeState.activeRow.style.transform = `translateX(${swipeState.deltaX}px)`;
+        if (Math.abs(swipeState.deltaX) > 12) {
+          swipeState.swiped = true;
+        }
+      }
+    }
+
+    function onHurdleTouchEnd(taskId, stageIdx) {
+      const rowEl = swipeState.activeRow;
+      if (!rowEl) return;
+      const finalDelta = swipeState.deltaX;
+      rowEl.classList.remove('swiping');
+
+      if (finalDelta <= -65) {
+        rowEl.style.transform = 'translateX(-100%)';
+        swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false };
+        setTimeout(() => deleteHurdle(taskId, stageIdx), 110);
+      } else {
+        rowEl.style.transform = 'translateX(0px)';
+        setTimeout(() => {
+          swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false };
+        }, 60);
+      }
     }
 
     function startEditHurdle(taskId, stageIdx) {
@@ -3765,7 +3830,7 @@
       });
     }
 
-    function buildTaskCard(task) {
+    function buildTaskCard(task, options = {}) {
       const catKey = normalizeCategory(task.category);
       const cat = CATEGORIES[catKey];
       const valTier = VALUE_TIERS[normalizeValueTier(task.valueTier)];
@@ -3773,7 +3838,7 @@
       const showStagePanel = hasStages || task.tracksHurdles;
       const isOpen = !!openDrawers[task.id];
       const taskDisbSum = getTaskDisbursementTotal(task.id);
-      const amendCount = Array.isArray(task.amendments) ? task.amendments.length : 0;
+      const showInitDate = !options.hideInitDate && !!task.createdDate;
 
       let hurdleSummary = 'Hurdles';
       let stageDrawerHtml = '';
@@ -3803,24 +3868,33 @@
                 const isEditingThis = editingHurdleKey === `${task.id}_${idx}`;
                 if (isEditingThis) {
                   return `
-                    <div class="req-item">
-                      <div class="req-edit-row">
-                        <input id="edit-hurdle-input-${task.id}-${idx}" type="text" value="${s.label.replace(/"/g, '&quot;')}" onkeypress="if(event.key==='Enter') saveEditHurdle(${task.id}, ${idx})" />
-                        <button type="button" class="req-mini-btn" onclick="saveEditHurdle(${task.id}, ${idx})">Save</button>
-                        <button type="button" class="req-mini-btn" onclick="cancelEditHurdle()">Cancel</button>
+                    <div class="req-item-wrap">
+                      <div class="req-item">
+                        <div class="req-edit-row">
+                          <input id="edit-hurdle-input-${task.id}-${idx}" type="text" value="${s.label.replace(/"/g, '&quot;')}" onkeypress="if(event.key==='Enter') saveEditHurdle(${task.id}, ${idx})" />
+                          <button type="button" class="req-mini-btn" onclick="saveEditHurdle(${task.id}, ${idx})">Save</button>
+                          <button type="button" class="req-mini-btn" onclick="cancelEditHurdle()">Cancel</button>
+                        </div>
                       </div>
                     </div>
                   `;
                 }
                 return `
-                  <div class="req-item ${s.done ? 'req-done' : ''}">
-                    <div class="req-main" onclick="toggleStageItem(${task.id}, ${idx})">
-                      <div class="req-box">${s.done ? 'X' : ''}</div>
-                      <span class="req-label-text">${idx + 1}. ${s.label}</span>
-                    </div>
-                    <div class="req-actions">
-                      <button type="button" class="req-mini-btn" onclick="event.stopPropagation(); startEditHurdle(${task.id}, ${idx})">Edit</button>
-                      <button type="button" class="req-mini-btn danger" onclick="event.stopPropagation(); deleteHurdle(${task.id}, ${idx})">x</button>
+                  <div class="req-item-wrap">
+                    <div class="req-swipe-delete-bg">Swipe to Delete</div>
+                    <div
+                      class="req-item ${s.done ? 'req-done' : ''}"
+                      ontouchstart="onHurdleTouchStart(event, this)"
+                      ontouchmove="onHurdleTouchMove(event)"
+                      ontouchend="onHurdleTouchEnd(${task.id}, ${idx})"
+                    >
+                      <div class="req-main" onclick="toggleStageItem(${task.id}, ${idx})">
+                        <div class="req-box">${s.done ? 'X' : ''}</div>
+                        <span class="req-label-text">${idx + 1}. ${s.label}</span>
+                      </div>
+                      <div class="req-actions">
+                        <button type="button" class="req-mini-btn" onclick="event.stopPropagation(); startEditHurdle(${task.id}, ${idx})">Edit</button>
+                      </div>
                     </div>
                   </div>
                 `;
@@ -3847,9 +3921,8 @@
               ${taskDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ taskId: ${task.id} })">Disb: ${formatKwacha(taskDisbSum)}</span>` : ''}
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
-              ${amendCount > 0 ? `<span class="amended-tag">${amendCount} AMEND${amendCount === 1 ? '' : 'S'}</span>` : ''}
               <span>${task.shift} Shift</span>
-              ${task.createdDate ? `<span>/ Init: ${task.createdDate}</span>` : ''}
+              ${showInitDate ? `<span>/ Init: ${task.createdDate}</span>` : ''}
             </div>
           </div>
         </div>
@@ -3911,7 +3984,7 @@
       cbList.innerHTML = '';
       if (activeCallbacks.length > 0 && homeCatFilter === 'all') {
         cbBox.classList.add('show');
-        activeCallbacks.forEach(t => cbList.appendChild(buildTaskCard(t)));
+        activeCallbacks.forEach(t => cbList.appendChild(buildTaskCard(t, { hideInitDate: true })));
       } else {
         cbBox.classList.remove('show');
       }
@@ -3921,21 +3994,21 @@
         filtered = tasks.filter(t => normalizeCategory(t.category) === homeCatFilter);
       }
 
+      const sorted = sortList(filtered);
       const titleEl = document.getElementById('homeListTitle');
       if (homeCatFilter !== 'all') {
-        titleEl.textContent = `${CATEGORIES[homeCatFilter].name} Tasks`;
+        titleEl.textContent = `${CATEGORIES[homeCatFilter].name} Tasks (${sorted.length})`;
       } else {
         titleEl.textContent = "Today's Queue";
       }
 
       const listEl = document.getElementById('homeTaskList');
       listEl.innerHTML = '';
-      const sorted = sortList(filtered);
       if (sorted.length === 0 && activeCallbacks.length === 0) {
         listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add Task</strong> above to log workday tasks, after-hours items, or next-morning callbacks.</div>`;
         return;
       }
-      sorted.forEach(t => listEl.appendChild(buildTaskCard(t)));
+      sorted.forEach(t => listEl.appendChild(buildTaskCard(t, { hideInitDate: true })));
     }
 
     function renderShifts() {
