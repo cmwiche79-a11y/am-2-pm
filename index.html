@@ -1575,6 +1575,7 @@
             <option value="court">Court / Registry Fees</option>
             <option value="searches">Searches &amp; Statutory Fees</option>
             <option value="state_consent">State Consent to Assign</option>
+            <option value="ground_rent">Ground Rent</option>
             <option value="transport">Transport &amp; Logistics</option>
             <option value="printing">Printing &amp; Commissioning</option>
           </select>
@@ -1878,10 +1879,10 @@
         <select id="disbMatterSelect"></select>
 
         <div class="chip-label">Disbursement / Expense Description</div>
-        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, Consent to Assign Fee" />
+        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, State Consent to Assign, Ground Rent" />
 
         <div class="chip-label">Amount (Kwacha — K)</div>
-        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="e.g., 250.00" />
+        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="e.g., 444.80" />
 
         <div class="chip-label">Date Paid</div>
         <input id="disbDateInput" type="date" />
@@ -1891,6 +1892,7 @@
           <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry Fees</button>
           <button type="button" class="choice-chip" data-val="searches" onclick="pickChip('disbCatChips', this)">Searches &amp; Statutory Fees</button>
           <button type="button" class="choice-chip" data-val="state_consent" onclick="pickChip('disbCatChips', this)">State Consent to Assign</button>
+          <button type="button" class="choice-chip" data-val="ground_rent" onclick="pickChip('disbCatChips', this)">Ground Rent</button>
           <button type="button" class="choice-chip" data-val="transport" onclick="pickChip('disbCatChips', this)">Transport &amp; Logistics</button>
           <button type="button" class="choice-chip" data-val="printing" onclick="pickChip('disbCatChips', this)">Printing &amp; Commissioning</button>
         </div>
@@ -1977,7 +1979,22 @@
     let history = JSON.parse(localStorage.getItem('am2pm_history')) || [];
     let wins = JSON.parse(localStorage.getItem('am2pm_wins')) || [];
     let matters = JSON.parse(localStorage.getItem('am2pm_matters')) || [];
-    let disbursements = JSON.parse(localStorage.getItem('am2pm_disbursements')) || [];
+    let disbursements = JSON.parse(localStorage.getItem('am2pm_disbursements'));
+    if (!Array.isArray(disbursements)) {
+      disbursements = [
+        {
+          id: 1733160000000,
+          taskId: null,
+          taskTitle: '',
+          matterId: 'general',
+          description: 'State Consent to Assign (Conveyancing)',
+          amount: 444.80,
+          date: '2026-12-02',
+          category: 'state_consent'
+        }
+      ];
+      localStorage.setItem('am2pm_disbursements', JSON.stringify(disbursements));
+    }
     let systems = JSON.parse(localStorage.getItem('am2pm_systems')) || [];
     let journalNotes = JSON.parse(localStorage.getItem('am2pm_journal_notes')) || {};
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
@@ -2015,6 +2032,7 @@
       court: 'Court / Registry Fees',
       searches: 'Searches & Statutory Fees',
       state_consent: 'State Consent to Assign',
+      ground_rent: 'Ground Rent',
       transport: 'Transport & Logistics',
       printing: 'Printing & Commissioning'
     };
@@ -2626,7 +2644,7 @@
 
       const container = document.getElementById('disbursementsTableContainer');
       if (rows.length === 0) {
-        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, state consent to assign, transport, or printing in Kwacha.</div>`;
+        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, state consent to assign, ground rent, transport, or printing in Kwacha.</div>`;
         return;
       }
 
