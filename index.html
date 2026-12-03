@@ -514,6 +514,15 @@
       gap: 6px;
       flex-wrap: wrap;
     }
+    .district-tag {
+      color: var(--royal-dark);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.66rem;
+    }
     .prio-tag {
       color: #b91c1c;
       background: #fef2f2;
@@ -1843,6 +1852,16 @@
           <button type="button" class="choice-chip" data-val="general" onclick="manualPickCategory(this)">General / Personal</button>
         </div>
 
+        <div class="chip-label">District / Town</div>
+        <div class="chip-row" id="taskDistrictChips">
+          <button type="button" class="choice-chip selected" data-val="Kitwe" onclick="pickChip('taskDistrictChips', this)">Kitwe</button>
+          <button type="button" class="choice-chip" data-val="Ndola" onclick="pickChip('taskDistrictChips', this)">Ndola</button>
+          <button type="button" class="choice-chip" data-val="Kalulushi" onclick="pickChip('taskDistrictChips', this)">Kalulushi</button>
+          <button type="button" class="choice-chip" data-val="Chambishi" onclick="pickChip('taskDistrictChips', this)">Chambishi</button>
+          <button type="button" class="choice-chip" data-val="Chingola" onclick="pickChip('taskDistrictChips', this)">Chingola</button>
+          <button type="button" class="choice-chip" data-val="" onclick="pickChip('taskDistrictChips', this)">None</button>
+        </div>
+
         <div class="chip-label">Hurdle / Stage Tracking</div>
         <div class="chip-row" id="modeChips">
           <button type="button" class="choice-chip selected" data-val="hurdles" onclick="pickChip('modeChips', this)">Log Hurdles As They Come</button>
@@ -1887,6 +1906,16 @@
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('matterCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('matterCatChips', this)">Corporate Advisory &amp; Compliance</button>
           <button type="button" class="choice-chip" data-val="general" onclick="pickChip('matterCatChips', this)">General / Personal</button>
+        </div>
+
+        <div class="chip-label">District / Town</div>
+        <div class="chip-row" id="matterDistrictChips">
+          <button type="button" class="choice-chip selected" data-val="Kitwe" onclick="pickChip('matterDistrictChips', this)">Kitwe</button>
+          <button type="button" class="choice-chip" data-val="Ndola" onclick="pickChip('matterDistrictChips', this)">Ndola</button>
+          <button type="button" class="choice-chip" data-val="Kalulushi" onclick="pickChip('matterDistrictChips', this)">Kalulushi</button>
+          <button type="button" class="choice-chip" data-val="Chambishi" onclick="pickChip('matterDistrictChips', this)">Chambishi</button>
+          <button type="button" class="choice-chip" data-val="Chingola" onclick="pickChip('matterDistrictChips', this)">Chingola</button>
+          <button type="button" class="choice-chip" data-val="" onclick="pickChip('matterDistrictChips', this)">None</button>
         </div>
 
         <div class="chip-label">Next Expected Step / Follow-Up Action</div>
@@ -2058,6 +2087,15 @@
     let userOverrodeShift = false;
     let userOverrodeCategory = false;
     let userOverrodeValue = false;
+
+    const DISTRICTS = ['Kitwe', 'Ndola', 'Kalulushi', 'Chambishi', 'Chingola'];
+
+    function normalizeDistrict(val) {
+      if (!val) return '';
+      const trimmed = String(val).trim();
+      const match = DISTRICTS.find(d => d.toLowerCase() === trimmed.toLowerCase());
+      return match || trimmed;
+    }
 
     const CATEGORIES = {
       sub: { name: 'Subordinate Court', code: 'SUB', bg: 'bg-sub' },
@@ -2349,6 +2387,7 @@
       const dateStr = todayISO();
       const timeStr = nowTimeLabel();
       const createdDate = task.createdDate || dateStr;
+      const district = normalizeDistrict(task.district);
       const amendments = Array.isArray(task.amendments) ? [...task.amendments] : [];
       amendments.push({
         date: dateStr,
@@ -2362,6 +2401,7 @@
           ...history[histIdx],
           title: task.title,
           category: normalizeCategory(task.category),
+          district,
           valueTier: normalizeValueTier(task.valueTier),
           shift: task.shift || 'AM',
           createdDate,
@@ -2372,6 +2412,7 @@
 
       return {
         ...task,
+        district,
         createdDate,
         lastTouchedAt: stamp,
         amendments
@@ -2400,6 +2441,7 @@
               taskId: t.id,
               title: t.title,
               category: normalizeCategory(t.category),
+              district: normalizeDistrict(t.district),
               valueTier: normalizeValueTier(t.valueTier),
               shift: t.shift || 'AM',
               entryType: 'task',
@@ -2496,6 +2538,7 @@
       userOverrodeValue = false;
       setChipGroupValue('callbackChips', 'no');
       setChipGroupValue('prioChips', '2');
+      setChipGroupValue('taskDistrictChips', 'Kitwe');
       recomputeAutoShift();
       document.getElementById('sheetBackdrop').classList.add('open');
       setTimeout(() => document.getElementById('taskInput').focus(), 100);
@@ -2518,7 +2561,8 @@
       if (!matterId || matterId === 'general') return 'General / Office Petty Cash';
       const m = matters.find(item => String(item.id) === String(matterId));
       if (!m) return 'Unassigned File';
-      return m.ref ? `${m.ref} — ${m.title}` : m.title;
+      const distPart = m.district ? ` [${m.district}]` : '';
+      return m.ref ? `${m.ref} — ${m.title}${distPart}` : `${m.title}${distPart}`;
     }
 
     function getTaskLabel(taskId, fallbackTitle = '') {
@@ -2575,7 +2619,8 @@
       }
 
       const matterOptions = matters.map(m => {
-        const label = m.ref ? `${m.ref} — ${m.title}` : m.title;
+        const distPart = m.district ? ` (${m.district})` : '';
+        const label = m.ref ? `${m.ref} — ${m.title}${distPart}` : `${m.title}${distPart}`;
         return `<option value="${m.id}">${label}</option>`;
       }).join('');
 
@@ -2918,6 +2963,7 @@
       document.getElementById('matterTitleInput').value = '';
       document.getElementById('matterRefInput').value = '';
       setChipGroupValue('matterCatChips', 'hc');
+      setChipGroupValue('matterDistrictChips', 'Kitwe');
       document.getElementById('matterNextStepInput').value = '';
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 2);
@@ -2941,16 +2987,18 @@
       if (!title) return;
       const ref = document.getElementById('matterRefInput').value.trim();
       const category = normalizeCategory(getChipVal('matterCatChips'));
+      const district = normalizeDistrict(getChipVal('matterDistrictChips'));
       const nextStep = document.getElementById('matterNextStepInput').value.trim() || 'Follow up on file progress';
       const followUpDate = document.getElementById('matterFollowUpInput').value || todayISO();
       const initNote = document.getElementById('matterInitNoteInput').value.trim();
 
       const newId = Date.now();
       const logs = [];
+      const distTag = district ? ` [${district}]` : '';
       if (initNote) {
-        logs.push({ date: todayISO(), note: initNote });
+        logs.push({ date: todayISO(), note: `${initNote}${distTag}` });
       } else {
-        logs.push({ date: todayISO(), note: `File opened — Next step: ${nextStep}` });
+        logs.push({ date: todayISO(), note: `File opened${distTag} — Next step: ${nextStep}` });
       }
 
       matters.unshift({
@@ -2958,6 +3006,7 @@
         title,
         ref,
         category,
+        district,
         nextStep,
         followUpDate,
         status: 'active',
@@ -3014,6 +3063,7 @@
         id: newTaskId,
         title: taskTitle,
         category: normalizeCategory(m.category),
+        district: normalizeDistrict(m.district),
         valueTier: 'firm',
         isCallback: false,
         shift: 'AM',
@@ -3115,8 +3165,9 @@
       ];
       list.forEach((m, idx) => {
         const refPart = m.ref ? `[${m.ref}] ` : '';
+        const distPart = m.district ? ` (${m.district})` : '';
         const bringUp = m.followUpDate ? ` | Bring-up: ${m.followUpDate}` : '';
-        lines.push(`${idx + 1}. ${refPart}${m.title}`);
+        lines.push(`${idx + 1}. ${refPart}${m.title}${distPart}`);
         lines.push(`   Next step: ${m.nextStep || '—'}${bringUp}`);
       });
 
@@ -3255,7 +3306,7 @@
             { ...t, category: cat, done: true },
             `Completed & saved to Wins Folder: ${title}`
           );
-          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task', touched.createdDate, touched.amendments);
+          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task', touched.createdDate, touched.amendments, touched.district);
           const updatedStages = Array.isArray(t.stages)
             ? t.stages.map(s => ({ ...s, done: true }))
             : [];
@@ -3325,6 +3376,7 @@
       const shift = getChipVal('shiftChips') || 'AM';
       const rawCat = getChipVal('catChips');
       const cat = rawCat ? normalizeCategory(rawCat) : (shift === 'PM' ? 'general' : 'hc');
+      const district = normalizeDistrict(getChipVal('taskDistrictChips'));
       const valueTier = normalizeValueTier(getChipVal('valueChips') || 'firm');
       const isCallback = getChipVal('callbackChips') === 'yes';
       const tracksHurdles = getChipVal('modeChips') === 'hurdles';
@@ -3334,6 +3386,7 @@
         id: newId,
         title: input.value.trim(),
         category: cat,
+        district,
         valueTier,
         isCallback,
         shift: isCallback ? 'AM' : shift,
@@ -3356,12 +3409,13 @@
       save();
     }
 
-    function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task', createdDate = '', amendments = []) {
+    function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task', createdDate = '', amendments = [], district = '') {
       const existingIdx = history.findIndex(h => h.taskId === id);
       const item = {
         taskId: id,
         title: title || 'Completed item',
         category: cat,
+        district: normalizeDistrict(district),
         valueTier: normalizeValueTier(valueTier),
         shift,
         entryType,
@@ -3387,7 +3441,7 @@
           becomingDone ? `Marked task DONE` : `Reopened task`
         );
         if (becomingDone) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
         } else {
           history = history.filter(h => h.taskId !== id);
         }
@@ -3423,11 +3477,12 @@
           `${t.title} — Hurdle cleared: ${clearedStage.label}`,
           'stage',
           touched.createdDate,
-          touched.amendments
+          touched.amendments,
+          touched.district
         );
 
         if (allCleared) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
+          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
         }
         return { ...touched, stages: updatedStages, done: allCleared };
       });
@@ -3470,12 +3525,13 @@
             `${t.title} — Hurdle completed: ${toggledLabel}`,
             'stage',
             touched.createdDate,
-            touched.amendments
+            touched.amendments,
+            touched.district
           );
         }
 
         if (allCleared && !t.done) {
-          recordHistory(taskId, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments);
+          recordHistory(taskId, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
         }
         return { ...touched, stages: updatedStages, done: allCleared };
       });
@@ -3746,8 +3802,9 @@
         dayObj.tasks.forEach(t => {
           const catCode = CATEGORIES[normalizeCategory(t.category)].code;
           const titleText = t.title || `Completed ${CATEGORIES[normalizeCategory(t.category)].name} item`;
+          const distPart = t.district ? ` | ${t.district}` : '';
           const initDatePart = t.createdDate ? ` | Initial: ${t.createdDate}` : '';
-          lines.push(`- [${t.shift || 'AM'} | ${catCode}${initDatePart}] ${titleText}`);
+          lines.push(`- [${t.shift || 'AM'} | ${catCode}${distPart}${initDatePart}] ${titleText}`);
           if (Array.isArray(t.amendments) && t.amendments.length > 0) {
             t.amendments.forEach(am => {
               lines.push(`    * Amended ${am.date}${am.time ? ` (${am.time})` : ''}: ${am.summary}`);
@@ -3836,6 +3893,7 @@
                     <span>${t.shift || 'AM'} Shift</span>
                     <span>/</span>
                     <span>${cat.code}</span>
+                    ${t.district ? `<span>/ ${t.district}</span>` : ''}
                     <span>/</span>
                     <span>${valTier.label}</span>
                     ${t.createdDate ? `<span>/ Initial: ${t.createdDate}</span>` : ''}
@@ -3892,6 +3950,7 @@
     function buildTaskCard(task, options = {}) {
       const catKey = normalizeCategory(task.category);
       const cat = CATEGORIES[catKey];
+      const districtLabel = normalizeDistrict(task.district);
       const valTier = VALUE_TIERS[normalizeValueTier(task.valueTier)];
       const hasStages = Array.isArray(task.stages) && task.stages.length > 0;
       const showStagePanel = hasStages || task.tracksHurdles;
@@ -3976,6 +4035,7 @@
             <div class="task-title">${task.title}</div>
             <div class="task-meta">
               ${task.isCallback && !task.done ? '<span class="cb-tag">CALLBACK</span>' : ''}
+              ${districtLabel ? `<span class="district-tag">${districtLabel}</span>` : ''}
               <span class="val-tag ${valTier.cls}">${valTier.label}</span>
               ${taskDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ taskId: ${task.id} })">Disb: ${formatKwacha(taskDisbSum)}</span>` : ''}
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
@@ -4093,8 +4153,7 @@
         if (btn) btn.classList.toggle('active', matterCatFilter === k);
       });
       ['due', 'active', 'closed', 'all'].forEach(k => {
-        const btn = document.getElementById(`matter-filter-${k}`);
-        if (btn) btn.classList.toggle('active', matterFilter === k);
+        document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k);
       });
 
       const today = todayISO();
@@ -4108,6 +4167,7 @@
 
       container.innerHTML = list.map(m => {
         const cat = CATEGORIES[normalizeCategory(m.category)];
+        const districtLabel = normalizeDistrict(m.district);
         const isClosed = m.status === 'closed';
         const isOpen = !!openMatterDrawers[m.id];
         const matterDisbSum = getMatterDisbursementTotal(m.id);
@@ -4133,6 +4193,7 @@
                 <div class="task-title">${m.ref ? `${m.ref} — ` : ''}${m.title}</div>
                 <div class="task-meta">
                   ${dueBadge}
+                  ${districtLabel ? `<span class="district-tag">${districtLabel}</span>` : ''}
                   ${matterDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ matterId: ${m.id} })">Disb: ${formatKwacha(matterDisbSum)}</span>` : ''}
                   <span>${cat.name}</span>
                   <span>/</span>
