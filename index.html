@@ -367,7 +367,7 @@
     .compact-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
     }
     .compact-add-btn {
@@ -375,8 +375,8 @@
       color: var(--white);
       border: none;
       border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 0.78rem;
+      padding: 10px 11px;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -386,17 +386,18 @@
     .compact-filter-bar {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(8, 1fr);
       background: var(--white);
       border: 1px solid var(--border);
       padding: 3px;
       border-radius: 12px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
     .compact-filter-bar .seg-btn {
-      padding: 7px 1px;
-      font-size: 0.68rem;
-      border-radius: 9px;
+      padding: 7px 0px;
+      font-size: 0.63rem;
+      border-radius: 8px;
     }
 
     /* Section Headers */
@@ -482,7 +483,9 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-    .bg-litigation { background: #ffe4e6; color: #be123c; }
+    .bg-sub { background: #fef3c7; color: #b45309; }
+    .bg-hc { background: #ffe4e6; color: #be123c; }
+    .bg-coa { background: #e0e7ff; color: #3730a3; }
     .bg-conveyancing { background: #f3e8ff; color: #7e22ce; }
     .bg-probate { background: #e0f2fe; color: #0369a1; }
     .bg-corporate { background: #dcfce7; color: #15803d; }
@@ -1004,7 +1007,7 @@
     }
     .segmented.three { grid-template-columns: repeat(3, 1fr); }
     .segmented.four { grid-template-columns: repeat(4, 1fr); }
-    .segmented.six { grid-template-columns: repeat(6, 1fr); }
+    .segmented.eight { grid-template-columns: repeat(8, 1fr); padding: 3px; }
     .seg-btn {
       border: none;
       background: transparent;
@@ -1014,6 +1017,11 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
+    }
+    .segmented.eight .seg-btn {
+      padding: 8px 1px;
+      font-size: 0.64rem;
+      border-radius: 8px;
     }
     .seg-btn.active {
       background: var(--royal);
@@ -1409,7 +1417,7 @@
 </head>
 <body>
   <div class="app">
-    <!-- Inception Schedule Setup Modal -->
+    <!-- Inception Setup Modal -->
     <div class="onboarding-overlay" id="onboardingModal">
       <div class="onboarding-card">
         <div class="onboarding-badge">Workspace Setup</div>
@@ -1496,10 +1504,12 @@
 
       <!-- Single Compact Action + Filter Row -->
       <div class="compact-controls">
-        <button class="compact-add-btn" onclick="openSheet()">+ Add Task</button>
+        <button class="compact-add-btn" onclick="openSheet()">+ Add</button>
         <div class="compact-filter-bar">
           <button type="button" class="seg-btn active" id="home-filter-all" onclick="toggleHomeFilter('all')">All</button>
-          <button type="button" class="seg-btn" id="home-filter-litigation" onclick="toggleHomeFilter('litigation')">LIT</button>
+          <button type="button" class="seg-btn" id="home-filter-sub" onclick="toggleHomeFilter('sub')">SUB</button>
+          <button type="button" class="seg-btn" id="home-filter-hc" onclick="toggleHomeFilter('hc')">HC</button>
+          <button type="button" class="seg-btn" id="home-filter-coa" onclick="toggleHomeFilter('coa')">COA</button>
           <button type="button" class="seg-btn" id="home-filter-conveyancing" onclick="toggleHomeFilter('conveyancing')">CON</button>
           <button type="button" class="seg-btn" id="home-filter-probate" onclick="toggleHomeFilter('probate')">PRB</button>
           <button type="button" class="seg-btn" id="home-filter-corporate" onclick="toggleHomeFilter('corporate')">COR</button>
@@ -1547,9 +1557,11 @@
           </div>
         </div>
 
-        <div class="segmented six" style="margin-bottom:8px;">
-          <button type="button" class="seg-btn active" id="matter-cat-filter-all" onclick="setMatterCatFilter('all')">All Cat</button>
-          <button type="button" class="seg-btn" id="matter-cat-filter-litigation" onclick="setMatterCatFilter('litigation')">LIT</button>
+        <div class="segmented eight" style="margin-bottom:8px;">
+          <button type="button" class="seg-btn active" id="matter-cat-filter-all" onclick="setMatterCatFilter('all')">All</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-sub" onclick="setMatterCatFilter('sub')">SUB</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-hc" onclick="setMatterCatFilter('hc')">HC</button>
+          <button type="button" class="seg-btn" id="matter-cat-filter-coa" onclick="setMatterCatFilter('coa')">COA</button>
           <button type="button" class="seg-btn" id="matter-cat-filter-conveyancing" onclick="setMatterCatFilter('conveyancing')">CON</button>
           <button type="button" class="seg-btn" id="matter-cat-filter-probate" onclick="setMatterCatFilter('probate')">PRB</button>
           <button type="button" class="seg-btn" id="matter-cat-filter-corporate" onclick="setMatterCatFilter('corporate')">COR</button>
@@ -1702,9 +1714,11 @@
           </div>
         </div>
 
-        <div class="segmented six">
+        <div class="segmented eight">
           <button class="seg-btn active" id="win-filter-all" onclick="setWinFilter('all')">All</button>
-          <button class="seg-btn" id="win-filter-litigation" onclick="setWinFilter('litigation')">LIT</button>
+          <button class="seg-btn" id="win-filter-sub" onclick="setWinFilter('sub')">SUB</button>
+          <button class="seg-btn" id="win-filter-hc" onclick="setWinFilter('hc')">HC</button>
+          <button class="seg-btn" id="win-filter-coa" onclick="setWinFilter('coa')">COA</button>
           <button class="seg-btn" id="win-filter-conveyancing" onclick="setWinFilter('conveyancing')">CON</button>
           <button class="seg-btn" id="win-filter-probate" onclick="setWinFilter('probate')">PRB</button>
           <button class="seg-btn" id="win-filter-corporate" onclick="setWinFilter('corporate')">COR</button>
@@ -1820,7 +1834,9 @@
 
         <div class="chip-label">Category (Optional for PM / After-Hours)</div>
         <div class="chip-row" id="catChips">
-          <button type="button" class="choice-chip selected" data-val="litigation" onclick="manualPickCategory(this)">Litigation</button>
+          <button type="button" class="choice-chip" data-val="sub" onclick="manualPickCategory(this)">Subordinate Court</button>
+          <button type="button" class="choice-chip selected" data-val="hc" onclick="manualPickCategory(this)">High Court</button>
+          <button type="button" class="choice-chip" data-val="coa" onclick="manualPickCategory(this)">Court of Appeal</button>
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="manualPickCategory(this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="manualPickCategory(this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="manualPickCategory(this)">Corporate Advisory &amp; Compliance</button>
@@ -1860,11 +1876,13 @@
         <input id="matterTitleInput" type="text" placeholder="e.g., Banda v. Mulenga / Stand 4122 Transfer" />
 
         <div class="chip-label">Cause No. / File Reference (Optional)</div>
-        <input id="matterRefInput" type="text" placeholder="e.g., 2026/HP/0418 or CF/LIT/102" />
+        <input id="matterRefInput" type="text" placeholder="e.g., 2026/HP/0418 or CF/SUB/102" />
 
-        <div class="chip-label">Practice Lane</div>
+        <div class="chip-label">Practice Lane / Court</div>
         <div class="chip-row" id="matterCatChips">
-          <button type="button" class="choice-chip selected" data-val="litigation" onclick="pickChip('matterCatChips', this)">Litigation</button>
+          <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('matterCatChips', this)">Subordinate Court</button>
+          <button type="button" class="choice-chip selected" data-val="hc" onclick="pickChip('matterCatChips', this)">High Court</button>
+          <button type="button" class="choice-chip" data-val="coa" onclick="pickChip('matterCatChips', this)">Court of Appeal</button>
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="pickChip('matterCatChips', this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('matterCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('matterCatChips', this)">Corporate Advisory &amp; Compliance</button>
@@ -1965,7 +1983,9 @@
 
         <div class="chip-label">Category</div>
         <div class="chip-row" id="winCatChips">
-          <button type="button" class="choice-chip selected" data-val="litigation" onclick="pickChip('winCatChips', this)">Litigation</button>
+          <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('winCatChips', this)">Subordinate Court</button>
+          <button type="button" class="choice-chip selected" data-val="hc" onclick="pickChip('winCatChips', this)">High Court</button>
+          <button type="button" class="choice-chip" data-val="coa" onclick="pickChip('winCatChips', this)">Court of Appeal</button>
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="pickChip('winCatChips', this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('winCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('winCatChips', this)">Corporate Advisory &amp; Compliance</button>
@@ -2040,12 +2060,16 @@
     let userOverrodeValue = false;
 
     const CATEGORIES = {
-      litigation: { name: 'Litigation', code: 'LIT', bg: 'bg-litigation' },
+      sub: { name: 'Subordinate Court', code: 'SUB', bg: 'bg-sub' },
+      hc: { name: 'High Court', code: 'HC', bg: 'bg-hc' },
+      coa: { name: 'Court of Appeal', code: 'COA', bg: 'bg-coa' },
       conveyancing: { name: 'Conveyancing', code: 'CON', bg: 'bg-conveyancing' },
       probate: { name: 'Probate', code: 'PRB', bg: 'bg-probate' },
       corporate: { name: 'Corporate Advisory & Compliance', code: 'COR', bg: 'bg-corporate' },
       general: { name: 'General / Personal', code: 'GEN', bg: 'bg-general' }
     };
+
+    const CATEGORY_KEYS = ['sub', 'hc', 'coa', 'conveyancing', 'probate', 'corporate', 'general'];
 
     const DISB_CATEGORIES = {
       court: 'Court / Registry Fees',
@@ -2183,7 +2207,7 @@
     function syncDefaultCategoryForShift(shift) {
       if (userOverrodeCategory) return;
       const isCallback = getChipVal('callbackChips') === 'yes';
-      setChipGroupValue('catChips', (shift === 'PM' || isCallback) ? 'general' : 'litigation');
+      setChipGroupValue('catChips', (shift === 'PM' || isCallback) ? 'general' : 'hc');
     }
 
     function syncDefaultValueTier(title, shift) {
@@ -2244,7 +2268,42 @@
     }
 
     function normalizeCategory(cat) {
+      if (cat === 'litigation') return 'hc';
       return CATEGORIES[cat] ? cat : 'general';
+    }
+
+    function migrateLegacyLitigation() {
+      let changed = false;
+      tasks.forEach(t => {
+        if (t.category === 'litigation') {
+          t.category = 'hc';
+          changed = true;
+        }
+      });
+      history.forEach(h => {
+        if (h.category === 'litigation') {
+          h.category = 'hc';
+          changed = true;
+        }
+      });
+      matters.forEach(m => {
+        if (m.category === 'litigation') {
+          m.category = 'hc';
+          changed = true;
+        }
+      });
+      wins.forEach(w => {
+        if (w.category === 'litigation') {
+          w.category = 'hc';
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
+        localStorage.setItem('am2pm_history', JSON.stringify(history));
+        localStorage.setItem('am2pm_matters', JSON.stringify(matters));
+        localStorage.setItem('am2pm_wins', JSON.stringify(wins));
+      }
     }
 
     function normalizeValueTier(val) {
@@ -2858,7 +2917,7 @@
     function openMatterSheet() {
       document.getElementById('matterTitleInput').value = '';
       document.getElementById('matterRefInput').value = '';
-      setChipGroupValue('matterCatChips', 'litigation');
+      setChipGroupValue('matterCatChips', 'hc');
       document.getElementById('matterNextStepInput').value = '';
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 2);
@@ -2998,7 +3057,7 @@
 
     function setMatterCatFilter(cat) {
       matterCatFilter = cat;
-      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+      ['all', ...CATEGORY_KEYS].forEach(k => {
         const btn = document.getElementById(`matter-cat-filter-${k}`);
         if (btn) btn.classList.toggle('active', matterCatFilter === k);
       });
@@ -3108,7 +3167,7 @@
             : 'Log a Win';
 
       const sourceObj = existingWin || prefillTask || prefillHistoryItem;
-      const defaultCat = sourceObj ? normalizeCategory(sourceObj.category) : 'litigation';
+      const defaultCat = sourceObj ? normalizeCategory(sourceObj.category) : 'hc';
 
       setChipGroupValue('winCatChips', defaultCat);
 
@@ -3218,7 +3277,7 @@
 
     function setWinFilter(cat) {
       winCatFilter = cat;
-      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+      ['all', ...CATEGORY_KEYS].forEach(k => {
         document.getElementById(`win-filter-${k}`).classList.toggle('active', winCatFilter === k);
       });
       renderWins();
@@ -3265,7 +3324,7 @@
       if (!input.value.trim()) return;
       const shift = getChipVal('shiftChips') || 'AM';
       const rawCat = getChipVal('catChips');
-      const cat = rawCat ? normalizeCategory(rawCat) : (shift === 'PM' ? 'general' : 'litigation');
+      const cat = rawCat ? normalizeCategory(rawCat) : (shift === 'PM' ? 'general' : 'hc');
       const valueTier = normalizeValueTier(getChipVal('valueChips') || 'firm');
       const isCallback = getChipVal('callbackChips') === 'yes';
       const tracksHurdles = getChipVal('modeChips') === 'hurdles';
@@ -3584,7 +3643,7 @@
     }
 
     function syncHomeFilterUI() {
-      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+      ['all', ...CATEGORY_KEYS].forEach(k => {
         const btn = document.getElementById(`home-filter-${k}`);
         if (btn) btn.classList.toggle('active', homeCatFilter === k);
       });
@@ -4005,7 +4064,7 @@
       const listEl = document.getElementById('homeTaskList');
       listEl.innerHTML = '';
       if (sorted.length === 0 && activeCallbacks.length === 0) {
-        listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add Task</strong> above to log workday tasks, after-hours items, or next-morning callbacks.</div>`;
+        listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add</strong> above to log workday tasks, after-hours items, or next-morning callbacks.</div>`;
         return;
       }
       sorted.forEach(t => listEl.appendChild(buildTaskCard(t, { hideInitDate: true })));
@@ -4029,7 +4088,7 @@
     }
 
     function renderMatters() {
-      ['all', 'litigation', 'conveyancing', 'probate', 'corporate', 'general'].forEach(k => {
+      ['all', ...CATEGORY_KEYS].forEach(k => {
         const btn = document.getElementById(`matter-cat-filter-${k}`);
         if (btn) btn.classList.toggle('active', matterCatFilter === k);
       });
@@ -4189,10 +4248,10 @@
         `;
       }).join('');
 
-      const counts = { litigation: 0, conveyancing: 0, probate: 0, corporate: 0, general: 0 };
+      const counts = { sub: 0, hc: 0, coa: 0, conveyancing: 0, probate: 0, corporate: 0, general: 0 };
       scoped.forEach(e => counts[normalizeCategory(e.category)]++);
 
-      document.getElementById('practiceBreakdown').innerHTML = Object.keys(CATEGORIES).map(k => {
+      document.getElementById('practiceBreakdown').innerHTML = CATEGORY_KEYS.map(k => {
         const c = CATEGORIES[k];
         const count = counts[k];
         const pct = scoped.length === 0 ? 0 : Math.round((count / scoped.length) * 100);
@@ -4300,12 +4359,14 @@
       const firmCount = history.filter(h => normalizeValueTier(h.valueTier) === 'firm').length;
       const careerCount = history.filter(h => normalizeValueTier(h.valueTier) === 'career').length;
       const boundedCount = history.filter(h => normalizeValueTier(h.valueTier) === 'bounded').length;
-      const lit = history.filter(h => normalizeCategory(h.category) === 'litigation').length;
+      const sub = history.filter(h => normalizeCategory(h.category) === 'sub').length;
+      const hc = history.filter(h => normalizeCategory(h.category) === 'hc').length;
+      const coa = history.filter(h => normalizeCategory(h.category) === 'coa').length;
       const conv = history.filter(h => normalizeCategory(h.category) === 'conveyancing').length;
       const prob = history.filter(h => normalizeCategory(h.category) === 'probate').length;
       const corp = history.filter(h => normalizeCategory(h.category) === 'corporate').length;
       const gen = history.filter(h => normalizeCategory(h.category) === 'general').length;
-      const text = `Am2Pm Progress Summary:\n- Total Disbursements Logged: ${disbTotal}\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Litigation: ${lit}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
+      const text = `Am2Pm Progress Summary:\n- Total Disbursements Logged: ${disbTotal}\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Subordinate Court: ${sub}\n- High Court: ${hc}\n- Court of Appeal: ${coa}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
       navigator.clipboard.writeText(text);
       alert('Progress summary copied to clipboard.');
     }
@@ -4339,6 +4400,7 @@
       document.getElementById('onboardingModal').classList.add('open');
     }
 
+    migrateLegacyLitigation();
     backfillDoneTasksToHistory();
     renderAll();
   </script>
