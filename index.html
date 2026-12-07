@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Am2Pm — Daily Focus, Matter Register, Disbursements, System & Wins</title>
+  <title>Am2Pm</title>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -50,7 +50,6 @@
       position: relative;
     }
 
-    /* Inception Setup Modal */
     .onboarding-overlay {
       position: fixed;
       inset: 0;
@@ -120,10 +119,6 @@
       background: var(--bg);
       outline: none;
     }
-    .time-field input[type="time"]:focus {
-      border-color: var(--royal);
-      background: var(--white);
-    }
     .schedule-note {
       background: var(--royal-soft);
       border: 1px solid var(--royal-border);
@@ -135,7 +130,6 @@
       margin-bottom: 16px;
     }
 
-    /* Top Header */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -178,11 +172,6 @@
       box-shadow: var(--shadow);
       white-space: nowrap;
     }
-    .disb-shortcut-btn:hover {
-      background: var(--royal);
-      color: var(--white);
-      border-color: var(--royal);
-    }
     .status-pill {
       display: flex;
       align-items: center;
@@ -204,7 +193,6 @@
       background: var(--green);
     }
 
-    /* Hero Royal Blue Card with Up Next Focus Anchor */
     .hero-card {
       background: linear-gradient(135deg, var(--royal) 0%, var(--royal-dark) 100%);
       color: var(--white);
@@ -214,17 +202,6 @@
       margin-bottom: 12px;
       position: relative;
       overflow: hidden;
-    }
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.07);
-      top: -45px;
-      right: -35px;
-      pointer-events: none;
     }
     .hero-top {
       display: flex;
@@ -246,10 +223,7 @@
       font-weight: 800;
       letter-spacing: -0.5px;
     }
-    .hero-sub {
-      font-size: 0.76rem;
-      opacity: 0.88;
-    }
+    .hero-sub { font-size: 0.76rem; opacity: 0.88; }
     .hero-bar-bg {
       background: rgba(255, 255, 255, 0.22);
       height: 6px;
@@ -299,7 +273,6 @@
       flex-shrink: 0;
     }
 
-    /* Bring-Up Alert Banner on Home */
     .bringup-banner {
       display: none;
       align-items: center;
@@ -315,24 +288,9 @@
       cursor: pointer;
     }
     .bringup-banner.show { display: flex; }
-    .bringup-banner-text {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .bringup-banner-sub {
-      font-size: 0.71rem;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-    .bringup-banner-cta {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--amber);
-      white-space: nowrap;
-    }
+    .bringup-banner-text { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+    .bringup-banner-cta { font-size: 0.74rem; font-weight: 800; color: var(--amber); white-space: nowrap; }
 
-    /* First-Thing Callbacks Box */
     .callback-box {
       display: none;
       background: var(--white);
@@ -357,13 +315,8 @@
       letter-spacing: 0.04em;
       color: var(--royal);
     }
-    .callback-box-sub {
-      font-size: 0.69rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .callback-box-sub { font-size: 0.69rem; color: var(--muted); font-weight: 600; }
 
-    /* Single Compact Action + Filter Row */
     .compact-controls {
       display: flex;
       align-items: center;
@@ -395,12 +348,11 @@
       min-width: 0;
     }
     .compact-filter-bar .seg-btn {
-      padding: 7px 0px;
+      padding: 7px 0;
       font-size: 0.63rem;
       border-radius: 8px;
     }
 
-    /* Section Headers */
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -408,17 +360,8 @@
       margin: 4px 0 10px;
       gap: 8px;
     }
-    .sec-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .sec-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .sec-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .sec-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .sec-action {
       font-size: 0.76rem;
       font-weight: 600;
@@ -428,9 +371,7 @@
       cursor: pointer;
       padding: 4px 6px;
     }
-    .sec-action.secondary {
-      color: var(--muted);
-    }
+    .sec-action.secondary { color: var(--muted); }
     .share-pill-btn {
       background: var(--royal-soft);
       border: 1px solid var(--royal-border);
@@ -441,17 +382,8 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .share-pill-btn:hover {
-      background: var(--royal);
-      color: var(--white);
-    }
 
-    /* Full-Width Readable Task, Matter & System Cards */
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
     .task-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -461,15 +393,8 @@
       transition: opacity 0.2s ease;
     }
     .task-card.done { opacity: 0.62; }
-    .task-card.callback-card {
-      border-color: var(--royal-border);
-      background: #fafcff;
-    }
-    .task-top-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-    }
+    .task-card.callback-card { border-color: var(--royal-border); background: #fafcff; }
+    .task-top-row { display: flex; align-items: flex-start; gap: 11px; }
     .cat-badge {
       width: 40px;
       height: 40px;
@@ -502,10 +427,7 @@
       line-height: 1.35;
       word-wrap: break-word;
     }
-    .task-card.done .task-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .task-card.done .task-title { text-decoration: line-through; color: var(--muted); }
     .task-meta {
       font-size: 0.72rem;
       color: var(--muted);
@@ -541,23 +463,11 @@
       font-weight: 700;
       font-size: 0.66rem;
     }
-    .val-tag {
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.66rem;
-    }
+    .val-tag { padding: 1px 7px; border-radius: 999px; font-weight: 700; font-size: 0.66rem; }
     .val-firm { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
     .val-career { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
     .val-bounded { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
-    .cb-tag {
-      background: var(--royal);
-      color: var(--white);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.66rem;
-    }
+    .cb-tag { background: var(--royal); color: var(--white); padding: 1px 7px; border-radius: 999px; font-weight: 700; font-size: 0.66rem; }
     .disb-pill {
       background: var(--green-soft);
       color: #047857;
@@ -569,12 +479,7 @@
       cursor: pointer;
     }
 
-    .due-tag {
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.66rem;
-    }
+    .due-tag { padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.66rem; }
     .due-overdue { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
     .due-today { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .due-upcoming { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
@@ -583,7 +488,6 @@
     .sop-stage-refining { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
     .sop-stage-standard { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
 
-    /* Task Notes Box */
     .task-notes-box {
       margin-top: 9px;
       background: var(--bg);
@@ -591,12 +495,7 @@
       border-radius: 12px;
       padding: 8px 10px;
     }
-    .task-notes-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-    }
+    .task-notes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .task-notes-label {
       font-size: 0.65rem;
       font-weight: 800;
@@ -604,11 +503,7 @@
       letter-spacing: 0.05em;
       color: var(--royal-dark);
     }
-    .task-notes-saved {
-      font-size: 0.64rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .task-notes-saved { font-size: 0.64rem; color: var(--muted); font-weight: 600; }
     .task-notes-textarea {
       width: 100%;
       border: 1px solid transparent;
@@ -623,11 +518,8 @@
       outline: none;
       font-family: inherit;
     }
-    .task-notes-textarea:focus {
-      border-color: var(--royal);
-    }
+    .task-notes-textarea:focus { border-color: var(--royal); }
 
-    /* Clean Bottom Action Bar inside Card */
     .card-footer-bar {
       display: flex;
       align-items: center;
@@ -645,16 +537,8 @@
       flex: 1;
       min-width: 0;
     }
-    .stage-inline-trigger span {
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .task-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .stage-inline-trigger span { color: var(--muted); font-weight: 600; }
+    .task-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .check-circle {
       height: 27px;
       padding: 0 9px;
@@ -669,11 +553,7 @@
       justify-content: center;
       cursor: pointer;
     }
-    .task-card.done .check-circle {
-      background: var(--royal);
-      border-color: var(--royal);
-      color: var(--white);
-    }
+    .task-card.done .check-circle { background: var(--royal); border-color: var(--royal); color: var(--white); }
     .win-pill-btn {
       height: 27px;
       padding: 0 8px;
@@ -684,9 +564,6 @@
       font-weight: 700;
       font-size: 0.67rem;
       cursor: pointer;
-    }
-    .win-pill-btn:hover {
-      background: var(--royal-soft);
     }
     .del-btn {
       background: none;
@@ -699,10 +576,7 @@
     }
     .del-btn:hover { color: #dc2626; }
 
-    /* Stage Progress Banner inside Card */
-    .stage-strip {
-      margin-top: 8px;
-    }
+    .stage-strip { margin-top: 8px; }
     .advance-btn {
       background: var(--royal-soft);
       border: 1px solid var(--royal-border);
@@ -714,24 +588,9 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .advance-btn:hover {
-      background: var(--royal);
-      color: var(--white);
-    }
-    .mini-bar-bg {
-      height: 5px;
-      background: var(--royal-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      background: var(--royal);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .mini-bar-bg { height: 5px; background: var(--royal-soft); border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: var(--royal); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Expandable Requirements & Matter Log Drawers */
     .stage-drawer {
       margin-top: 9px;
       background: var(--bg);
@@ -748,10 +607,7 @@
       border-radius: 8px;
       margin-bottom: 4px;
     }
-    .req-item-wrap:last-of-type {
-      border-bottom: none;
-      margin-bottom: 0;
-    }
+    .req-item-wrap:last-of-type { border-bottom: none; margin-bottom: 0; }
     .req-swipe-delete-bg {
       position: absolute;
       inset: 0;
@@ -780,21 +636,9 @@
       transition: transform 0.16s ease;
       touch-action: pan-y;
     }
-    .req-item.swiping {
-      transition: none;
-    }
-    .req-main {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
-    .req-item.req-done .req-label-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .req-item.swiping { transition: none; }
+    .req-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; cursor: pointer; }
+    .req-item.req-done .req-label-text { text-decoration: line-through; color: var(--muted); }
     .req-box {
       width: 16px;
       height: 16px;
@@ -809,15 +653,8 @@
       background: var(--white);
       flex-shrink: 0;
     }
-    .req-item.req-done .req-box {
-      background: var(--royal);
-    }
-    .req-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .req-item.req-done .req-box { background: var(--royal); }
+    .req-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .req-mini-btn {
       background: var(--white);
       border: 1px solid var(--border);
@@ -828,16 +665,7 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .req-mini-btn:hover {
-      background: var(--royal-soft);
-      border-color: var(--royal-border);
-    }
-    .req-edit-row {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      align-items: center;
-    }
+    .req-edit-row { display: flex; gap: 6px; width: 100%; align-items: center; }
     .req-edit-row input {
       flex: 1;
       padding: 5px 8px;
@@ -847,11 +675,7 @@
       background: var(--white);
       outline: none;
     }
-    .add-req-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .add-req-row { display: flex; gap: 6px; margin-top: 8px; }
     .add-req-row input {
       flex: 1;
       padding: 7px 10px;
@@ -872,21 +696,9 @@
       cursor: pointer;
     }
 
-    /* Matter File Chronology Styling */
-    .matter-log-item {
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.78rem;
-      line-height: 1.4;
-    }
+    .matter-log-item { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.78rem; line-height: 1.4; }
     .matter-log-item:last-of-type { border-bottom: none; }
-    .matter-log-date {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--royal);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    .matter-log-date { font-size: 0.68rem; font-weight: 800; color: var(--royal); text-transform: uppercase; letter-spacing: 0.03em; }
     .matter-update-box {
       margin-top: 10px;
       padding-top: 10px;
@@ -904,14 +716,8 @@
       background: var(--white);
       outline: none;
     }
-    .matter-update-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .matter-update-row input[type="date"] {
-      flex: 1;
-    }
+    .matter-update-row { display: flex; gap: 6px; align-items: center; }
+    .matter-update-row input[type="date"] { flex: 1; }
     .matter-update-row button {
       padding: 7px 12px;
       border-radius: 8px;
@@ -924,7 +730,6 @@
       white-space: nowrap;
     }
 
-    /* Consolidated Disbursements Table */
     .disb-summary-bar {
       background: var(--white);
       border: 1px solid var(--border);
@@ -937,28 +742,10 @@
       align-items: center;
       gap: 10px;
     }
-    .disb-total-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .disb-total-amount {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
-    }
-    .disb-filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .disb-filter-row-full {
-      margin-bottom: 12px;
-    }
+    .disb-total-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .disb-total-amount { font-size: 1.45rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .disb-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .disb-filter-row-full { margin-bottom: 12px; }
     .disb-select {
       width: 100%;
       padding: 9px 10px;
@@ -971,8 +758,6 @@
       outline: none;
       box-shadow: var(--shadow);
     }
-    .disb-select:focus { border-color: var(--royal); }
-
     .disb-table-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -980,12 +765,7 @@
       box-shadow: var(--shadow);
       overflow-x: auto;
     }
-    .disb-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.76rem;
-      min-width: 540px;
-    }
+    .disb-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 540px; }
     .disb-table th {
       background: var(--royal-soft);
       color: var(--royal-dark);
@@ -998,30 +778,11 @@
       border-bottom: 1px solid var(--royal-border);
       white-space: nowrap;
     }
-    .disb-table th.num,
-    .disb-table td.num {
-      text-align: right;
-    }
-    .disb-table td {
-      padding: 10px 10px;
-      border-bottom: 1px solid var(--bg);
-      color: var(--text);
-      vertical-align: top;
-      line-height: 1.35;
-    }
-    .disb-table tr:last-child td {
-      border-bottom: none;
-    }
-    .disb-matter-cell {
-      font-weight: 700;
-      color: var(--royal-dark);
-      font-size: 0.74rem;
-    }
-    .disb-task-cell {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .disb-table th.num, .disb-table td.num { text-align: right; }
+    .disb-table td { padding: 10px 10px; border-bottom: 1px solid var(--bg); color: var(--text); vertical-align: top; line-height: 1.35; }
+    .disb-table tr:last-child td { border-bottom: none; }
+    .disb-matter-cell { font-weight: 700; color: var(--royal-dark); font-size: 0.74rem; }
+    .disb-task-cell { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .disb-cat-badge {
       display: inline-block;
       padding: 2px 7px;
@@ -1033,12 +794,7 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .disb-amt-cell {
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
+    .disb-amt-cell { font-weight: 800; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .disb-table tfoot td {
       background: var(--royal-soft);
       border-top: 1.5px solid var(--royal-border);
@@ -1047,7 +803,6 @@
       padding: 11px 10px;
     }
 
-    /* Segmented Control */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1071,17 +826,9 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .segmented.eight .seg-btn {
-      padding: 8px 1px;
-      font-size: 0.64rem;
-      border-radius: 8px;
-    }
-    .seg-btn.active {
-      background: var(--royal);
-      color: var(--white);
-    }
+    .segmented.eight .seg-btn { padding: 8px 1px; font-size: 0.64rem; border-radius: 8px; }
+    .seg-btn.active { background: var(--royal); color: var(--white); }
 
-    /* Analytics Bar Chart & Milestone Cards */
     .white-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -1103,32 +850,12 @@
       margin-top: 18px;
       padding-top: 10px;
     }
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-    .bar-pill {
-      width: 100%;
-      max-width: 24px;
-      background: var(--royal-soft);
-      border-radius: 8px;
-      min-height: 8px;
-      transition: height 0.3s ease;
-    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
+    .bar-pill { width: 100%; max-width: 24px; background: var(--royal-soft); border-radius: 8px; min-height: 8px; transition: height 0.3s ease; }
     .bar-pill.today { background: var(--royal); }
     .bar-day { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
 
-    .breakdown-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--bg);
-    }
+    .breakdown-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--bg); }
     .breakdown-row:last-child { border-bottom: none; }
     .breakdown-left { display: flex; align-items: center; gap: 10px; }
     .breakdown-name { font-size: 0.88rem; font-weight: 600; }
@@ -1136,20 +863,9 @@
     .breakdown-right { text-align: right; }
     .breakdown-pct { font-size: 0.88rem; font-weight: 700; color: var(--royal); }
 
-    .goal-progress-bg {
-      background: var(--royal-soft);
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .goal-progress-fill {
-      background: var(--royal);
-      height: 100%;
-      border-radius: 999px;
-    }
+    .goal-progress-bg { background: var(--royal-soft); height: 8px; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .goal-progress-fill { background: var(--royal); height: 100%; border-radius: 999px; }
 
-    /* Wins & System Cards */
     .win-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -1158,36 +874,10 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-    .win-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .win-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-      line-height: 1.35;
-    }
-    .win-date {
-      font-size: 0.73rem;
-      color: var(--muted);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .win-field {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      line-height: 1.48;
-      color: var(--text);
-      white-space: pre-line;
-    }
+    .win-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .win-title { font-size: 0.96rem; font-weight: 800; color: var(--text); margin-bottom: 4px; line-height: 1.35; }
+    .win-date { font-size: 0.73rem; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .win-field { margin-top: 8px; font-size: 0.8rem; line-height: 1.48; color: var(--text); white-space: pre-line; }
     .win-field-label {
       font-size: 0.68rem;
       font-weight: 800;
@@ -1206,7 +896,6 @@
       border-top: 1px solid var(--bg);
     }
 
-    /* Journal Day Cards */
     .journal-day-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -1224,11 +913,7 @@
       border-bottom: 1px solid var(--bg);
       gap: 8px;
     }
-    .journal-day-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .journal-day-title { font-size: 0.96rem; font-weight: 800; color: var(--text); }
     .journal-day-stats {
       font-size: 0.71rem;
       font-weight: 700;
@@ -1254,18 +939,8 @@
       padding: 10px 12px;
       margin-bottom: 8px;
     }
-    .journal-win-title {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--royal-dark);
-      margin-bottom: 4px;
-    }
-    .journal-win-detail {
-      font-size: 0.77rem;
-      color: var(--text);
-      line-height: 1.42;
-      margin-top: 3px;
-    }
+    .journal-win-title { font-size: 0.85rem; font-weight: 800; color: var(--royal-dark); margin-bottom: 4px; }
+    .journal-win-detail { font-size: 0.77rem; color: var(--text); line-height: 1.42; margin-top: 3px; }
     .journal-task-row {
       display: flex;
       align-items: flex-start;
@@ -1274,23 +949,9 @@
       padding: 7px 0;
       border-bottom: 1px solid var(--bg);
     }
-    .journal-task-row:last-of-type {
-      border-bottom: none;
-    }
-    .journal-task-text {
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .journal-task-meta {
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 2px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .journal-task-row:last-of-type { border-bottom: none; }
+    .journal-task-text { font-size: 0.81rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .journal-task-meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; }
     .journal-amend-list {
       margin-top: 5px;
       padding-left: 10px;
@@ -1299,11 +960,7 @@
       color: #5b21b6;
       line-height: 1.35;
     }
-    .journal-note-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
+    .journal-note-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .journal-note-input {
       width: 100%;
       border: 1px solid var(--border);
@@ -1317,12 +974,7 @@
       outline: none;
       font-family: inherit;
     }
-    .journal-note-input:focus {
-      border-color: var(--royal);
-      background: var(--white);
-    }
 
-    /* Bottom Navigation Bar (6 tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1352,7 +1004,6 @@
     }
     .nav-btn.active { color: var(--royal); }
 
-    /* Slide-Up Bottom Sheets */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1373,18 +1024,8 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      background: var(--border);
-      border-radius: 999px;
-      margin: 0 auto 14px;
-    }
-    .sheet-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
+    .sheet-handle { width: 40px; height: 4px; background: var(--border); border-radius: 999px; margin: 0 auto 14px; }
+    .sheet-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
     .sheet input[type="text"],
     .sheet input[type="number"],
     .sheet input[type="date"],
@@ -1400,13 +1041,8 @@
       font-family: inherit;
       background: var(--white);
     }
-    .sheet textarea {
-      min-height: 74px;
-      resize: vertical;
-    }
-    .sheet input:focus,
-    .sheet select:focus,
-    .sheet textarea:focus { border-color: var(--royal); }
+    .sheet textarea { min-height: 74px; resize: vertical; }
+    .sheet input:focus, .sheet select:focus, .sheet textarea:focus { border-color: var(--royal); }
     .chip-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -1415,11 +1051,7 @@
       letter-spacing: 0.04em;
       margin: 10px 0 6px;
     }
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .choice-chip {
       padding: 8px 12px;
       border-radius: 10px;
@@ -1430,17 +1062,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .choice-chip.selected {
-      background: var(--royal);
-      color: var(--white);
-      border-color: var(--royal);
-    }
-    .auto-hint {
-      font-size: 0.74rem;
-      color: var(--royal);
-      font-weight: 600;
-      margin-top: 6px;
-    }
+    .choice-chip.selected { background: var(--royal); color: var(--white); border-color: var(--royal); }
+    .auto-hint { font-size: 0.74rem; color: var(--royal); font-weight: 600; margin-top: 6px; }
     .save-task-btn {
       width: 100%;
       margin-top: 14px;
@@ -1470,15 +1093,13 @@
 </head>
 <body>
   <div class="app">
-    <!-- Inception Setup Modal -->
     <div class="onboarding-overlay" id="onboardingModal">
       <div class="onboarding-card">
         <div class="onboarding-badge">Workspace Setup</div>
         <div class="onboarding-title">Set Your Working Hours</div>
         <div class="onboarding-sub">
-          AM Shift covers your workday hours; PM Shift covers after-hours work (anything past clock-off) and career-related work. You can edit this anytime in Profile.
+          AM Shift covers your workday hours; PM Shift covers after-hours work and career work. Edit anytime in Profile.
         </div>
-
         <div class="time-grid">
           <div class="time-field">
             <label for="setupStartTime">Start Work</label>
@@ -1489,17 +1110,11 @@
             <input id="setupEndTime" type="time" value="17:00" oninput="updateSetupPreview()" />
           </div>
         </div>
-
-        <div class="schedule-note" id="setupPreviewText">
-          AM Shift: 08:00 – 17:00 (Workday matters)<br>
-          PM Shift: After 17:00 &amp; career / personal work
-        </div>
-
-        <button class="save-task-btn" style="margin-top: 4px;" onclick="saveScheduleSetup()">Confirm Schedule</button>
+        <div class="schedule-note" id="setupPreviewText"></div>
+        <button class="save-task-btn" style="margin-top:4px;" onclick="saveScheduleSetup()">Confirm Schedule</button>
       </div>
     </div>
 
-    <!-- Top Header -->
     <div class="topbar">
       <div>
         <div class="brand-sub" id="greetingDate">Good Morning</div>
@@ -1509,25 +1124,18 @@
         <button type="button" class="disb-shortcut-btn" onclick="openDisbursementsTable()">
           Disbursements (<span id="topDisbTotal">K 0.00</span>)
         </button>
-        <div class="status-pill">
-          <span class="dot"></span> Offline
-        </div>
+        <div class="status-pill"><span class="dot"></span> Offline</div>
       </div>
     </div>
 
-    <!-- VIEW 1: TODAY (HOME) -->
     <div id="view-today" class="view active">
       <div class="hero-card">
-        <div class="hero-top">
-          <span id="heroWindowLabel">Today's Focus</span>
-        </div>
+        <div class="hero-top"><span id="heroWindowLabel">Today's Focus</span></div>
         <div class="hero-main-row">
           <div class="hero-score" id="heroScore">0 / 0 Done</div>
           <div class="hero-sub" id="heroSub">0% complete</div>
         </div>
-        <div class="hero-bar-bg">
-          <div class="hero-bar-fill" id="heroBar"></div>
-        </div>
+        <div class="hero-bar-bg"><div class="hero-bar-fill" id="heroBar"></div></div>
         <div class="upnext-strip" id="heroUpNextStrip" style="display:none;">
           <div style="min-width:0; flex:1;">
             <div class="upnext-label" id="heroUpNextLabel">Up Next</div>
@@ -1537,16 +1145,14 @@
         </div>
       </div>
 
-      <!-- Bring-Up Alert Banner -->
       <div class="bringup-banner" id="homeBringUpBanner" onclick="openDueMatters()">
         <div>
-          <div class="bringup-banner-text" id="bringupBannerTitle">0 Files Due for Follow-Up</div>
-          <div class="bringup-banner-sub" id="bringupBannerSub">Tap to review your Matter &amp; Bring-Up Register</div>
+          <div class="bringup-banner-text" id="bringupBannerTitle">0 Files Due for Bring-Up Follow-Up</div>
+          <div class="bringup-banner-sub">Tap to review your Matter &amp; Bring-Up Register</div>
         </div>
         <div class="bringup-banner-cta">Review &rarr;</div>
       </div>
 
-      <!-- First-Thing Callbacks Queue -->
       <div class="callback-box" id="homeCallbackBox">
         <div class="callback-box-head">
           <span class="callback-box-title">First-Thing Callbacks / Outreach</span>
@@ -1555,7 +1161,6 @@
         <div id="homeCallbackList" class="task-list"></div>
       </div>
 
-      <!-- Single Compact Action + Filter Row -->
       <div class="compact-controls">
         <button class="compact-add-btn" onclick="openSheet()">+ Add</button>
         <div class="compact-filter-bar">
@@ -1580,7 +1185,6 @@
       <div id="homeTaskList" class="task-list"></div>
     </div>
 
-    <!-- VIEW 2: SHIFTS (AM vs PM) -->
     <div id="view-shifts" class="view">
       <div class="segmented">
         <button class="seg-btn active" id="tab-AM" onclick="setShiftTab('AM')">AM Shift</button>
@@ -1593,14 +1197,12 @@
       <div id="shiftTaskList" class="task-list"></div>
     </div>
 
-    <!-- VIEW 3: MATTERS & CONSOLIDATED DISBURSEMENTS -->
     <div id="view-matters" class="view">
       <div class="segmented">
         <button class="seg-btn active" id="files-subtab-register" onclick="setFilesSubTab('register')">Matter Register</button>
         <button class="seg-btn" id="files-subtab-disbursements" onclick="setFilesSubTab('disbursements')">Disbursements Table</button>
       </div>
 
-      <!-- Matter Register Sub-View -->
       <div id="filesRegisterSubView">
         <div class="sec-head">
           <span class="sec-title">Matter &amp; Bring-Up Register</span>
@@ -1609,7 +1211,6 @@
             <button class="sec-action" onclick="openMatterSheet()">+ Log File</button>
           </div>
         </div>
-
         <div class="segmented eight" style="margin-bottom:8px;">
           <button type="button" class="seg-btn active" id="matter-cat-filter-all" onclick="setMatterCatFilter('all')">All</button>
           <button type="button" class="seg-btn" id="matter-cat-filter-sub" onclick="setMatterCatFilter('sub')">SUB</button>
@@ -1620,18 +1221,15 @@
           <button type="button" class="seg-btn" id="matter-cat-filter-corporate" onclick="setMatterCatFilter('corporate')">COR</button>
           <button type="button" class="seg-btn" id="matter-cat-filter-general" onclick="setMatterCatFilter('general')">GEN</button>
         </div>
-
         <div class="segmented four">
           <button class="seg-btn active" id="matter-filter-due" onclick="setMatterFilter('due')">Due / Overdue</button>
           <button class="seg-btn" id="matter-filter-active" onclick="setMatterFilter('active')">Active Files</button>
           <button class="seg-btn" id="matter-filter-closed" onclick="setMatterFilter('closed')">Closed</button>
           <button class="seg-btn" id="matter-filter-all" onclick="setMatterFilter('all')">All</button>
         </div>
-
         <div id="mattersList" class="task-list"></div>
       </div>
 
-      <!-- Consolidated Disbursements Sub-View -->
       <div id="filesDisbursementsSubView" style="display:none;">
         <div class="sec-head">
           <span class="sec-title">Disbursements Schedule (ZMW)</span>
@@ -1640,7 +1238,6 @@
             <button class="sec-action" onclick="openDisbursementSheet()">+ Log Expense</button>
           </div>
         </div>
-
         <div class="disb-summary-bar">
           <div>
             <div class="disb-total-label" id="disbScopeLabel">Total Filtered Disbursements</div>
@@ -1648,7 +1245,6 @@
           </div>
           <button class="compact-add-btn" onclick="openDisbursementSheet()">+ Add Expense</button>
         </div>
-
         <div class="disb-filter-row">
           <select id="disbMatterFilter" class="disb-select" onchange="renderDisbursements()">
             <option value="all">All Matters / Files</option>
@@ -1663,18 +1259,15 @@
             <option value="printing">Printing &amp; Commissioning</option>
           </select>
         </div>
-
         <div class="disb-filter-row-full">
           <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()">
             <option value="all">All Tasks</option>
           </select>
         </div>
-
         <div id="disbursementsTableContainer"></div>
       </div>
     </div>
 
-    <!-- VIEW 4: SYSTEM (ADMIN, BRAND & SOP BUILDER) -->
     <div id="view-systems" class="view">
       <div class="sec-head">
         <span class="sec-title">System</span>
@@ -1683,75 +1276,57 @@
           <button class="sec-action" onclick="openSystemSheet()">+ Log Improvement</button>
         </div>
       </div>
-
       <div class="segmented three">
         <button class="seg-btn active" id="sys-filter-all" onclick="setSystemFilter('all')">All</button>
         <button class="seg-btn" id="sys-filter-admin" onclick="setSystemFilter('admin')">Admin &amp; Forms</button>
         <button class="seg-btn" id="sys-filter-brand" onclick="setSystemFilter('brand')">Brand &amp; Identity</button>
       </div>
-
       <div id="systemsList"></div>
     </div>
 
-    <!-- VIEW 5: ANALYTICS & JOURNAL (RECORD) -->
     <div id="view-analytics" class="view">
       <div class="segmented">
         <button class="seg-btn active" id="rec-subtab-analytics" onclick="setRecordSubTab('analytics')">Analytics</button>
         <button class="seg-btn" id="rec-subtab-journal" onclick="setRecordSubTab('journal')">Journal</button>
       </div>
 
-      <!-- Analytics Sub-View -->
       <div id="analyticsSubView">
         <div class="segmented three">
           <button class="seg-btn active" id="range-week" onclick="setAnalyticsRange('week')">Week</button>
           <button class="seg-btn" id="range-month" onclick="setAnalyticsRange('month')">Month</button>
           <button class="seg-btn" id="range-all" onclick="setAnalyticsRange('all')">All Time</button>
         </div>
-
         <div class="white-card">
           <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
           <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
-          <div class="big-stat-sub" id="amPmRatioText">0 AM Shift  /  0 PM Shift</div>
+          <div class="big-stat-sub" id="amPmRatioText">0 AM Shift / 0 PM Shift</div>
           <div class="bar-chart" id="weeklyBarChart"></div>
         </div>
-
-        <div class="sec-head">
-          <span class="sec-title">Time Allocation (Value Tiers)</span>
-        </div>
+        <div class="sec-head"><span class="sec-title">Time Allocation (Value Tiers)</span></div>
         <div class="white-card" id="valueBreakdown"></div>
-
-        <div class="sec-head">
-          <span class="sec-title">Category Breakdown</span>
-        </div>
+        <div class="sec-head"><span class="sec-title">Category Breakdown</span></div>
         <div class="white-card" id="practiceBreakdown"></div>
-
-        <div class="sec-head">
-          <span class="sec-title">Milestone Progress</span>
-        </div>
+        <div class="sec-head"><span class="sec-title">Milestone Progress</span></div>
         <div class="white-card" id="milestoneCard"></div>
       </div>
 
-      <!-- Journal Sub-View -->
       <div id="journalSubView" style="display:none;">
         <div class="sec-head">
           <span class="sec-title">Work &amp; Wins Journal</span>
           <div class="sec-actions">
-            <button class="seg-btn" style="padding:4px 8px; color:var(--muted); font-size:0.76rem;" onclick="copyAllJournal()">Copy Journal</button>
+            <button class="sec-action secondary" onclick="copyAllJournal()">Copy Journal</button>
             <button class="sec-action" onclick="openWinSheet()">+ Log Win</button>
           </div>
         </div>
-
         <div class="segmented three">
           <button class="seg-btn active" id="journal-filter-all" onclick="setJournalFilter('all')">All Entries</button>
           <button class="seg-btn" id="journal-filter-wins" onclick="setJournalFilter('wins')">Wins Only</button>
           <button class="seg-btn" id="journal-filter-tasks" onclick="setJournalFilter('tasks')">Completed Tasks</button>
         </div>
-
         <div id="journalList"></div>
       </div>
     </div>
 
-    <!-- VIEW 6: WINS FOLDER & PROFILE -->
     <div id="view-wins" class="view">
       <div class="segmented">
         <button class="seg-btn active" id="subtab-wins" onclick="setWinsSubTab('wins')">Wins Folder</button>
@@ -1766,7 +1341,6 @@
             <button class="sec-action" onclick="openWinSheet()">+ Log Win</button>
           </div>
         </div>
-
         <div class="segmented eight">
           <button class="seg-btn active" id="win-filter-all" onclick="setWinFilter('all')">All</button>
           <button class="seg-btn" id="win-filter-sub" onclick="setWinFilter('sub')">SUB</button>
@@ -1777,117 +1351,79 @@
           <button class="seg-btn" id="win-filter-corporate" onclick="setWinFilter('corporate')">COR</button>
           <button class="seg-btn" id="win-filter-general" onclick="setWinFilter('general')">GEN</button>
         </div>
-
         <div id="winsList"></div>
       </div>
 
       <div id="profileSubView" style="display:none;">
-        <div class="white-card" style="text-align: center; padding: 24px 18px;">
-          <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--royal-soft); color: var(--royal); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; margin: 0 auto 10px;">A2P</div>
-          <div style="font-size: 1.1rem; font-weight: 800;">Am2Pm Workspace</div>
-          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">Offline-First Legal, System &amp; Career Planner</div>
-          <div id="profileRankBadge" style="display: inline-block; margin-top: 12px; background: var(--royal); color: var(--white); padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">Getting Started</div>
+        <div class="white-card" style="text-align:center; padding:24px 18px;">
+          <div style="width:60px; height:60px; border-radius:50%; background:var(--royal-soft); color:var(--royal); display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; margin:0 auto 10px;">A2P</div>
+          <div style="font-size:1.1rem; font-weight:800;">Am2Pm Workspace</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Offline-First Legal, System &amp; Career Planner</div>
+          <div id="profileRankBadge" style="display:inline-block; margin-top:12px; background:var(--royal); color:var(--white); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700;">Getting Started</div>
         </div>
-
         <div class="white-card">
           <div class="breakdown-row">
             <div>
               <div class="breakdown-name">Working Hours</div>
-              <div class="breakdown-sub" id="profScheduleSub">08:00 – 17:00 (PM: 17:00+ &amp; career/personal)</div>
+              <div class="breakdown-sub" id="profScheduleSub">08:00 – 17:00</div>
             </div>
             <button class="sec-action" onclick="openScheduleEditor()">Edit</button>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">Total Disbursements Logged (ZMW)</div>
-              <div class="breakdown-sub">Out-of-pocket expenses across matters &amp; tasks</div>
-            </div>
+            <div><div class="breakdown-name">Total Disbursements Logged (ZMW)</div></div>
             <div class="breakdown-pct" id="profDisbTotal">K 0.00</div>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">System Entries &amp; SOPs</div>
-              <div class="breakdown-sub">Forms, brand assets &amp; operating procedures</div>
-            </div>
+            <div><div class="breakdown-name">System Entries &amp; SOPs</div></div>
             <div class="breakdown-pct" id="profSystemsCount">0</div>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">Active Files in Register</div>
-              <div class="breakdown-sub">Ongoing matters tracked across days</div>
-            </div>
+            <div><div class="breakdown-name">Active Files in Register</div></div>
             <div class="breakdown-pct" id="profActiveMatters">0</div>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">Total Milestones &amp; Stages Cleared</div>
-              <div class="breakdown-sub">All-time recorded completions</div>
-            </div>
+            <div><div class="breakdown-name">Total Milestones &amp; Stages Cleared</div></div>
             <div class="breakdown-pct" id="profTotal">0</div>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">Recorded Wins</div>
-              <div class="breakdown-sub">Saved achievements in Wins Folder</div>
-            </div>
+            <div><div class="breakdown-name">Recorded Wins</div></div>
             <div class="breakdown-pct" id="profWins">0</div>
           </div>
           <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">Copy Progress Summary</div>
-              <div class="breakdown-sub">Copy summary report to clipboard</div>
-            </div>
+            <div><div class="breakdown-name">Copy Progress Summary</div></div>
             <button class="sec-action" onclick="copyReport()">Copy</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 6-Tab Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" id="nav-today" onclick="switchView('today')">
-        <span>Today</span>
-      </button>
-      <button class="nav-btn" id="nav-shifts" onclick="switchView('shifts')">
-        <span>Shifts</span>
-      </button>
-      <button class="nav-btn" id="nav-matters" onclick="switchView('matters')">
-        <span>Files</span>
-      </button>
-      <button class="nav-btn" id="nav-systems" onclick="switchView('systems')">
-        <span>System</span>
-      </button>
-      <button class="nav-btn" id="nav-analytics" onclick="switchView('analytics')">
-        <span>Record</span>
-      </button>
-      <button class="nav-btn" id="nav-wins" onclick="switchView('wins')">
-        <span>Wins</span>
-      </button>
+      <button class="nav-btn active" id="nav-today" onclick="switchView('today')"><span>Today</span></button>
+      <button class="nav-btn" id="nav-shifts" onclick="switchView('shifts')"><span>Shifts</span></button>
+      <button class="nav-btn" id="nav-matters" onclick="switchView('matters')"><span>Files</span></button>
+      <button class="nav-btn" id="nav-systems" onclick="switchView('systems')"><span>System</span></button>
+      <button class="nav-btn" id="nav-analytics" onclick="switchView('analytics')"><span>Record</span></button>
+      <button class="nav-btn" id="nav-wins" onclick="switchView('wins')"><span>Wins</span></button>
     </nav>
 
-    <!-- Slide-Up Quick Add / Edit Task Bottom Sheet -->
     <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="taskSheetTitle">New Task or Callback</div>
-        <input id="taskInput" type="text" placeholder="e.g., Draft Affidavit, Monday callback to..., Study..." oninput="recomputeAutoShift()" />
-
-        <div class="chip-label">Notes / Thoughts / Instructions (Optional)</div>
-        <textarea id="taskNotesInput" placeholder="Jot down initial instructions, issues to research, or scattered thoughts..."></textarea>
-
+        <input id="taskInput" type="text" placeholder="Task title or callback..." oninput="recomputeAutoShift()" />
+        <div class="chip-label">Notes / Thoughts (Optional)</div>
+        <textarea id="taskNotesInput" placeholder="Jot down notes, instructions, or thoughts..."></textarea>
         <div class="chip-label">Value &amp; Time Boundary</div>
         <div class="chip-row" id="valueChips">
           <button type="button" class="choice-chip selected" data-val="firm" onclick="manualPickValue(this)">Firm</button>
           <button type="button" class="choice-chip" data-val="career" onclick="manualPickValue(this)">Career / Strategic</button>
           <button type="button" class="choice-chip" data-val="bounded" onclick="manualPickValue(this)">Bounded / Unpaid</button>
         </div>
-
         <div class="chip-label">Outreach / After-Hours Callback</div>
         <div class="chip-row" id="callbackChips">
           <button type="button" class="choice-chip selected" data-val="no" onclick="manualPickCallback(this)">Standard Task</button>
           <button type="button" class="choice-chip" data-val="yes" onclick="manualPickCallback(this)">Callback / First-Thing AM</button>
         </div>
-
         <div class="chip-label">Category (Optional for PM / After-Hours)</div>
         <div class="chip-row" id="catChips">
           <button type="button" class="choice-chip" data-val="sub" onclick="manualPickCategory(this)">Subordinate Court</button>
@@ -1898,7 +1434,6 @@
           <button type="button" class="choice-chip" data-val="corporate" onclick="manualPickCategory(this)">Corporate Advisory &amp; Compliance</button>
           <button type="button" class="choice-chip" data-val="general" onclick="manualPickCategory(this)">General / Personal</button>
         </div>
-
         <div class="chip-label">District / Town</div>
         <div class="chip-row" id="taskDistrictChips">
           <button type="button" class="choice-chip selected" data-val="Kitwe" onclick="pickChip('taskDistrictChips', this)">Kitwe</button>
@@ -1908,42 +1443,34 @@
           <button type="button" class="choice-chip" data-val="Chingola" onclick="pickChip('taskDistrictChips', this)">Chingola</button>
           <button type="button" class="choice-chip" data-val="" onclick="pickChip('taskDistrictChips', this)">None</button>
         </div>
-
         <div class="chip-label">Hurdle / Stage Tracking</div>
         <div class="chip-row" id="modeChips">
           <button type="button" class="choice-chip selected" data-val="hurdles" onclick="pickChip('modeChips', this)">Log Hurdles As They Come</button>
           <button type="button" class="choice-chip" data-val="single" onclick="pickChip('modeChips', this)">Single Task</button>
         </div>
-
         <div class="chip-label">Priority</div>
         <div class="chip-row" id="prioChips">
           <button type="button" class="choice-chip" data-val="1" onclick="pickTaskRuleChip('prioChips', this)">High Priority</button>
           <button type="button" class="choice-chip selected" data-val="2" onclick="pickTaskRuleChip('prioChips', this)">Normal</button>
         </div>
-
-        <div class="chip-label">Assigned Shift (Auto-Routed, Tap to Override)</div>
+        <div class="chip-label">Assigned Shift</div>
         <div class="chip-row" id="shiftChips">
           <button type="button" class="choice-chip selected" data-val="AM" onclick="manualPickShift(this)">AM Shift</button>
           <button type="button" class="choice-chip" data-val="PM" onclick="manualPickShift(this)">PM Shift</button>
         </div>
-        <div class="auto-hint" id="shiftAutoReason">Auto-routed based on your 08:00 – 17:00 schedule</div>
-
+        <div class="auto-hint" id="shiftAutoReason"></div>
         <button class="save-task-btn" id="saveTaskBtn" onclick="addTask()">Save to Schedule</button>
       </div>
     </div>
 
-    <!-- Slide-Up Log New Matter / File Bottom Sheet -->
     <div class="sheet-backdrop" id="matterSheetBackdrop" onclick="closeMatterSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title">Log File on First Contact</div>
-
         <div class="chip-label">Matter / Parties Name</div>
-        <input id="matterTitleInput" type="text" placeholder="e.g., Banda v. Mulenga / Stand 4122 Transfer" />
-
+        <input id="matterTitleInput" type="text" placeholder="Matter or parties name..." />
         <div class="chip-label">Cause No. / File Reference (Optional)</div>
-        <input id="matterRefInput" type="text" placeholder="e.g., 2026/HP/0418 or CF/SUB/102" />
-
+        <input id="matterRefInput" type="text" placeholder="File reference..." />
         <div class="chip-label">Practice Lane / Court</div>
         <div class="chip-row" id="matterCatChips">
           <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('matterCatChips', this)">Subordinate Court</button>
@@ -1954,7 +1481,6 @@
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('matterCatChips', this)">Corporate Advisory &amp; Compliance</button>
           <button type="button" class="choice-chip" data-val="general" onclick="pickChip('matterCatChips', this)">General / Personal</button>
         </div>
-
         <div class="chip-label">District / Town</div>
         <div class="chip-row" id="matterDistrictChips">
           <button type="button" class="choice-chip selected" data-val="Kitwe" onclick="pickChip('matterDistrictChips', this)">Kitwe</button>
@@ -1964,41 +1490,30 @@
           <button type="button" class="choice-chip" data-val="Chingola" onclick="pickChip('matterDistrictChips', this)">Chingola</button>
           <button type="button" class="choice-chip" data-val="" onclick="pickChip('matterDistrictChips', this)">None</button>
         </div>
-
-        <div class="chip-label">Next Expected Step / Follow-Up Action</div>
-        <input id="matterNextStepInput" type="text" placeholder="e.g., Check if Affidavit of Service is filed at Registry" />
-
-        <div class="chip-label">Bring-Up / Follow-Up Date</div>
+        <div class="chip-label">Next Expected Step</div>
+        <input id="matterNextStepInput" type="text" placeholder="Next action..." />
+        <div class="chip-label">Bring-Up Date</div>
         <input id="matterFollowUpInput" type="date" />
-
-        <div class="chip-label">First-Contact Note (What did the principal instruct?)</div>
-        <textarea id="matterInitNoteInput" placeholder="Initial instructions, return date, or current file position..."></textarea>
-
+        <div class="chip-label">First-Contact Note</div>
+        <textarea id="matterInitNoteInput" placeholder="Initial instructions..."></textarea>
         <button class="save-task-btn" onclick="saveNewMatter()">Register File</button>
       </div>
     </div>
 
-    <!-- Slide-Up Log Disbursement Bottom Sheet -->
     <div class="sheet-backdrop" id="disbSheetBackdrop" onclick="closeDisbSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title">Log Disbursement / Expense (ZMW)</div>
-
         <div class="chip-label">Related Task (Optional)</div>
         <select id="disbTaskSelect"></select>
-
         <div class="chip-label">Matter / File</div>
         <select id="disbMatterSelect"></select>
-
-        <div class="chip-label">Disbursement / Expense Description</div>
-        <input id="disbDescInput" type="text" placeholder="e.g., High Court Writ Filing Fee, PACRA Search, State Consent to Assign, Ground Rent" />
-
+        <div class="chip-label">Description</div>
+        <input id="disbDescInput" type="text" placeholder="Expense description..." />
         <div class="chip-label">Amount (Kwacha — K)</div>
-        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="e.g., 444.80" />
-
+        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="0.00" />
         <div class="chip-label">Date Paid</div>
         <input id="disbDateInput" type="date" />
-
         <div class="chip-label">Payment Category</div>
         <div class="chip-row" id="disbCatChips">
           <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry Fees</button>
@@ -2008,55 +1523,43 @@
           <button type="button" class="choice-chip" data-val="transport" onclick="pickChip('disbCatChips', this)">Transport &amp; Logistics</button>
           <button type="button" class="choice-chip" data-val="printing" onclick="pickChip('disbCatChips', this)">Printing &amp; Commissioning</button>
         </div>
-
         <button class="save-task-btn" onclick="saveDisbursement()">Save Disbursement</button>
       </div>
     </div>
 
-    <!-- Slide-Up System Entry / SOP Bottom Sheet -->
     <div class="sheet-backdrop" id="systemSheetBackdrop" onclick="closeSystemSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="systemSheetTitle">Log System Improvement / SOP</div>
-
         <div class="chip-label">Area</div>
         <div class="chip-row" id="sysAreaChips">
           <button type="button" class="choice-chip selected" data-val="admin" onclick="pickChip('sysAreaChips', this)">Administration &amp; Forms</button>
           <button type="button" class="choice-chip" data-val="brand" onclick="pickChip('sysAreaChips', this)">Brand &amp; Identity</button>
         </div>
-
         <div class="chip-label">Maturity Stage</div>
         <div class="chip-row" id="sysStageChips">
           <button type="button" class="choice-chip selected" data-val="draft" onclick="pickChip('sysStageChips', this)">Drafted / In Use</button>
           <button type="button" class="choice-chip" data-val="refining" onclick="pickChip('sysStageChips', this)">Refining</button>
           <button type="button" class="choice-chip" data-val="standard" onclick="pickChip('sysStageChips', this)">Standard SOP</button>
         </div>
-
-        <div class="chip-label">System / Form / Brand Asset Title</div>
-        <input id="sysTitleInput" type="text" placeholder="e.g., Client Intake Form, Appellate Record Checklist, Firm Letterhead" />
-
+        <div class="chip-label">Title</div>
+        <input id="sysTitleInput" type="text" placeholder="System or SOP title..." />
         <div class="chip-label">Trigger / Gap Addressed</div>
-        <textarea id="sysTriggerInput" placeholder="What bottleneck, missing form, or delegated task prompted you to build this?"></textarea>
-
+        <textarea id="sysTriggerInput" placeholder="Gap addressed..."></textarea>
         <div class="chip-label">Standard Procedure / Structure Built</div>
-        <textarea id="sysProcedureInput" placeholder="Write the step-by-step workflow, form sections, or brand rules you established..."></textarea>
-
+        <textarea id="sysProcedureInput" placeholder="Steps or rules..."></textarea>
         <div class="chip-label">Form / Template / Asset Reference (Optional)</div>
-        <input id="sysAssetInput" type="text" placeholder="e.g., Form CF-01, Canva Brand Kit v2, Registry Filing Checklist..." />
-
+        <input id="sysAssetInput" type="text" placeholder="Reference..." />
         <button class="save-task-btn" onclick="saveSystemEntry()">Save Improvement</button>
       </div>
     </div>
 
-    <!-- Slide-Up Wins Folder Sheet -->
     <div class="sheet-backdrop" id="winSheetBackdrop" onclick="closeWinSheetOnBg(event)">
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="winSheetTitle">Save to Wins Folder</div>
-
         <div class="chip-label">Achievement / Matter Title</div>
-        <input id="winTitleInput" type="text" placeholder="e.g., Cleared contested query and lodged transfer" />
-
+        <input id="winTitleInput" type="text" placeholder="Win title..." />
         <div class="chip-label">Category</div>
         <div class="chip-row" id="winCatChips">
           <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('winCatChips', this)">Subordinate Court</button>
@@ -2067,22 +1570,16 @@
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('winCatChips', this)">Corporate Advisory &amp; Compliance</button>
           <button type="button" class="choice-chip" data-val="general" onclick="pickChip('winCatChips', this)">General / Personal</button>
         </div>
-
-        <div class="chip-label">Date (When did it happen?)</div>
+        <div class="chip-label">Date</div>
         <input id="winDateInput" type="date" />
-
-        <div class="chip-label">Problem (What needed solving?)</div>
-        <textarea id="winProblemInput" placeholder="Hurdle, query, delay, or issue encountered..."></textarea>
-
-        <div class="chip-label">Action (What did you personally do?)</div>
-        <textarea id="winActionInput" placeholder="Steps taken, drafting, follow-up, or resolution..."></textarea>
-
-        <div class="chip-label">Impact (What was the result?)</div>
-        <textarea id="winImpactInput" placeholder="Outcome for the client, file, or team..."></textarea>
-
-        <div class="chip-label">Evidence (How can you demonstrate it?)</div>
-        <input id="winEvidenceInput" type="text" placeholder="e.g., Filed document, receipt, correspondence, draft..." />
-
+        <div class="chip-label">Problem</div>
+        <textarea id="winProblemInput" placeholder="Problem..."></textarea>
+        <div class="chip-label">Action</div>
+        <textarea id="winActionInput" placeholder="Action taken..."></textarea>
+        <div class="chip-label">Impact</div>
+        <textarea id="winImpactInput" placeholder="Outcome..."></textarea>
+        <div class="chip-label">Evidence</div>
+        <input id="winEvidenceInput" type="text" placeholder="Evidence..." />
         <button class="save-task-btn" onclick="saveWinEntry()">Save Win</button>
       </div>
     </div>
@@ -2137,14 +1634,6 @@
     let userOverrodeValue = false;
 
     const DISTRICTS = ['Kitwe', 'Ndola', 'Kalulushi', 'Chambishi', 'Chingola'];
-
-    function normalizeDistrict(val) {
-      if (!val) return '';
-      const trimmed = String(val).trim();
-      const match = DISTRICTS.find(d => d.toLowerCase() === trimmed.toLowerCase());
-      return match || trimmed;
-    }
-
     const CATEGORIES = {
       sub: { name: 'Subordinate Court', code: 'SUB', bg: 'bg-sub' },
       hc: { name: 'High Court', code: 'HC', bg: 'bg-hc' },
@@ -2154,9 +1643,7 @@
       corporate: { name: 'Corporate Advisory & Compliance', code: 'COR', bg: 'bg-corporate' },
       general: { name: 'General / Personal', code: 'GEN', bg: 'bg-general' }
     };
-
     const CATEGORY_KEYS = ['sub', 'hc', 'coa', 'conveyancing', 'probate', 'corporate', 'general'];
-
     const DISB_CATEGORIES = {
       court: 'Court / Registry Fees',
       searches: 'Searches & Statutory Fees',
@@ -2165,24 +1652,20 @@
       transport: 'Transport & Logistics',
       printing: 'Printing & Commissioning'
     };
-
     const VALUE_TIERS = {
       firm: { label: 'Firm', cls: 'val-firm' },
       career: { label: 'Career / Strategic', cls: 'val-career' },
       bounded: { label: 'Bounded / Unpaid', cls: 'val-bounded' }
     };
-
     const SYSTEM_AREAS = {
       admin: { name: 'Administration & Forms', code: 'ADM', bg: 'bg-admin' },
       brand: { name: 'Brand & Identity', code: 'BRD', bg: 'bg-brand' }
     };
-
     const SYSTEM_STAGES = {
       draft: { label: 'Drafted / In Use', cls: 'sop-stage-draft' },
       refining: { label: 'Refining', cls: 'sop-stage-refining' },
       standard: { label: 'Standard SOP', cls: 'sop-stage-standard' }
     };
-
     const MILESTONES = [
       { target: 10, label: 'Momentum Builder' },
       { target: 25, label: 'Consistent Grinder' },
@@ -2190,6 +1673,13 @@
       { target: 100, label: 'Century Achiever' },
       { target: 250, label: 'Unstoppable' }
     ];
+
+    function normalizeDistrict(val) {
+      if (!val) return '';
+      const trimmed = String(val).trim();
+      const match = DISTRICTS.find(d => d.toLowerCase() === trimmed.toLowerCase());
+      return match || trimmed;
+    }
 
     function normalizeDisbCategory(cat) {
       if (DISB_CATEGORIES[cat]) return cat;
@@ -2208,27 +1698,23 @@
     }
 
     function getActiveSchedule() {
-      if (workSchedule && workSchedule.start && workSchedule.end) {
-        return {
-          start: workSchedule.start,
-          end: workSchedule.end
-        };
-      }
-      return { start: '08:00', end: '17:00' };
+      return (workSchedule && workSchedule.start && workSchedule.end)
+        ? { start: workSchedule.start, end: workSchedule.end }
+        : { start: '08:00', end: '17:00' };
     }
 
     function updateSetupPreview() {
       const start = document.getElementById('setupStartTime').value || '08:00';
       const end = document.getElementById('setupEndTime').value || '17:00';
       document.getElementById('setupPreviewText').innerHTML =
-        `AM Shift: <strong>${start} – ${end}</strong> (Workday matters)<br>` +
-        `PM Shift: <strong>After ${end}</strong> &amp; career / personal work`;
+        `AM Shift: <strong>${start} – ${end}</strong><br>PM Shift: <strong>After ${end}</strong> &amp; career / personal work`;
     }
 
     function saveScheduleSetup() {
-      const start = document.getElementById('setupStartTime').value || '08:00';
-      const end = document.getElementById('setupEndTime').value || '17:00';
-      workSchedule = { start, end };
+      workSchedule = {
+        start: document.getElementById('setupStartTime').value || '08:00',
+        end: document.getElementById('setupEndTime').value || '17:00'
+      };
       localStorage.setItem('am2pm_schedule', JSON.stringify(workSchedule));
       document.getElementById('onboardingModal').classList.remove('open');
       renderAll();
@@ -2245,106 +1731,61 @@
     function isWeekendOrAfterHours() {
       const sched = getActiveSchedule();
       const now = new Date();
-      const day = now.getDay();
-      if (day === 0 || day === 6) return true;
+      if (now.getDay() === 0 || now.getDay() === 6) return true;
       const nowMins = now.getHours() * 60 + now.getMinutes();
       return nowMins >= timeToMinutes(sched.end) || nowMins < timeToMinutes(sched.start);
     }
 
     function determineAutoShift(title) {
       const sched = getActiveSchedule();
-      const isCallback = getChipVal('callbackChips') === 'yes';
-
-      if (isCallback) {
-        return {
-          shift: 'AM',
-          reason: `AM Shift (First-Thing Callback) — initiate outreach at ${sched.start}`
-        };
+      if (getChipVal('callbackChips') === 'yes') {
+        return { shift: 'AM', reason: `AM Shift (First-Thing Callback) at ${sched.start}` };
       }
-
-      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i;
-      const isCareerWork = careerKeywords.test(title || '');
-      const isAfterHours = isWeekendOrAfterHours();
-
-      if (isCareerWork && isAfterHours) {
-        return {
-          shift: 'PM',
-          reason: `PM Shift — career work & after hours / weekend`
-        };
-      }
-      if (isCareerWork) {
-        return {
-          shift: 'PM',
-          reason: `PM Shift — career-related work`
-        };
-      }
-      if (isAfterHours) {
-        return {
-          shift: 'PM',
-          reason: `PM Shift — after-hours / weekend task`
-        };
-      }
-      return {
-        shift: 'AM',
-        reason: `AM Shift (${sched.start} – ${sched.end}) — workday hours`
-      };
+      const isCareer = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i.test(title || '');
+      const isAfter = isWeekendOrAfterHours();
+      if (isCareer && isAfter) return { shift: 'PM', reason: 'PM Shift — career work & after hours / weekend' };
+      if (isCareer) return { shift: 'PM', reason: 'PM Shift — career-related work' };
+      if (isAfter) return { shift: 'PM', reason: 'PM Shift — after-hours / weekend task' };
+      return { shift: 'AM', reason: `AM Shift (${sched.start} – ${sched.end})` };
     }
 
     function syncDefaultCategoryForShift(shift) {
-      if (userOverrodeCategory) return;
-      const isCallback = getChipVal('callbackChips') === 'yes';
-      setChipGroupValue('catChips', (shift === 'PM' || isCallback) ? 'general' : 'hc');
+      if (!userOverrodeCategory) {
+        setChipGroupValue('catChips', (shift === 'PM' || getChipVal('callbackChips') === 'yes') ? 'general' : 'hc');
+      }
     }
 
     function syncDefaultValueTier(title, shift) {
       if (userOverrodeValue) return;
-      const careerKeywords = /\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i;
-      if (careerKeywords.test(title || '')) {
+      if (/\b(career|cv|resume|cover letter|application|interview|cpd|exam|bar|ziale|article|essay|portfolio|course|study|skill|linkedin)\b/i.test(title || '')) {
         setChipGroupValue('valueChips', 'career');
-      } else if (shift === 'PM') {
-        setChipGroupValue('valueChips', 'bounded');
       } else {
-        setChipGroupValue('valueChips', 'firm');
+        setChipGroupValue('valueChips', shift === 'PM' ? 'bounded' : 'firm');
       }
     }
 
     function recomputeAutoShift() {
+      if (userOverrodeShift) return;
       const title = document.getElementById('taskInput').value;
-      if (!userOverrodeShift) {
-        const decision = determineAutoShift(title);
-        setChipGroupValue('shiftChips', decision.shift);
-        document.getElementById('shiftAutoReason').textContent = decision.reason;
-        syncDefaultCategoryForShift(decision.shift);
-        syncDefaultValueTier(title, decision.shift);
-      }
+      const decision = determineAutoShift(title);
+      setChipGroupValue('shiftChips', decision.shift);
+      document.getElementById('shiftAutoReason').textContent = decision.reason;
+      syncDefaultCategoryForShift(decision.shift);
+      syncDefaultValueTier(title, decision.shift);
     }
 
-    function pickTaskRuleChip(groupId, btn) {
-      pickChip(groupId, btn);
-      recomputeAutoShift();
-    }
-
-    function manualPickValue(btn) {
-      userOverrodeValue = true;
-      pickChip('valueChips', btn);
-    }
-
+    function pickTaskRuleChip(groupId, btn) { pickChip(groupId, btn); recomputeAutoShift(); }
+    function manualPickValue(btn) { userOverrodeValue = true; pickChip('valueChips', btn); }
     function manualPickCallback(btn) {
       pickChip('callbackChips', btn);
-      const isCb = btn.getAttribute('data-val') === 'yes';
-      if (isCb) {
+      if (btn.getAttribute('data-val') === 'yes') {
         setChipGroupValue('prioChips', '1');
         if (!userOverrodeCategory) setChipGroupValue('catChips', 'general');
       }
       userOverrodeShift = false;
       recomputeAutoShift();
     }
-
-    function manualPickCategory(btn) {
-      userOverrodeCategory = true;
-      pickChip('catChips', btn);
-    }
-
+    function manualPickCategory(btn) { userOverrodeCategory = true; pickChip('catChips', btn); }
     function manualPickShift(btn) {
       userOverrodeShift = true;
       pickChip('shiftChips', btn);
@@ -2358,59 +1799,17 @@
       return CATEGORIES[cat] ? cat : 'general';
     }
 
-    function migrateLegacyLitigation() {
-      let changed = false;
-      tasks.forEach(t => {
-        if (t.category === 'litigation') {
-          t.category = 'hc';
-          changed = true;
-        }
-        if (typeof t.notes !== 'string') {
-          t.notes = '';
-          changed = true;
-        }
-      });
-      history.forEach(h => {
-        if (h.category === 'litigation') {
-          h.category = 'hc';
-          changed = true;
-        }
-      });
-      matters.forEach(m => {
-        if (m.category === 'litigation') {
-          m.category = 'hc';
-          changed = true;
-        }
-      });
-      wins.forEach(w => {
-        if (w.category === 'litigation') {
-          w.category = 'hc';
-          changed = true;
-        }
-      });
-      if (changed) {
-        localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
-        localStorage.setItem('am2pm_history', JSON.stringify(history));
-        localStorage.setItem('am2pm_matters', JSON.stringify(matters));
-        localStorage.setItem('am2pm_wins', JSON.stringify(wins));
-      }
-    }
-
     function normalizeValueTier(val) {
       return VALUE_TIERS[val] ? val : 'firm';
     }
 
     function todayISO() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function nowTimeLabel() {
-      const now = new Date();
-      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
     function isoToLocalDate(isoStr) {
@@ -2418,10 +1817,7 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
       const d = new Date(isoStr);
       if (isNaN(d.getTime())) return todayISO();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function formatDisplayDate(isoDate) {
@@ -2429,9 +1825,8 @@
       const parts = isoDate.split('-').map(Number);
       if (parts.length !== 3) return isoDate;
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      const today = todayISO();
       const label = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      return isoDate === today ? `Today — ${label}` : label;
+      return isoDate === todayISO() ? `Today — ${label}` : label;
     }
 
     function touchTaskAndLogAmendment(task, changeSummary) {
@@ -2440,12 +1835,7 @@
       const timeStr = nowTimeLabel();
       const createdDate = task.createdDate || dateStr;
       const district = normalizeDistrict(task.district);
-      const amendments = Array.isArray(task.amendments) ? [...task.amendments] : [];
-      amendments.push({
-        date: dateStr,
-        time: timeStr,
-        summary: changeSummary
-      });
+      const amendments = [...(Array.isArray(task.amendments) ? task.amendments : []), { date: dateStr, time: timeStr, summary: changeSummary }];
 
       const histIdx = history.findIndex(h => h.taskId === task.id);
       if (histIdx !== -1) {
@@ -2461,83 +1851,56 @@
           lastAmendedAt: new Date(stamp).toISOString()
         };
       }
-
-      return {
-        ...task,
-        district,
-        createdDate,
-        lastTouchedAt: stamp,
-        amendments
-      };
+      return { ...task, district, createdDate, lastTouchedAt: stamp, amendments };
     }
 
     function updateTaskNotes(taskId, newNotes) {
       const trimmed = String(newNotes || '');
       let updated = false;
       tasks = tasks.map(t => {
-        if (t.id !== taskId) return t;
-        if ((t.notes || '') === trimmed) return t;
+        if (t.id !== taskId || (t.notes || '') === trimmed) return t;
         updated = true;
-        return {
-          ...t,
-          notes: trimmed,
-          notesUpdatedAt: nowTimeLabel()
-        };
+        return { ...t, notes: trimmed, notesUpdatedAt: nowTimeLabel() };
       });
       if (updated) {
         localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
         const statusEl = document.getElementById(`task-notes-status-${taskId}`);
-        if (statusEl) {
-          statusEl.textContent = `Saved (${nowTimeLabel()})`;
-        }
+        if (statusEl) statusEl.textContent = `Saved (${nowTimeLabel()})`;
       }
     }
 
-    function backfillDoneTasksToHistory() {
+    function initData() {
       let changed = false;
       tasks.forEach(t => {
-        if (!t.createdDate) {
-          t.createdDate = todayISO();
+        if (t.category === 'litigation') { t.category = 'hc'; changed = true; }
+        if (!t.createdDate) { t.createdDate = todayISO(); changed = true; }
+        if (!t.lastTouchedAt) { t.lastTouchedAt = t.id || Date.now(); changed = true; }
+        if (!Array.isArray(t.amendments)) { t.amendments = []; changed = true; }
+        if (typeof t.notes !== 'string') { t.notes = ''; changed = true; }
+        if (t.done && !history.some(h => h.taskId === t.id)) {
+          history.push({
+            taskId: t.id,
+            title: t.title,
+            category: normalizeCategory(t.category),
+            district: normalizeDistrict(t.district),
+            valueTier: normalizeValueTier(t.valueTier),
+            shift: t.shift || 'AM',
+            entryType: 'task',
+            createdDate: t.createdDate,
+            amendments: t.amendments,
+            completedAt: new Date().toISOString()
+          });
           changed = true;
-        }
-        if (!t.lastTouchedAt) {
-          t.lastTouchedAt = t.id || Date.now();
-          changed = true;
-        }
-        if (!Array.isArray(t.amendments)) {
-          t.amendments = [];
-          changed = true;
-        }
-        if (typeof t.notes !== 'string') {
-          t.notes = '';
-          changed = true;
-        }
-        if (t.done) {
-          const existing = history.find(h => h.taskId === t.id);
-          if (!existing) {
-            history.push({
-              taskId: t.id,
-              title: t.title,
-              category: normalizeCategory(t.category),
-              district: normalizeDistrict(t.district),
-              valueTier: normalizeValueTier(t.valueTier),
-              shift: t.shift || 'AM',
-              entryType: 'task',
-              createdDate: t.createdDate,
-              amendments: t.amendments,
-              completedAt: new Date().toISOString()
-            });
-            changed = true;
-          } else if (!existing.title) {
-            existing.title = t.title;
-            existing.entryType = existing.entryType || 'task';
-            changed = true;
-          }
         }
       });
+      history.forEach(h => { if (h.category === 'litigation') { h.category = 'hc'; changed = true; } });
+      matters.forEach(m => { if (m.category === 'litigation') { m.category = 'hc'; changed = true; } });
+      wins.forEach(w => { if (w.category === 'litigation') { w.category = 'hc'; changed = true; } });
       if (changed) {
         localStorage.setItem('am2pm_tasks', JSON.stringify(tasks));
         localStorage.setItem('am2pm_history', JSON.stringify(history));
+        localStorage.setItem('am2pm_matters', JSON.stringify(matters));
+        localStorage.setItem('am2pm_wins', JSON.stringify(wins));
       }
     }
 
@@ -2566,25 +1929,16 @@
       document.getElementById('files-subtab-disbursements').classList.toggle('active', tab === 'disbursements');
       document.getElementById('filesRegisterSubView').style.display = tab === 'register' ? 'block' : 'none';
       document.getElementById('filesDisbursementsSubView').style.display = tab === 'disbursements' ? 'block' : 'none';
-      if (tab === 'disbursements') {
-        renderDisbursements();
-      } else {
-        renderMatters();
-      }
+      if (tab === 'disbursements') renderDisbursements();
+      else renderMatters();
     }
 
     function openDisbursementsTable({ matterId = null, taskId = null } = {}) {
       switchView('matters');
       setFilesSubTab('disbursements');
       populateDisbursementDropdowns();
-      if (matterId !== null) {
-        const mSel = document.getElementById('disbMatterFilter');
-        if (mSel) mSel.value = String(matterId);
-      }
-      if (taskId !== null) {
-        const tSel = document.getElementById('disbTaskFilter');
-        if (tSel) tSel.value = String(taskId);
-      }
+      if (matterId !== null) document.getElementById('disbMatterFilter').value = String(matterId);
+      if (taskId !== null) document.getElementById('disbTaskFilter').value = String(taskId);
       renderDisbursements();
     }
 
@@ -2594,11 +1948,8 @@
       document.getElementById('rec-subtab-journal').classList.toggle('active', tab === 'journal');
       document.getElementById('analyticsSubView').style.display = tab === 'analytics' ? 'block' : 'none';
       document.getElementById('journalSubView').style.display = tab === 'journal' ? 'block' : 'none';
-      if (tab === 'journal') {
-        renderJournal();
-      } else {
-        renderAnalytics();
-      }
+      if (tab === 'journal') renderJournal();
+      else renderAnalytics();
     }
 
     function setWinsSubTab(tab) {
@@ -2637,12 +1988,10 @@
       userOverrodeShift = true;
       userOverrodeCategory = true;
       userOverrodeValue = true;
-
       document.getElementById('taskSheetTitle').textContent = 'Edit Task or Callback';
       document.getElementById('saveTaskBtn').textContent = 'Save Changes';
       document.getElementById('taskInput').value = task.title || '';
       document.getElementById('taskNotesInput').value = task.notes || '';
-
       setChipGroupValue('valueChips', normalizeValueTier(task.valueTier));
       setChipGroupValue('callbackChips', task.isCallback ? 'yes' : 'no');
       setChipGroupValue('catChips', normalizeCategory(task.category));
@@ -2651,14 +2000,9 @@
       setChipGroupValue('modeChips', (hasStages || task.tracksHurdles) ? 'hurdles' : 'single');
       setChipGroupValue('prioChips', String(task.priority || 2));
       setChipGroupValue('shiftChips', task.shift || 'AM');
-      document.getElementById('shiftAutoReason').textContent = `Editing existing ${task.shift || 'AM'} Shift item`;
-
+      document.getElementById('shiftAutoReason').textContent = `Editing ${task.shift || 'AM'} Shift item`;
       document.getElementById('sheetBackdrop').classList.add('open');
-      setTimeout(() => {
-        const inp = document.getElementById('taskInput');
-        inp.focus();
-        inp.select();
-      }, 100);
+      setTimeout(() => { const inp = document.getElementById('taskInput'); inp.focus(); inp.select(); }, 100);
     }
 
     function closeSheetOnBg(e) {
@@ -2674,811 +2018,6 @@
       });
     }
 
-    /* Disbursements Functions */
-    function getMatterLabel(matterId) {
-      if (!matterId || matterId === 'general') return 'General / Office Petty Cash';
-      const m = matters.find(item => String(item.id) === String(matterId));
-      if (!m) return 'Unassigned File';
-      const distPart = m.district ? ` [${m.district}]` : '';
-      return m.ref ? `${m.ref} — ${m.title}${distPart}` : `${m.title}${distPart}`;
-    }
-
-    function getTaskLabel(taskId, fallbackTitle = '') {
-      if (!taskId || taskId === 'none') return fallbackTitle || '—';
-      const t = tasks.find(item => String(item.id) === String(taskId));
-      if (t) return t.title;
-      const h = history.find(item => String(item.taskId) === String(taskId));
-      if (h && h.title) return h.title;
-      return fallbackTitle || '—';
-    }
-
-    function getMatterDisbursementTotal(matterId) {
-      return disbursements
-        .filter(d => String(d.matterId) === String(matterId))
-        .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-    }
-
-    function getTaskDisbursementTotal(taskId) {
-      return disbursements
-        .filter(d => d.taskId && String(d.taskId) === String(taskId))
-        .reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-    }
-
-    function getAllDisbursementsTotal() {
-      return disbursements.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-    }
-
-    function populateDisbursementDropdowns() {
-      const taskSheetSel = document.getElementById('disbTaskSelect');
-      const taskFilterSel = document.getElementById('disbTaskFilter');
-      const matterSheetSel = document.getElementById('disbMatterSelect');
-      const matterFilterSel = document.getElementById('disbMatterFilter');
-
-      const prevTaskFilter = taskFilterSel ? taskFilterSel.value : 'all';
-      const prevMatterFilter = matterFilterSel ? matterFilterSel.value : 'all';
-
-      const taskOptions = tasks.map(t => {
-        const statusTag = t.done ? ' [Done]' : '';
-        return `<option value="${t.id}">${t.title}${statusTag}</option>`;
-      }).join('');
-
-      if (taskSheetSel) {
-        taskSheetSel.innerHTML = `<option value="none">No Specific Task (Matter / General)</option>` + taskOptions;
-      }
-
-      if (taskFilterSel) {
-        taskFilterSel.innerHTML =
-          `<option value="all">All Tasks</option>` +
-          `<option value="none">No Specific Task</option>` +
-          taskOptions;
-        if ([...taskFilterSel.options].some(o => o.value === prevTaskFilter)) {
-          taskFilterSel.value = prevTaskFilter;
-        }
-      }
-
-      const matterOptions = matters.map(m => {
-        const distPart = m.district ? ` (${m.district})` : '';
-        const label = m.ref ? `${m.ref} — ${m.title}${distPart}` : `${m.title}${distPart}`;
-        return `<option value="${m.id}">${label}</option>`;
-      }).join('');
-
-      if (matterSheetSel) {
-        matterSheetSel.innerHTML = matterOptions + `<option value="general">General / Office Petty Cash</option>`;
-      }
-
-      if (matterFilterSel) {
-        matterFilterSel.innerHTML =
-          `<option value="all">All Matters / Files</option>` +
-          matterOptions +
-          `<option value="general">General / Office Petty Cash</option>`;
-        if ([...matterFilterSel.options].some(o => o.value === prevMatterFilter)) {
-          matterFilterSel.value = prevMatterFilter;
-        }
-      }
-    }
-
-    function openDisbursementSheet({ matterId = null, taskId = null } = {}) {
-      populateDisbursementDropdowns();
-
-      const taskSel = document.getElementById('disbTaskSelect');
-      const matterSel = document.getElementById('disbMatterSelect');
-
-      if (taskSel) {
-        if (taskId !== null) {
-          taskSel.value = String(taskId);
-        } else {
-          const tFilter = document.getElementById('disbTaskFilter');
-          taskSel.value = (tFilter && tFilter.value !== 'all' && tFilter.value !== 'none') ? tFilter.value : 'none';
-        }
-      }
-
-      if (matterSel) {
-        if (matterId !== null) {
-          matterSel.value = String(matterId);
-        } else {
-          const mFilter = document.getElementById('disbMatterFilter');
-          matterSel.value = (mFilter && mFilter.value !== 'all') ? mFilter.value : (matters[0] ? String(matters[0].id) : 'general');
-        }
-      }
-
-      document.getElementById('disbDescInput').value = '';
-      document.getElementById('disbAmountInput').value = '';
-      document.getElementById('disbDateInput').value = todayISO();
-      setChipGroupValue('disbCatChips', 'court');
-
-      document.getElementById('disbSheetBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('disbDescInput').focus(), 100);
-    }
-
-    function closeDisbSheetOnBg(e) {
-      if (e.target.id === 'disbSheetBackdrop') {
-        document.getElementById('disbSheetBackdrop').classList.remove('open');
-      }
-    }
-
-    function saveDisbursement() {
-      const desc = document.getElementById('disbDescInput').value.trim();
-      const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
-      if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
-
-      const taskVal = document.getElementById('disbTaskSelect').value || 'none';
-      const taskId = taskVal === 'none' ? null : taskVal;
-      const linkedTask = taskId ? tasks.find(t => String(t.id) === String(taskId)) : null;
-      const taskTitle = linkedTask ? linkedTask.title : '';
-
-      const matterId = document.getElementById('disbMatterSelect').value || 'general';
-      const date = document.getElementById('disbDateInput').value || todayISO();
-      const category = normalizeDisbCategory(getChipVal('disbCatChips') || 'court');
-
-      disbursements.unshift({
-        id: Date.now(),
-        taskId,
-        taskTitle,
-        matterId,
-        description: desc,
-        amount: Math.round(rawAmt * 100) / 100,
-        date,
-        category
-      });
-
-      document.getElementById('disbSheetBackdrop').classList.remove('open');
-      save();
-      openDisbursementsTable();
-    }
-
-    function deleteDisbursement(disbId) {
-      disbursements = disbursements.filter(d => d.id !== disbId);
-      save();
-    }
-
-    function getFilteredDisbursements() {
-      const matterVal = document.getElementById('disbMatterFilter') ? document.getElementById('disbMatterFilter').value : 'all';
-      const catVal = document.getElementById('disbCatFilter') ? document.getElementById('disbCatFilter').value : 'all';
-      const taskVal = document.getElementById('disbTaskFilter') ? document.getElementById('disbTaskFilter').value : 'all';
-
-      return disbursements
-        .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
-        .filter(d => catVal === 'all' || normalizeDisbCategory(d.category) === catVal)
-        .filter(d => {
-          if (taskVal === 'all') return true;
-          if (taskVal === 'none') return !d.taskId;
-          return String(d.taskId) === String(taskVal);
-        })
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    }
-
-    function copyDisbursementsTable() {
-      const rows = getFilteredDisbursements();
-      if (rows.length === 0) return;
-      const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-      const lines = [
-        'DISBURSEMENTS SCHEDULE (ZMW)',
-        'Date | Matter / File | Task | Expense | Payment Category | Amount (ZMW)',
-        '--------------------------------------------------------------------------------------'
-      ];
-      rows.forEach(d => {
-        const catLabel = DISB_CATEGORIES[normalizeDisbCategory(d.category)];
-        const taskName = getTaskLabel(d.taskId, d.taskTitle);
-        lines.push(`${d.date} | ${getMatterLabel(d.matterId)} | ${taskName} | ${d.description} | ${catLabel} | ${formatKwacha(d.amount)}`);
-      });
-      lines.push('--------------------------------------------------------------------------------------');
-      lines.push(`TOTAL DISBURSEMENTS: ${formatKwacha(total)}`);
-      navigator.clipboard.writeText(lines.join('\n'));
-      alert('Disbursements table copied to clipboard.');
-    }
-
-    function renderDisbursements() {
-      populateDisbursementDropdowns();
-      const rows = getFilteredDisbursements();
-      const total = rows.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
-
-      const matterVal = document.getElementById('disbMatterFilter').value;
-      const taskVal = document.getElementById('disbTaskFilter').value;
-      let scopeText = `Total Disbursements (${rows.length} item${rows.length === 1 ? '' : 's'})`;
-      if (taskVal !== 'all' && taskVal !== 'none') {
-        scopeText = `Task: ${getTaskLabel(taskVal)} (${rows.length})`;
-      } else if (matterVal !== 'all') {
-        scopeText = `${getMatterLabel(matterVal)} (${rows.length})`;
-      }
-      document.getElementById('disbScopeLabel').textContent = scopeText;
-      document.getElementById('disbFilteredTotal').textContent = formatKwacha(total);
-
-      const container = document.getElementById('disbursementsTableContainer');
-      if (rows.length === 0) {
-        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter. Tap <strong>+ Add Expense</strong> above to record court fees, searches, state consent to assign, ground rent, transport, or printing in Kwacha.</div>`;
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="disb-table-card">
-          <table class="disb-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Matter</th>
-                <th>Task</th>
-                <th>Disbursement</th>
-                <th>Payment Category</th>
-                <th class="num">Amount</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map(d => {
-                const taskName = getTaskLabel(d.taskId, d.taskTitle);
-                const catLabel = DISB_CATEGORIES[normalizeDisbCategory(d.category)];
-                return `
-                  <tr>
-                    <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
-                    <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
-                    <td class="disb-task-cell">${taskName}</td>
-                    <td>${d.description}</td>
-                    <td><span class="disb-cat-badge">${catLabel}</span></td>
-                    <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
-                    <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="5">Total Disbursements (${rows.length})</td>
-                <td class="num">${formatKwacha(total)}</td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      `;
-    }
-
-    /* System & SOP Functions */
-    function openSystemSheet(existingSys = null) {
-      editingSystemId = existingSys ? existingSys.id : null;
-      document.getElementById('systemSheetTitle').textContent = existingSys
-        ? 'Edit System Improvement / SOP'
-        : 'Log System Improvement / SOP';
-
-      setChipGroupValue('sysAreaChips', existingSys ? existingSys.area : 'admin');
-      setChipGroupValue('sysStageChips', existingSys ? existingSys.stage : 'draft');
-      document.getElementById('sysTitleInput').value = existingSys ? existingSys.title : '';
-      document.getElementById('sysTriggerInput').value = existingSys ? existingSys.trigger : '';
-      document.getElementById('sysProcedureInput').value = existingSys ? existingSys.procedure : '';
-      document.getElementById('sysAssetInput').value = existingSys ? existingSys.asset : '';
-
-      document.getElementById('systemSheetBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('sysTitleInput').focus(), 100);
-    }
-
-    function closeSystemSheetOnBg(e) {
-      if (e.target.id === 'systemSheetBackdrop') {
-        document.getElementById('systemSheetBackdrop').classList.remove('open');
-        editingSystemId = null;
-      }
-    }
-
-    function saveSystemEntry() {
-      const title = document.getElementById('sysTitleInput').value.trim();
-      if (!title) return;
-
-      const entry = {
-        id: editingSystemId || Date.now(),
-        area: getChipVal('sysAreaChips') || 'admin',
-        stage: getChipVal('sysStageChips') || 'draft',
-        title,
-        trigger: document.getElementById('sysTriggerInput').value.trim(),
-        procedure: document.getElementById('sysProcedureInput').value.trim(),
-        asset: document.getElementById('sysAssetInput').value.trim(),
-        updatedAt: todayISO()
-      };
-
-      if (editingSystemId) {
-        systems = systems.map(s => s.id === editingSystemId ? entry : s);
-      } else {
-        systems.unshift(entry);
-      }
-
-      editingSystemId = null;
-      document.getElementById('systemSheetBackdrop').classList.remove('open');
-      save();
-      switchView('systems');
-    }
-
-    function cycleSystemStage(sysId) {
-      const order = ['draft', 'refining', 'standard'];
-      systems = systems.map(s => {
-        if (s.id !== sysId) return s;
-        const nextIdx = (order.indexOf(s.stage) + 1) % order.length;
-        return { ...s, stage: order[nextIdx], updatedAt: todayISO() };
-      });
-      save();
-    }
-
-    function deleteSystem(sysId) {
-      systems = systems.filter(s => s.id !== sysId);
-      save();
-    }
-
-    function setSystemFilter(area) {
-      systemAreaFilter = area;
-      ['all', 'admin', 'brand'].forEach(k => {
-        document.getElementById(`sys-filter-${k}`).classList.toggle('active', systemAreaFilter === k);
-      });
-      renderSystems();
-    }
-
-    function formatSystemText(s) {
-      const areaName = SYSTEM_AREAS[s.area] ? SYSTEM_AREAS[s.area].name : 'Administration & Forms';
-      const stageLabel = SYSTEM_STAGES[s.stage] ? SYSTEM_STAGES[s.stage].label : 'Drafted / In Use';
-      const lines = [
-        `SYSTEM / SOP: ${s.title}`,
-        `Area: ${areaName} | Status: ${stageLabel} | Updated: ${s.updatedAt || todayISO()}`
-      ];
-      if (s.asset) lines.push(`Form / Asset Ref: ${s.asset}`);
-      if (s.trigger) lines.push(`Trigger / Gap Addressed:\n${s.trigger}`);
-      if (s.procedure) lines.push(`Standard Procedure / Structure:\n${s.procedure}`);
-      return lines.join('\n');
-    }
-
-    function copySingleSystem(sysId) {
-      const s = systems.find(item => item.id === sysId);
-      if (!s) return;
-      navigator.clipboard.writeText(formatSystemText(s));
-      alert('System entry copied to clipboard.');
-    }
-
-    function copyAllSystems() {
-      if (systems.length === 0) return;
-      const text = systems.map(formatSystemText).join('\n\n====================================\n\n');
-      navigator.clipboard.writeText(text);
-      alert('All system entries and SOPs copied to clipboard.');
-    }
-
-    function renderSystems() {
-      const container = document.getElementById('systemsList');
-      const filtered = systemAreaFilter === 'all'
-        ? systems
-        : systems.filter(s => s.area === systemAreaFilter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-box">No system improvements logged yet. Tap <strong>+ Log Improvement</strong> above to record a form, brand asset, or workflow procedure you built for the firm.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(s => {
-        const areaInfo = SYSTEM_AREAS[s.area] || SYSTEM_AREAS.admin;
-        const stageInfo = SYSTEM_STAGES[s.stage] || SYSTEM_STAGES.draft;
-        return `
-          <div class="win-card">
-            <div class="win-top">
-              <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
-                <div class="cat-badge ${areaInfo.bg}">${areaInfo.code}</div>
-                <div style="flex:1; min-width:0;">
-                  <div class="win-title">${s.title}</div>
-                  <div class="win-date">
-                    <span class="val-tag ${stageInfo.cls}" style="cursor:pointer;" onclick="cycleSystemStage(${s.id})">${stageInfo.label}</span>
-                    <span>${areaInfo.name}</span>
-                    ${s.asset ? `<span>/ ${s.asset}</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>
-            ${s.trigger ? `<div class="win-field"><span class="win-field-label">Trigger / Gap Addressed</span>${s.trigger}</div>` : ''}
-            ${s.procedure ? `<div class="win-field"><span class="win-field-label">Standard Procedure / Structure</span>${s.procedure}</div>` : ''}
-            <div class="win-footer">
-              <button class="sec-action secondary" onclick="cycleSystemStage(${s.id})">Advance Status</button>
-              <button class="sec-action" onclick="copySingleSystem(${s.id})">Copy</button>
-              <button class="sec-action secondary" onclick="openSystemSheet(systems.find(x => x.id === ${s.id}))">Edit</button>
-              <button class="del-btn" onclick="deleteSystem(${s.id})">DEL</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* Matters & Bring-Up Register Functions */
-    function openMatterSheet() {
-      document.getElementById('matterTitleInput').value = '';
-      document.getElementById('matterRefInput').value = '';
-      setChipGroupValue('matterCatChips', 'hc');
-      setChipGroupValue('matterDistrictChips', 'Kitwe');
-      document.getElementById('matterNextStepInput').value = '';
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 2);
-      const y = tomorrow.getFullYear();
-      const m = String(tomorrow.getMonth() + 1).padStart(2, '0');
-      const d = String(tomorrow.getDate()).padStart(2, '0');
-      document.getElementById('matterFollowUpInput').value = `${y}-${m}-${d}`;
-      document.getElementById('matterInitNoteInput').value = '';
-      document.getElementById('matterSheetBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('matterTitleInput').focus(), 100);
-    }
-
-    function closeMatterSheetOnBg(e) {
-      if (e.target.id === 'matterSheetBackdrop') {
-        document.getElementById('matterSheetBackdrop').classList.remove('open');
-      }
-    }
-
-    function saveNewMatter() {
-      const title = document.getElementById('matterTitleInput').value.trim();
-      if (!title) return;
-      const ref = document.getElementById('matterRefInput').value.trim();
-      const category = normalizeCategory(getChipVal('matterCatChips'));
-      const district = normalizeDistrict(getChipVal('matterDistrictChips'));
-      const nextStep = document.getElementById('matterNextStepInput').value.trim() || 'Follow up on file progress';
-      const followUpDate = document.getElementById('matterFollowUpInput').value || todayISO();
-      const initNote = document.getElementById('matterInitNoteInput').value.trim();
-
-      const newId = Date.now();
-      const logs = [];
-      const distTag = district ? ` [${district}]` : '';
-      if (initNote) {
-        logs.push({ date: todayISO(), note: `${initNote}${distTag}` });
-      } else {
-        logs.push({ date: todayISO(), note: `File opened${distTag} — Next step: ${nextStep}` });
-      }
-
-      matters.unshift({
-        id: newId,
-        title,
-        ref,
-        category,
-        district,
-        nextStep,
-        followUpDate,
-        status: 'active',
-        logs
-      });
-
-      openMatterDrawers[newId] = true;
-      document.getElementById('matterSheetBackdrop').classList.remove('open');
-      save();
-      switchView('matters');
-      setFilesSubTab('register');
-    }
-
-    function addMatterLog(matterId) {
-      const noteEl = document.getElementById(`m-note-${matterId}`);
-      const nextEl = document.getElementById(`m-next-${matterId}`);
-      const dateEl = document.getElementById(`m-date-${matterId}`);
-
-      const noteText = noteEl ? noteEl.value.trim() : '';
-      const nextText = nextEl ? nextEl.value.trim() : '';
-      const nextDate = dateEl ? dateEl.value : '';
-
-      if (!noteText && !nextText && !nextDate) return;
-
-      matters = matters.map(m => {
-        if (m.id !== matterId) return m;
-        const updatedLogs = [...(m.logs || [])];
-        if (noteText) {
-          updatedLogs.unshift({ date: todayISO(), note: noteText });
-        } else if (nextText) {
-          updatedLogs.unshift({ date: todayISO(), note: `Updated next step: ${nextText}` });
-        }
-        return {
-          ...m,
-          nextStep: nextText || m.nextStep,
-          followUpDate: nextDate || m.followUpDate,
-          logs: updatedLogs
-        };
-      });
-
-      openMatterDrawers[matterId] = true;
-      save();
-    }
-
-    function pushMatterToToday(matterId) {
-      const m = matters.find(item => item.id === matterId);
-      if (!m) return;
-      const prefix = m.ref ? `[${m.ref}] ` : '';
-      const taskTitle = `${prefix}${m.title} — ${m.nextStep}`;
-      const newTaskId = Date.now();
-      const created = todayISO();
-
-      tasks.unshift({
-        id: newTaskId,
-        title: taskTitle,
-        notes: '',
-        category: normalizeCategory(m.category),
-        district: normalizeDistrict(m.district),
-        valueTier: 'firm',
-        isCallback: false,
-        shift: 'AM',
-        priority: 1,
-        tracksHurdles: true,
-        stages: [],
-        done: false,
-        carriedOver: false,
-        createdDate: created,
-        lastTouchedAt: newTaskId,
-        amendments: []
-      });
-
-      openDrawers[newTaskId] = true;
-      save();
-      switchView('today');
-    }
-
-    function toggleMatterClosed(matterId) {
-      matters = matters.map(m => {
-        if (m.id !== matterId) return m;
-        const nextStatus = m.status === 'closed' ? 'active' : 'closed';
-        const updatedLogs = [
-          { date: todayISO(), note: nextStatus === 'closed' ? 'File marked closed' : 'File reopened' },
-          ...(m.logs || [])
-        ];
-        return { ...m, status: nextStatus, logs: updatedLogs };
-      });
-      save();
-    }
-
-    function deleteMatter(matterId) {
-      matters = matters.filter(m => m.id !== matterId);
-      save();
-    }
-
-    function toggleMatterDrawer(matterId) {
-      openMatterDrawers[matterId] = !openMatterDrawers[matterId];
-      renderMatters();
-    }
-
-    function setMatterCatFilter(cat) {
-      matterCatFilter = cat;
-      ['all', ...CATEGORY_KEYS].forEach(k => {
-        const btn = document.getElementById(`matter-cat-filter-${k}`);
-        if (btn) btn.classList.toggle('active', matterCatFilter === k);
-      });
-      renderMatters();
-    }
-
-    function setMatterFilter(filter) {
-      matterFilter = filter;
-      ['due', 'active', 'closed', 'all'].forEach(k => {
-        document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k);
-      });
-      renderMatters();
-    }
-
-    function getFilteredMattersList() {
-      const today = todayISO();
-      let list = [...matters];
-
-      if (matterCatFilter !== 'all') {
-        list = list.filter(m => normalizeCategory(m.category) === matterCatFilter);
-      }
-
-      if (matterFilter === 'due') {
-        list = list.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today);
-      } else if (matterFilter === 'active') {
-        list = list.filter(m => m.status !== 'closed');
-      } else if (matterFilter === 'closed') {
-        list = list.filter(m => m.status === 'closed');
-      }
-
-      list.sort((a, b) => {
-        if ((a.status === 'closed') !== (b.status === 'closed')) {
-          return a.status === 'closed' ? 1 : -1;
-        }
-        return (a.followUpDate || '9999-12-31').localeCompare(b.followUpDate || '9999-12-31');
-      });
-
-      return list;
-    }
-
-    async function shareMattersByCategory() {
-      const list = getFilteredMattersList();
-      const catLabel = matterCatFilter === 'all' ? 'All Categories' : CATEGORIES[matterCatFilter].name;
-      const statusLabel = matterFilter.toUpperCase();
-
-      if (list.length === 0) {
-        alert(`No matters found in ${catLabel} (${statusLabel}).`);
-        return;
-      }
-
-      const lines = [
-        `MATTERS — ${catLabel.toUpperCase()} (${statusLabel})`,
-        `Date: ${todayISO()} | Count: ${list.length}`,
-        '----------------------------------------'
-      ];
-      list.forEach((m, idx) => {
-        const refPart = m.ref ? `[${m.ref}] ` : '';
-        const distPart = m.district ? ` (${m.district})` : '';
-        const bringUp = m.followUpDate ? ` | Bring-up: ${m.followUpDate}` : '';
-        lines.push(`${idx + 1}. ${refPart}${m.title}${distPart}`);
-        lines.push(`   Next step: ${m.nextStep || '—'}${bringUp}`);
-      });
-
-      const shareText = lines.join('\n');
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `Matters — ${catLabel}`,
-            text: shareText
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(shareText);
-        alert(`${catLabel} matters list copied to clipboard for sharing.`);
-      } else {
-        alert(shareText);
-      }
-    }
-
-    function openDueMatters() {
-      matterFilter = 'due';
-      switchView('matters');
-      setFilesSubTab('register');
-    }
-
-    function getDueMattersCount() {
-      const today = todayISO();
-      return matters.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today).length;
-    }
-
-    /* Wins Folder Functions */
-    function openWinSheet(prefillTask = null, existingWin = null, prefillHistoryItem = null) {
-      editingWinId = existingWin ? existingWin.id : null;
-      pendingWinSourceTaskId = prefillTask ? prefillTask.id : null;
-
-      document.getElementById('winSheetTitle').textContent = existingWin
-        ? 'Edit Win Entry'
-        : prefillTask
-          ? 'Complete & Save to Wins Folder'
-          : prefillHistoryItem
-            ? 'Promote Completed Task to Win'
-            : 'Log a Win';
-
-      const sourceObj = existingWin || prefillTask || prefillHistoryItem;
-      const defaultCat = sourceObj ? normalizeCategory(sourceObj.category) : 'hc';
-
-      setChipGroupValue('winCatChips', defaultCat);
-
-      const clearedStagesText = prefillTask && Array.isArray(prefillTask.stages) && prefillTask.stages.length > 0
-        ? prefillTask.stages.filter(s => s.done).map(s => s.label).join('; ')
-        : '';
-
-      document.getElementById('winTitleInput').value = sourceObj ? (sourceObj.title || '') : '';
-      document.getElementById('winDateInput').value = existingWin
-        ? existingWin.date
-        : prefillHistoryItem
-          ? isoToLocalDate(prefillHistoryItem.completedAt)
-          : todayISO();
-      document.getElementById('winProblemInput').value = existingWin
-        ? existingWin.problem
-        : '';
-      document.getElementById('winActionInput').value = existingWin
-        ? existingWin.action
-        : clearedStagesText
-          ? `Cleared stages: ${clearedStagesText}`
-          : '';
-      document.getElementById('winImpactInput').value = existingWin
-        ? existingWin.impact
-        : '';
-      document.getElementById('winEvidenceInput').value = existingWin
-        ? existingWin.evidence
-        : '';
-
-      document.getElementById('winSheetBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('winTitleInput').focus(), 100);
-    }
-
-    function openWinFromTask(taskId) {
-      const task = tasks.find(t => t.id === taskId);
-      if (!task) return;
-      openWinSheet(task, null, null);
-    }
-
-    function promoteHistoryToWin(histIdx) {
-      const item = history[histIdx];
-      if (!item) return;
-      openWinSheet(null, null, item);
-    }
-
-    function openEditWin(winId) {
-      const win = wins.find(w => w.id === winId);
-      if (!win) return;
-      openWinSheet(null, win, null);
-    }
-
-    function closeWinSheetOnBg(e) {
-      if (e.target.id === 'winSheetBackdrop') {
-        document.getElementById('winSheetBackdrop').classList.remove('open');
-        pendingWinSourceTaskId = null;
-        editingWinId = null;
-      }
-    }
-
-    function saveWinEntry() {
-      const title = document.getElementById('winTitleInput').value.trim();
-      if (!title) return;
-
-      const entry = {
-        id: editingWinId || Date.now(),
-        category: normalizeCategory(getChipVal('winCatChips')),
-        title,
-        date: document.getElementById('winDateInput').value || todayISO(),
-        problem: document.getElementById('winProblemInput').value.trim(),
-        action: document.getElementById('winActionInput').value.trim(),
-        impact: document.getElementById('winImpactInput').value.trim(),
-        evidence: document.getElementById('winEvidenceInput').value.trim()
-      };
-
-      if (editingWinId) {
-        wins = wins.map(w => w.id === editingWinId ? entry : w);
-      } else {
-        wins.unshift(entry);
-      }
-
-      if (pendingWinSourceTaskId) {
-        tasks = tasks.map(t => {
-          if (t.id !== pendingWinSourceTaskId) return t;
-          const cat = normalizeCategory(t.category);
-          const touched = touchTaskAndLogAmendment(
-            { ...t, category: cat, done: true },
-            `Completed & saved to Wins Folder: ${title}`
-          );
-          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task', touched.createdDate, touched.amendments, touched.district);
-          const updatedStages = Array.isArray(t.stages)
-            ? t.stages.map(s => ({ ...s, done: true }))
-            : [];
-          return { ...touched, stages: updatedStages, done: true };
-        });
-      }
-
-      pendingWinSourceTaskId = null;
-      editingWinId = null;
-      document.getElementById('winSheetBackdrop').classList.remove('open');
-      save();
-      switchView('wins');
-    }
-
-    function deleteWin(winId) {
-      wins = wins.filter(w => w.id !== winId);
-      save();
-    }
-
-    function setWinFilter(cat) {
-      winCatFilter = cat;
-      ['all', ...CATEGORY_KEYS].forEach(k => {
-        document.getElementById(`win-filter-${k}`).classList.toggle('active', winCatFilter === k);
-      });
-      renderWins();
-    }
-
-    function formatWinText(w) {
-      const catName = CATEGORIES[normalizeCategory(w.category)].name;
-      const lines = [
-        `WIN: ${w.title} (${catName} | ${w.date})`
-      ];
-      if (w.problem) lines.push(`Problem: ${w.problem}`);
-      if (w.action) lines.push(`Action: ${w.action}`);
-      if (w.impact) lines.push(`Impact: ${w.impact}`);
-      if (w.evidence) lines.push(`Evidence: ${w.evidence}`);
-      return lines.join('\n');
-    }
-
-    function copySingleWin(winId) {
-      const w = wins.find(item => item.id === winId);
-      if (!w) return;
-      navigator.clipboard.writeText(formatWinText(w));
-      alert('Win entry copied to clipboard.');
-    }
-
-    function copyAllWins() {
-      if (wins.length === 0) return;
-      const text = wins.map(formatWinText).join('\n\n---\n\n');
-      navigator.clipboard.writeText(text);
-      alert('All wins copied to clipboard.');
-    }
-
     function pickChip(groupId, btn) {
       document.querySelectorAll(`#${groupId} .choice-chip`).forEach(c => c.classList.remove('selected'));
       btn.classList.add('selected');
@@ -3490,10 +2029,8 @@
     }
 
     function addTask() {
-      const input = document.getElementById('taskInput');
-      const newTitle = input.value.trim();
+      const newTitle = document.getElementById('taskInput').value.trim();
       if (!newTitle) return;
-
       const newNotes = document.getElementById('taskNotesInput').value;
       const shift = getChipVal('shiftChips') || 'AM';
       const rawCat = getChipVal('catChips');
@@ -3509,17 +2046,8 @@
         const targetId = editingTaskId;
         tasks = tasks.map(t => {
           if (t.id !== targetId) return t;
-          const changes = [];
-          if (t.title !== newTitle) changes.push(`Renamed task "${t.title}" → "${newTitle}"`);
-          if ((t.notes || '') !== newNotes) changes.push('Updated task notes');
-          if (normalizeDistrict(t.district) !== district) changes.push(`District: ${district || 'None'}`);
-          if (normalizeCategory(t.category) !== cat) changes.push(`Category: ${CATEGORIES[cat].code}`);
-          if ((t.shift || 'AM') !== finalShift) changes.push(`Shift: ${finalShift}`);
-          if (normalizeValueTier(t.valueTier) !== valueTier) changes.push(`Tier: ${VALUE_TIERS[valueTier].label}`);
-          if (!!t.isCallback !== isCallback) changes.push(isCallback ? 'Marked Callback' : 'Standard Task');
-
-          const summary = changes.length > 0 ? changes.join(' · ') : `Edited task "${newTitle}"`;
-          const updatedBase = {
+          const summary = t.title !== newTitle ? `Renamed "${t.title}" → "${newTitle}"` : `Updated "${newTitle}"`;
+          return touchTaskAndLogAmendment({
             ...t,
             title: newTitle,
             notes: newNotes,
@@ -3531,19 +2059,10 @@
             shift: finalShift,
             priority: finalPriority,
             tracksHurdles
-          };
-          return touchTaskAndLogAmendment(updatedBase, summary);
+          }, summary);
         });
-
-        disbursements = disbursements.map(d =>
-          d.taskId && String(d.taskId) === String(targetId)
-            ? { ...d, taskTitle: newTitle }
-            : d
-        );
-
-        if (tracksHurdles) {
-          openDrawers[targetId] = true;
-        }
+        disbursements = disbursements.map(d => d.taskId && String(d.taskId) === String(targetId) ? { ...d, taskTitle: newTitle } : d);
+        if (tracksHurdles) openDrawers[targetId] = true;
         editingTaskId = null;
       } else {
         const newId = Date.now();
@@ -3566,20 +2085,16 @@
           lastTouchedAt: newId,
           amendments: []
         });
-
-        if (tracksHurdles) {
-          openDrawers[newId] = true;
-        }
+        if (tracksHurdles) openDrawers[newId] = true;
       }
 
-      input.value = '';
+      document.getElementById('taskInput').value = '';
       document.getElementById('taskNotesInput').value = '';
       document.getElementById('sheetBackdrop').classList.remove('open');
       save();
     }
 
     function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task', createdDate = '', amendments = [], district = '') {
-      const existingIdx = history.findIndex(h => h.taskId === id);
       const item = {
         taskId: id,
         title: title || 'Completed item',
@@ -3592,11 +2107,9 @@
         amendments: Array.isArray(amendments) ? amendments : [],
         completedAt: new Date().toISOString()
       };
-      if (existingIdx === -1) {
-        history.push(item);
-      } else {
-        history[existingIdx] = { ...history[existingIdx], ...item };
-      }
+      const existingIdx = history.findIndex(h => h.taskId === id);
+      if (existingIdx === -1) history.push(item);
+      else history[existingIdx] = { ...history[existingIdx], ...item };
     }
 
     function toggleTask(id) {
@@ -3605,18 +2118,10 @@
         const becomingDone = !t.done;
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
-        const touched = touchTaskAndLogAmendment(
-          { ...t, category: cat, done: becomingDone },
-          becomingDone ? `Marked task DONE` : `Reopened task`
-        );
-        if (becomingDone) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
-        } else {
-          history = history.filter(h => h.taskId !== id);
-        }
-        const updatedStages = Array.isArray(t.stages)
-          ? t.stages.map(s => ({ ...s, done: becomingDone ? true : s.done }))
-          : [];
+        const touched = touchTaskAndLogAmendment({ ...t, category: cat, done: becomingDone }, becomingDone ? 'Marked DONE' : 'Reopened');
+        if (becomingDone) recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
+        else history = history.filter(h => h.taskId !== id);
+        const updatedStages = Array.isArray(t.stages) ? t.stages.map(s => ({ ...s, done: becomingDone ? true : s.done })) : [];
         return { ...touched, stages: updatedStages, done: becomingDone };
       });
       save();
@@ -3624,111 +2129,58 @@
 
     function advanceNextStage(id) {
       tasks = tasks.map(t => {
-        if (t.id !== id || !Array.isArray(t.stages) || t.stages.length === 0) return t;
+        if (t.id !== id || !Array.isArray(t.stages)) return t;
         const nextIdx = t.stages.findIndex(s => !s.done);
         if (nextIdx === -1) return t;
-
         const clearedStage = t.stages[nextIdx];
         const updatedStages = t.stages.map((s, idx) => idx === nextIdx ? { ...s, done: true } : s);
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
         const allCleared = updatedStages.every(s => s.done);
-        const touched = touchTaskAndLogAmendment(
-          { ...t, category: cat, done: allCleared },
-          allCleared ? `Cleared final hurdle: "${clearedStage.label}" (task done)` : `Cleared hurdle: "${clearedStage.label}"`
-        );
-
-        recordHistory(
-          `${id}_stage_${nextIdx}_${Date.now()}`,
-          cat,
-          t.shift,
-          valTier,
-          `${t.title} — Hurdle cleared: ${clearedStage.label}`,
-          'stage',
-          touched.createdDate,
-          touched.amendments,
-          touched.district
-        );
-
-        if (allCleared) {
-          recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
-        }
+        const touched = touchTaskAndLogAmendment({ ...t, category: cat, done: allCleared }, `Cleared hurdle: "${clearedStage.label}"`);
+        recordHistory(`${id}_stage_${nextIdx}_${Date.now()}`, cat, t.shift, valTier, `${t.title} — Hurdle cleared: ${clearedStage.label}`, 'stage', touched.createdDate, touched.amendments, touched.district);
+        if (allCleared) recordHistory(id, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
         return { ...touched, stages: updatedStages, done: allCleared };
       });
       save();
     }
 
     function toggleStageItem(taskId, stageIdx) {
-      if (editingHurdleKey === `${taskId}_${stageIdx}` || swipeState.swiped) {
-        swipeState.swiped = false;
-        return;
-      }
+      if (editingHurdleKey === `${taskId}_${stageIdx}` || swipeState.swiped) { swipeState.swiped = false; return; }
       tasks = tasks.map(t => {
         if (t.id !== taskId || !Array.isArray(t.stages)) return t;
         const cat = normalizeCategory(t.category);
         const valTier = normalizeValueTier(t.valueTier);
         let toggledLabel = '';
         let toggledToDone = false;
-
         const updatedStages = t.stages.map((s, idx) => {
           if (idx !== stageIdx) return s;
           toggledToDone = !s.done;
           toggledLabel = s.label;
           return { ...s, done: toggledToDone };
         });
-
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
-        const touched = touchTaskAndLogAmendment(
-          { ...t, category: cat, done: allCleared },
-          toggledToDone
-            ? `Completed hurdle: "${toggledLabel}"`
-            : `Unchecked hurdle: "${toggledLabel}"`
-        );
-
-        if (toggledToDone) {
-          recordHistory(
-            `${taskId}_req_${stageIdx}_${Date.now()}`,
-            cat,
-            t.shift,
-            valTier,
-            `${t.title} — Hurdle completed: ${toggledLabel}`,
-            'stage',
-            touched.createdDate,
-            touched.amendments,
-            touched.district
-          );
-        }
-
-        if (allCleared && !t.done) {
-          recordHistory(taskId, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
-        }
+        const touched = touchTaskAndLogAmendment({ ...t, category: cat, done: allCleared }, `${toggledToDone ? 'Completed' : 'Unchecked'} hurdle: "${toggledLabel}"`);
+        if (toggledToDone) recordHistory(`${taskId}_req_${stageIdx}_${Date.now()}`, cat, t.shift, valTier, `${t.title} — Hurdle completed: ${toggledLabel}`, 'stage', touched.createdDate, touched.amendments, touched.district);
+        if (allCleared && !t.done) recordHistory(taskId, cat, t.shift, valTier, t.title, 'task', touched.createdDate, touched.amendments, touched.district);
         return { ...touched, stages: updatedStages, done: allCleared };
       });
       save();
     }
 
     function onHurdleTouchStart(e, rowEl) {
-      if (e.target.closest('button, input')) return;
-      const touch = e.touches && e.touches[0];
-      if (!touch) return;
-      swipeState = {
-        activeRow: rowEl,
-        startX: touch.clientX,
-        deltaX: 0,
-        swiped: false
-      };
+      if (e.target.closest('button, input') || !e.touches?.[0]) return;
+      swipeState = { activeRow: rowEl, startX: e.touches[0].clientX, deltaX: 0, swiped: false };
       rowEl.classList.add('swiping');
     }
 
     function onHurdleTouchMove(e) {
-      if (!swipeState.activeRow || !e.touches || !e.touches[0]) return;
+      if (!swipeState.activeRow || !e.touches?.[0]) return;
       const dx = e.touches[0].clientX - swipeState.startX;
       if (dx < 0) {
         swipeState.deltaX = Math.max(dx, -110);
         swipeState.activeRow.style.transform = `translateX(${swipeState.deltaX}px)`;
-        if (Math.abs(swipeState.deltaX) > 12) {
-          swipeState.swiped = true;
-        }
+        if (Math.abs(swipeState.deltaX) > 12) swipeState.swiped = true;
       }
     }
 
@@ -3737,16 +2189,13 @@
       if (!rowEl) return;
       const finalDelta = swipeState.deltaX;
       rowEl.classList.remove('swiping');
-
       if (finalDelta <= -65) {
         rowEl.style.transform = 'translateX(-100%)';
         swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false };
         setTimeout(() => deleteHurdle(taskId, stageIdx), 110);
       } else {
         rowEl.style.transform = 'translateX(0px)';
-        setTimeout(() => {
-          swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false };
-        }, 60);
+        setTimeout(() => { swipeState = { activeRow: null, startX: 0, deltaX: 0, swiped: false }; }, 60);
       }
     }
 
@@ -3754,38 +2203,21 @@
       editingHurdleKey = `${taskId}_${stageIdx}`;
       openDrawers[taskId] = true;
       renderAll();
-      setTimeout(() => {
-        const input = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`);
-        if (input) {
-          input.focus();
-          input.select();
-        }
-      }, 40);
+      setTimeout(() => { const inp = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`); if (inp) { inp.focus(); inp.select(); } }, 40);
     }
 
-    function cancelEditHurdle() {
-      editingHurdleKey = null;
-      renderAll();
-    }
+    function cancelEditHurdle() { editingHurdleKey = null; renderAll(); }
 
     function saveEditHurdle(taskId, stageIdx) {
-      const input = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`);
-      if (!input) return;
-      const newLabel = input.value.trim();
-      if (!newLabel) return;
-
+      const inp = document.getElementById(`edit-hurdle-input-${taskId}-${stageIdx}`);
+      if (!inp || !inp.value.trim()) return;
+      const newLabel = inp.value.trim();
       tasks = tasks.map(t => {
         if (t.id !== taskId || !Array.isArray(t.stages) || !t.stages[stageIdx]) return t;
         const oldLabel = t.stages[stageIdx].label;
         if (oldLabel === newLabel) return t;
-        const updatedStages = t.stages.map((s, idx) => idx === stageIdx ? { ...s, label: newLabel } : s);
-        const touched = touchTaskAndLogAmendment(
-          t,
-          `Amended hurdle "${oldLabel}" → "${newLabel}"`
-        );
-        return { ...touched, stages: updatedStages };
+        return { ...touchTaskAndLogAmendment(t, `Amended hurdle "${oldLabel}" → "${newLabel}"`), stages: t.stages.map((s, idx) => idx === stageIdx ? { ...s, label: newLabel } : s) };
       });
-
       editingHurdleKey = null;
       openDrawers[taskId] = true;
       save();
@@ -3797,16 +2229,9 @@
         const removedLabel = t.stages[stageIdx].label;
         const updatedStages = t.stages.filter((_, idx) => idx !== stageIdx);
         const allCleared = updatedStages.length > 0 && updatedStages.every(s => s.done);
-        const touched = touchTaskAndLogAmendment(
-          { ...t, done: updatedStages.length > 0 ? allCleared : t.done },
-          `Removed hurdle "${removedLabel}"`
-        );
-        return { ...touched, stages: updatedStages, done: updatedStages.length > 0 ? allCleared : t.done };
+        return { ...touchTaskAndLogAmendment({ ...t, done: updatedStages.length > 0 ? allCleared : t.done }, `Removed hurdle "${removedLabel}"`), stages: updatedStages, done: updatedStages.length > 0 ? allCleared : t.done };
       });
-
-      if (editingHurdleKey === `${taskId}_${stageIdx}`) {
-        editingHurdleKey = null;
-      }
+      if (editingHurdleKey === `${taskId}_${stageIdx}`) editingHurdleKey = null;
       openDrawers[taskId] = true;
       save();
     }
@@ -3817,53 +2242,23 @@
       const label = inp.value.trim();
       tasks = tasks.map(t => {
         if (t.id !== taskId) return t;
-        const existing = Array.isArray(t.stages) ? t.stages : [];
-        const touched = touchTaskAndLogAmendment(
-          { ...t, done: false },
-          `Added hurdle "${label}"`
-        );
-        return {
-          ...touched,
-          tracksHurdles: true,
-          stages: [...existing, { label, done: false }],
-          done: false
-        };
+        return { ...touchTaskAndLogAmendment({ ...t, done: false }, `Added hurdle "${label}"`), tracksHurdles: true, stages: [...(Array.isArray(t.stages) ? t.stages : []), { label, done: false }], done: false };
       });
       openDrawers[taskId] = true;
       save();
     }
 
-    function toggleDrawer(taskId) {
-      openDrawers[taskId] = !openDrawers[taskId];
-      renderAll();
-    }
-
-    function deleteTask(id) {
-      tasks = tasks.filter(t => t.id !== id);
-      save();
-    }
-
-    function clearAllDone() {
-      tasks = tasks.filter(t => !t.done);
-      save();
-    }
+    function toggleDrawer(taskId) { openDrawers[taskId] = !openDrawers[taskId]; renderAll(); }
+    function deleteTask(id) { tasks = tasks.filter(t => t.id !== id); save(); }
+    function clearAllDone() { tasks = tasks.filter(t => !t.done); save(); }
 
     function carryOverUnfinished() {
       const unfinished = tasks.filter(t => !t.done);
       const completedCount = tasks.filter(t => t.done).length;
       if (unfinished.length === 0 && completedCount === 0) return;
-
-      const msg = unfinished.length > 0
-        ? `Roll ${unfinished.length} unfinished item${unfinished.length === 1 ? '' : 's'} into a new day and clear ${completedCount} completed item${completedCount === 1 ? '' : 's'}?`
-        : `Clear ${completedCount} completed item${completedCount === 1 ? '' : 's'} to start a clean slate?`;
-
-      if (!confirm(msg)) return;
-
+      if (!confirm(`Carry over ${unfinished.length} unfinished item(s) and clear ${completedCount} done item(s)?`)) return;
       const stamp = Date.now();
-      tasks = unfinished.map((t, idx) => touchTaskAndLogAmendment(
-        { ...t, carriedOver: true, lastTouchedAt: stamp - idx },
-        `Carried over to ${todayISO()} (initial date: ${t.createdDate || todayISO()})`
-      ));
+      tasks = unfinished.map((t, idx) => touchTaskAndLogAmendment({ ...t, carriedOver: true, lastTouchedAt: stamp - idx }, `Carried over to ${todayISO()}`));
       save();
     }
 
@@ -3875,11 +2270,7 @@
     }
 
     function toggleHomeFilter(cat) {
-      if (cat === 'all') {
-        homeCatFilter = 'all';
-      } else {
-        homeCatFilter = homeCatFilter === cat ? 'all' : cat;
-      }
+      homeCatFilter = cat === 'all' ? 'all' : (homeCatFilter === cat ? 'all' : cat);
       syncHomeFilterUI();
       renderHome();
     }
@@ -3893,210 +2284,512 @@
 
     function setAnalyticsRange(range) {
       analyticsRange = range;
-      ['week', 'month', 'all'].forEach(r => {
-        document.getElementById(`range-${r}`).classList.toggle('active', r === range);
-      });
+      ['week', 'month', 'all'].forEach(r => document.getElementById(`range-${r}`).classList.toggle('active', r === range));
       renderAnalytics();
     }
 
-    /* Journal Functions */
+    function getMatterLabel(matterId) {
+      if (!matterId || matterId === 'general') return 'General / Office Petty Cash';
+      const m = matters.find(item => String(item.id) === String(matterId));
+      if (!m) return 'Unassigned File';
+      const distPart = m.district ? ` [${m.district}]` : '';
+      return m.ref ? `${m.ref} — ${m.title}${distPart}` : `${m.title}${distPart}`;
+    }
+
+    function getTaskLabel(taskId, fallbackTitle = '') {
+      if (!taskId || taskId === 'none') return fallbackTitle || '—';
+      const t = tasks.find(item => String(item.id) === String(taskId));
+      if (t) return t.title;
+      const h = history.find(item => String(item.taskId) === String(taskId));
+      return h?.title || fallbackTitle || '—';
+    }
+
+    function getMatterDisbursementTotal(matterId) {
+      return disbursements.filter(d => String(d.matterId) === String(matterId)).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+    }
+
+    function getTaskDisbursementTotal(taskId) {
+      return disbursements.filter(d => d.taskId && String(d.taskId) === String(taskId)).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+    }
+
+    function getAllDisbursementsTotal() {
+      return disbursements.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+    }
+
+    function populateDisbursementDropdowns() {
+      const taskSheetSel = document.getElementById('disbTaskSelect');
+      const taskFilterSel = document.getElementById('disbTaskFilter');
+      const matterSheetSel = document.getElementById('disbMatterSelect');
+      const matterFilterSel = document.getElementById('disbMatterFilter');
+      const prevTaskFilter = taskFilterSel ? taskFilterSel.value : 'all';
+      const prevMatterFilter = matterFilterSel ? matterFilterSel.value : 'all';
+
+      const taskOptions = tasks.map(t => `<option value="${t.id}">${t.title}${t.done ? ' [Done]' : ''}</option>`).join('');
+      if (taskSheetSel) taskSheetSel.innerHTML = `<option value="none">No Specific Task</option>` + taskOptions;
+      if (taskFilterSel) {
+        taskFilterSel.innerHTML = `<option value="all">All Tasks</option><option value="none">No Specific Task</option>` + taskOptions;
+        if ([...taskFilterSel.options].some(o => o.value === prevTaskFilter)) taskFilterSel.value = prevTaskFilter;
+      }
+
+      const matterOptions = matters.map(m => `<option value="${m.id}">${m.ref ? `${m.ref} — ` : ''}${m.title}${m.district ? ` (${m.district})` : ''}</option>`).join('');
+      if (matterSheetSel) matterSheetSel.innerHTML = matterOptions + `<option value="general">General / Office Petty Cash</option>`;
+      if (matterFilterSel) {
+        matterFilterSel.innerHTML = `<option value="all">All Matters / Files</option>` + matterOptions + `<option value="general">General / Office Petty Cash</option>`;
+        if ([...matterFilterSel.options].some(o => o.value === prevMatterFilter)) matterFilterSel.value = prevMatterFilter;
+      }
+    }
+
+    function openDisbursementSheet({ matterId = null, taskId = null } = {}) {
+      populateDisbursementDropdowns();
+      const taskSel = document.getElementById('disbTaskSelect');
+      const matterSel = document.getElementById('disbMatterSelect');
+      if (taskSel) taskSel.value = taskId !== null ? String(taskId) : 'none';
+      if (matterSel) matterSel.value = matterId !== null ? String(matterId) : (matters[0] ? String(matters[0].id) : 'general');
+      document.getElementById('disbDescInput').value = '';
+      document.getElementById('disbAmountInput').value = '';
+      document.getElementById('disbDateInput').value = todayISO();
+      setChipGroupValue('disbCatChips', 'court');
+      document.getElementById('disbSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('disbDescInput').focus(), 100);
+    }
+
+    function closeDisbSheetOnBg(e) {
+      if (e.target.id === 'disbSheetBackdrop') document.getElementById('disbSheetBackdrop').classList.remove('open');
+    }
+
+    function saveDisbursement() {
+      const desc = document.getElementById('disbDescInput').value.trim();
+      const rawAmt = parseFloat(document.getElementById('disbAmountInput').value);
+      if (!desc || isNaN(rawAmt) || rawAmt <= 0) return;
+      const taskVal = document.getElementById('disbTaskSelect').value || 'none';
+      const taskId = taskVal === 'none' ? null : taskVal;
+      const linkedTask = taskId ? tasks.find(t => String(t.id) === String(taskId)) : null;
+      disbursements.unshift({
+        id: Date.now(),
+        taskId,
+        taskTitle: linkedTask ? linkedTask.title : '',
+        matterId: document.getElementById('disbMatterSelect').value || 'general',
+        description: desc,
+        amount: Math.round(rawAmt * 100) / 100,
+        date: document.getElementById('disbDateInput').value || todayISO(),
+        category: normalizeDisbCategory(getChipVal('disbCatChips') || 'court')
+      });
+      document.getElementById('disbSheetBackdrop').classList.remove('open');
+      save();
+      openDisbursementsTable();
+    }
+
+    function deleteDisbursement(disbId) {
+      disbursements = disbursements.filter(d => d.id !== disbId);
+      save();
+    }
+
+    function getFilteredDisbursements() {
+      const matterVal = document.getElementById('disbMatterFilter')?.value || 'all';
+      const catVal = document.getElementById('disbCatFilter')?.value || 'all';
+      const taskVal = document.getElementById('disbTaskFilter')?.value || 'all';
+      return disbursements
+        .filter(d => matterVal === 'all' || String(d.matterId) === String(matterVal))
+        .filter(d => catVal === 'all' || normalizeDisbCategory(d.category) === catVal)
+        .filter(d => taskVal === 'all' ? true : (taskVal === 'none' ? !d.taskId : String(d.taskId) === String(taskVal)))
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function copyDisbursementsTable() {
+      const rows = getFilteredDisbursements();
+      if (!rows.length) return;
+      const total = rows.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+      const lines = ['DISBURSEMENTS SCHEDULE (ZMW)', ...rows.map(d => `${d.date} | ${getMatterLabel(d.matterId)} | ${getTaskLabel(d.taskId, d.taskTitle)} | ${d.description} | ${DISB_CATEGORIES[normalizeDisbCategory(d.category)]} | ${formatKwacha(d.amount)}`), `TOTAL: ${formatKwacha(total)}`];
+      navigator.clipboard.writeText(lines.join('\n'));
+      alert('Disbursements copied.');
+    }
+
+    function renderDisbursements() {
+      populateDisbursementDropdowns();
+      const rows = getFilteredDisbursements();
+      const total = rows.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+      document.getElementById('disbScopeLabel').textContent = `Total Disbursements (${rows.length})`;
+      document.getElementById('disbFilteredTotal').textContent = formatKwacha(total);
+      const container = document.getElementById('disbursementsTableContainer');
+      if (!rows.length) {
+        container.innerHTML = `<div class="empty-box">No disbursements logged for this filter.</div>`;
+        return;
+      }
+      container.innerHTML = `
+        <div class="disb-table-card">
+          <table class="disb-table">
+            <thead>
+              <tr><th>Date</th><th>Matter</th><th>Task</th><th>Disbursement</th><th>Category</th><th class="num">Amount</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${rows.map(d => `
+                <tr>
+                  <td style="white-space:nowrap; color:var(--muted); font-weight:600;">${d.date}</td>
+                  <td class="disb-matter-cell">${getMatterLabel(d.matterId)}</td>
+                  <td class="disb-task-cell">${getTaskLabel(d.taskId, d.taskTitle)}</td>
+                  <td>${d.description}</td>
+                  <td><span class="disb-cat-badge">${DISB_CATEGORIES[normalizeDisbCategory(d.category)]}</span></td>
+                  <td class="num disb-amt-cell">${formatKwacha(d.amount)}</td>
+                  <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(${d.id})">DEL</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr><td colspan="5">Total (${rows.length})</td><td class="num">${formatKwacha(total)}</td><td></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+    }
+
+    function openSystemSheet(existingSys = null) {
+      editingSystemId = existingSys ? existingSys.id : null;
+      document.getElementById('systemSheetTitle').textContent = existingSys ? 'Edit System Improvement / SOP' : 'Log System Improvement / SOP';
+      setChipGroupValue('sysAreaChips', existingSys ? existingSys.area : 'admin');
+      setChipGroupValue('sysStageChips', existingSys ? existingSys.stage : 'draft');
+      document.getElementById('sysTitleInput').value = existingSys ? existingSys.title : '';
+      document.getElementById('sysTriggerInput').value = existingSys ? existingSys.trigger : '';
+      document.getElementById('sysProcedureInput').value = existingSys ? existingSys.procedure : '';
+      document.getElementById('sysAssetInput').value = existingSys ? existingSys.asset : '';
+      document.getElementById('systemSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('sysTitleInput').focus(), 100);
+    }
+
+    function closeSystemSheetOnBg(e) {
+      if (e.target.id === 'systemSheetBackdrop') { document.getElementById('systemSheetBackdrop').classList.remove('open'); editingSystemId = null; }
+    }
+
+    function saveSystemEntry() {
+      const title = document.getElementById('sysTitleInput').value.trim();
+      if (!title) return;
+      const entry = {
+        id: editingSystemId || Date.now(),
+        area: getChipVal('sysAreaChips') || 'admin',
+        stage: getChipVal('sysStageChips') || 'draft',
+        title,
+        trigger: document.getElementById('sysTriggerInput').value.trim(),
+        procedure: document.getElementById('sysProcedureInput').value.trim(),
+        asset: document.getElementById('sysAssetInput').value.trim(),
+        updatedAt: todayISO()
+      };
+      systems = editingSystemId ? systems.map(s => s.id === editingSystemId ? entry : s) : [entry, ...systems];
+      editingSystemId = null;
+      document.getElementById('systemSheetBackdrop').classList.remove('open');
+      save();
+      switchView('systems');
+    }
+
+    function cycleSystemStage(sysId) {
+      const order = ['draft', 'refining', 'standard'];
+      systems = systems.map(s => s.id === sysId ? { ...s, stage: order[(order.indexOf(s.stage) + 1) % order.length], updatedAt: todayISO() } : s);
+      save();
+    }
+
+    function deleteSystem(sysId) { systems = systems.filter(s => s.id !== sysId); save(); }
+
+    function setSystemFilter(area) {
+      systemAreaFilter = area;
+      ['all', 'admin', 'brand'].forEach(k => document.getElementById(`sys-filter-${k}`).classList.toggle('active', systemAreaFilter === k));
+      renderSystems();
+    }
+
+    function copyAllSystems() {
+      if (!systems.length) return;
+      navigator.clipboard.writeText(systems.map(s => `${s.title} (${SYSTEM_AREAS[s.area]?.name || 'Admin'} | ${SYSTEM_STAGES[s.stage]?.label || 'Draft'})\n${s.trigger || ''}\n${s.procedure || ''}`).join('\n\n---\n\n'));
+      alert('Systems copied.');
+    }
+
+    function renderSystems() {
+      const container = document.getElementById('systemsList');
+      const filtered = systemAreaFilter === 'all' ? systems : systems.filter(s => s.area === systemAreaFilter);
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-box">No system improvements logged yet.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(s => {
+        const areaInfo = SYSTEM_AREAS[s.area] || SYSTEM_AREAS.admin;
+        const stageInfo = SYSTEM_STAGES[s.stage] || SYSTEM_STAGES.draft;
+        return `
+          <div class="win-card">
+            <div class="win-top">
+              <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
+                <div class="cat-badge ${areaInfo.bg}">${areaInfo.code}</div>
+                <div style="flex:1; min-width:0;">
+                  <div class="win-title">${s.title}</div>
+                  <div class="win-date">
+                    <span class="val-tag ${stageInfo.cls}" style="cursor:pointer;" onclick="cycleSystemStage(${s.id})">${stageInfo.label}</span>
+                    <span>${areaInfo.name}</span>
+                    ${s.asset ? `<span>/ ${s.asset}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${s.trigger ? `<div class="win-field"><span class="win-field-label">Trigger / Gap Addressed</span>${s.trigger}</div>` : ''}
+            ${s.procedure ? `<div class="win-field"><span class="win-field-label">Standard Procedure / Structure</span>${s.procedure}</div>` : ''}
+            <div class="win-footer">
+              <button class="sec-action secondary" onclick="cycleSystemStage(${s.id})">Advance Status</button>
+              <button class="sec-action secondary" onclick="openSystemSheet(systems.find(x => x.id === ${s.id}))">Edit</button>
+              <button class="del-btn" onclick="deleteSystem(${s.id})">DEL</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMatterSheet() {
+      document.getElementById('matterTitleInput').value = '';
+      document.getElementById('matterRefInput').value = '';
+      setChipGroupValue('matterCatChips', 'hc');
+      setChipGroupValue('matterDistrictChips', 'Kitwe');
+      document.getElementById('matterNextStepInput').value = '';
+      const d = new Date(); d.setDate(d.getDate() + 2);
+      document.getElementById('matterFollowUpInput').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      document.getElementById('matterInitNoteInput').value = '';
+      document.getElementById('matterSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('matterTitleInput').focus(), 100);
+    }
+
+    function closeMatterSheetOnBg(e) {
+      if (e.target.id === 'matterSheetBackdrop') document.getElementById('matterSheetBackdrop').classList.remove('open');
+    }
+
+    function saveNewMatter() {
+      const title = document.getElementById('matterTitleInput').value.trim();
+      if (!title) return;
+      const ref = document.getElementById('matterRefInput').value.trim();
+      const category = normalizeCategory(getChipVal('matterCatChips'));
+      const district = normalizeDistrict(getChipVal('matterDistrictChips'));
+      const nextStep = document.getElementById('matterNextStepInput').value.trim() || 'Follow up on file progress';
+      const followUpDate = document.getElementById('matterFollowUpInput').value || todayISO();
+      const initNote = document.getElementById('matterInitNoteInput').value.trim();
+      const newId = Date.now();
+      matters.unshift({
+        id: newId,
+        title,
+        ref,
+        category,
+        district,
+        nextStep,
+        followUpDate,
+        status: 'active',
+        logs: [{ date: todayISO(), note: initNote || `File opened${district ? ` [${district}]` : ''} — Next step: ${nextStep}` }]
+      });
+      openMatterDrawers[newId] = true;
+      document.getElementById('matterSheetBackdrop').classList.remove('open');
+      save();
+      switchView('matters');
+      setFilesSubTab('register');
+    }
+
+    function addMatterLog(matterId) {
+      const noteText = document.getElementById(`m-note-${matterId}`)?.value.trim() || '';
+      const nextText = document.getElementById(`m-next-${matterId}`)?.value.trim() || '';
+      const nextDate = document.getElementById(`m-date-${matterId}`)?.value || '';
+      if (!noteText && !nextText && !nextDate) return;
+      matters = matters.map(m => {
+        if (m.id !== matterId) return m;
+        const logs = [...(m.logs || [])];
+        if (noteText) logs.unshift({ date: todayISO(), note: noteText });
+        else if (nextText) logs.unshift({ date: todayISO(), note: `Updated next step: ${nextText}` });
+        return { ...m, nextStep: nextText || m.nextStep, followUpDate: nextDate || m.followUpDate, logs };
+      });
+      openMatterDrawers[matterId] = true;
+      save();
+    }
+
+    function pushMatterToToday(matterId) {
+      const m = matters.find(item => item.id === matterId);
+      if (!m) return;
+      const newTaskId = Date.now();
+      tasks.unshift({
+        id: newTaskId,
+        title: `${m.ref ? `[${m.ref}] ` : ''}${m.title} — ${m.nextStep}`,
+        notes: '',
+        category: normalizeCategory(m.category),
+        district: normalizeDistrict(m.district),
+        valueTier: 'firm',
+        isCallback: false,
+        shift: 'AM',
+        priority: 1,
+        tracksHurdles: true,
+        stages: [],
+        done: false,
+        carriedOver: false,
+        createdDate: todayISO(),
+        lastTouchedAt: newTaskId,
+        amendments: []
+      });
+      openDrawers[newTaskId] = true;
+      save();
+      switchView('today');
+    }
+
+    function toggleMatterClosed(matterId) {
+      matters = matters.map(m => {
+        if (m.id !== matterId) return m;
+        const nextStatus = m.status === 'closed' ? 'active' : 'closed';
+        return { ...m, status: nextStatus, logs: [{ date: todayISO(), note: nextStatus === 'closed' ? 'File marked closed' : 'File reopened' }, ...(m.logs || [])] };
+      });
+      save();
+    }
+
+    function deleteMatter(matterId) { matters = matters.filter(m => m.id !== matterId); save(); }
+    function toggleMatterDrawer(matterId) { openMatterDrawers[matterId] = !openMatterDrawers[matterId]; renderMatters(); }
+
+    function setMatterCatFilter(cat) {
+      matterCatFilter = cat;
+      ['all', ...CATEGORY_KEYS].forEach(k => { const btn = document.getElementById(`matter-cat-filter-${k}`); if (btn) btn.classList.toggle('active', matterCatFilter === k); });
+      renderMatters();
+    }
+
+    function setMatterFilter(filter) {
+      matterFilter = filter;
+      ['due', 'active', 'closed', 'all'].forEach(k => document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k));
+      renderMatters();
+    }
+
+    function getFilteredMattersList() {
+      const today = todayISO();
+      let list = [...matters];
+      if (matterCatFilter !== 'all') list = list.filter(m => normalizeCategory(m.category) === matterCatFilter);
+      if (matterFilter === 'due') list = list.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today);
+      else if (matterFilter === 'active') list = list.filter(m => m.status !== 'closed');
+      else if (matterFilter === 'closed') list = list.filter(m => m.status === 'closed');
+      return list.sort((a, b) => (a.status === 'closed') !== (b.status === 'closed') ? (a.status === 'closed' ? 1 : -1) : (a.followUpDate || '9999-12-31').localeCompare(b.followUpDate || '9999-12-31'));
+    }
+
+    async function shareMattersByCategory() {
+      const list = getFilteredMattersList();
+      const catLabel = matterCatFilter === 'all' ? 'All Categories' : CATEGORIES[matterCatFilter].name;
+      if (!list.length) return alert(`No matters in ${catLabel}.`);
+      const text = list.map((m, i) => `${i + 1}. ${m.ref ? `[${m.ref}] ` : ''}${m.title}${m.district ? ` (${m.district})` : ''} — Next: ${m.nextStep || '—'}${m.followUpDate ? ` [${m.followUpDate}]` : ''}`).join('\n');
+      if (navigator.share) { try { await navigator.share({ title: `Matters — ${catLabel}`, text }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
+      await navigator.clipboard.writeText(text);
+      alert('Matters copied.');
+    }
+
+    function openDueMatters() { matterFilter = 'due'; switchView('matters'); setFilesSubTab('register'); }
+    function getDueMattersCount() { const today = todayISO(); return matters.filter(m => m.status !== 'closed' && m.followUpDate && m.followUpDate <= today).length; }
+
+    function openWinSheet(prefillTask = null, existingWin = null, prefillHistoryItem = null) {
+      editingWinId = existingWin ? existingWin.id : null;
+      pendingWinSourceTaskId = prefillTask ? prefillTask.id : null;
+      document.getElementById('winSheetTitle').textContent = existingWin ? 'Edit Win Entry' : prefillTask ? 'Complete & Save to Wins Folder' : prefillHistoryItem ? 'Promote Completed Task to Win' : 'Log a Win';
+      const sourceObj = existingWin || prefillTask || prefillHistoryItem;
+      setChipGroupValue('winCatChips', sourceObj ? normalizeCategory(sourceObj.category) : 'hc');
+      document.getElementById('winTitleInput').value = sourceObj?.title || '';
+      document.getElementById('winDateInput').value = existingWin ? existingWin.date : prefillHistoryItem ? isoToLocalDate(prefillHistoryItem.completedAt) : todayISO();
+      document.getElementById('winProblemInput').value = existingWin?.problem || '';
+      document.getElementById('winActionInput').value = existingWin?.action || '';
+      document.getElementById('winImpactInput').value = existingWin?.impact || '';
+      document.getElementById('winEvidenceInput').value = existingWin?.evidence || '';
+      document.getElementById('winSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('winTitleInput').focus(), 100);
+    }
+
+    function openWinFromTask(taskId) { const t = tasks.find(x => x.id === taskId); if (t) openWinSheet(t); }
+    function promoteHistoryToWin(histIdx) { const h = history[histIdx]; if (h) openWinSheet(null, null, h); }
+    function openEditWin(winId) { const w = wins.find(x => x.id === winId); if (w) openWinSheet(null, w); }
+
+    function closeWinSheetOnBg(e) {
+      if (e.target.id === 'winSheetBackdrop') { document.getElementById('winSheetBackdrop').classList.remove('open'); pendingWinSourceTaskId = null; editingWinId = null; }
+    }
+
+    function saveWinEntry() {
+      const title = document.getElementById('winTitleInput').value.trim();
+      if (!title) return;
+      const entry = {
+        id: editingWinId || Date.now(),
+        category: normalizeCategory(getChipVal('winCatChips')),
+        title,
+        date: document.getElementById('winDateInput').value || todayISO(),
+        problem: document.getElementById('winProblemInput').value.trim(),
+        action: document.getElementById('winActionInput').value.trim(),
+        impact: document.getElementById('winImpactInput').value.trim(),
+        evidence: document.getElementById('winEvidenceInput').value.trim()
+      };
+      wins = editingWinId ? wins.map(w => w.id === editingWinId ? entry : w) : [entry, ...wins];
+      if (pendingWinSourceTaskId) {
+        tasks = tasks.map(t => {
+          if (t.id !== pendingWinSourceTaskId) return t;
+          const cat = normalizeCategory(t.category);
+          const touched = touchTaskAndLogAmendment({ ...t, category: cat, done: true }, `Saved to Wins: ${title}`);
+          recordHistory(t.id, cat, t.shift, normalizeValueTier(t.valueTier), t.title, 'task', touched.createdDate, touched.amendments, touched.district);
+          return { ...touched, stages: Array.isArray(t.stages) ? t.stages.map(s => ({ ...s, done: true })) : [], done: true };
+        });
+      }
+      pendingWinSourceTaskId = null;
+      editingWinId = null;
+      document.getElementById('winSheetBackdrop').classList.remove('open');
+      save();
+      switchView('wins');
+    }
+
+    function deleteWin(winId) { wins = wins.filter(w => w.id !== winId); save(); }
+
+    function setWinFilter(cat) {
+      winCatFilter = cat;
+      ['all', ...CATEGORY_KEYS].forEach(k => document.getElementById(`win-filter-${k}`).classList.toggle('active', winCatFilter === k));
+      renderWins();
+    }
+
+    function copyAllWins() {
+      if (!wins.length) return;
+      navigator.clipboard.writeText(wins.map(w => `${w.title} (${w.date})\nProblem: ${w.problem}\nAction: ${w.action}\nImpact: ${w.impact}\nEvidence: ${w.evidence}`).join('\n\n---\n\n'));
+      alert('Wins copied.');
+    }
+
     function setJournalFilter(filter) {
       journalFilter = filter;
-      ['all', 'wins', 'tasks'].forEach(k => {
-        document.getElementById(`journal-filter-${k}`).classList.toggle('active', journalFilter === k);
-      });
+      ['all', 'wins', 'tasks'].forEach(k => document.getElementById(`journal-filter-${k}`).classList.toggle('active', journalFilter === k));
       renderJournal();
     }
 
     function saveJournalNote(dateKey, text) {
       const trimmed = text.trim();
-      if (trimmed) {
-        journalNotes[dateKey] = trimmed;
-      } else {
-        delete journalNotes[dateKey];
-      }
+      if (trimmed) journalNotes[dateKey] = trimmed;
+      else delete journalNotes[dateKey];
       localStorage.setItem('am2pm_journal_notes', JSON.stringify(journalNotes));
     }
 
     function buildJournalByDate() {
       const map = {};
-
-      wins.forEach(w => {
-        const d = isoToLocalDate(w.date);
-        if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
-        map[d].wins.push(w);
-      });
-
-      history.forEach((h, idx) => {
-        const d = isoToLocalDate(h.completedAt);
-        if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
-        map[d].tasks.push({ ...h, _histIndex: idx });
-      });
-
-      tasks.forEach(t => {
-        if (Array.isArray(t.amendments) && t.amendments.length > 0) {
-          t.amendments.forEach(am => {
-            const d = isoToLocalDate(am.date);
-            if (!map[d]) map[d] = { date: d, wins: [], tasks: [] };
-          });
-        }
-      });
-
-      Object.keys(journalNotes).forEach(d => {
-        if (journalNotes[d] && !map[d]) {
-          map[d] = { date: d, wins: [], tasks: [] };
-        }
-      });
-
+      wins.forEach(w => { const d = isoToLocalDate(w.date); if (!map[d]) map[d] = { date: d, wins: [], tasks: [] }; map[d].wins.push(w); });
+      history.forEach((h, idx) => { const d = isoToLocalDate(h.completedAt); if (!map[d]) map[d] = { date: d, wins: [], tasks: [] }; map[d].tasks.push({ ...h, _histIndex: idx }); });
+      Object.keys(journalNotes).forEach(d => { if (journalNotes[d] && !map[d]) map[d] = { date: d, wins: [], tasks: [] }; });
       return Object.values(map).sort((a, b) => b.date.localeCompare(a.date));
-    }
-
-    function formatJournalDayText(dayObj) {
-      const lines = [`=== ${formatDisplayDate(dayObj.date)} (${dayObj.date}) ===`];
-
-      if (dayObj.wins.length > 0) {
-        lines.push('\nSAVED WINS:');
-        dayObj.wins.forEach(w => {
-          const catName = CATEGORIES[normalizeCategory(w.category)].name;
-          lines.push(`* ${w.title} [${catName}]`);
-          if (w.problem) lines.push(`  Problem: ${w.problem}`);
-          if (w.action) lines.push(`  Action: ${w.action}`);
-          if (w.impact) lines.push(`  Impact: ${w.impact}`);
-          if (w.evidence) lines.push(`  Evidence: ${w.evidence}`);
-        });
-      }
-
-      if (dayObj.tasks.length > 0) {
-        lines.push('\nCOMPLETED TASKS & STAGES:');
-        dayObj.tasks.forEach(t => {
-          const catCode = CATEGORIES[normalizeCategory(t.category)].code;
-          const titleText = t.title || `Completed ${CATEGORIES[normalizeCategory(t.category)].name} item`;
-          const distPart = t.district ? ` | ${t.district}` : '';
-          const initDatePart = t.createdDate ? ` | Initial: ${t.createdDate}` : '';
-          lines.push(`- [${t.shift || 'AM'} | ${catCode}${distPart}${initDatePart}] ${titleText}`);
-          if (Array.isArray(t.amendments) && t.amendments.length > 0) {
-            t.amendments.forEach(am => {
-              lines.push(`    * Amended ${am.date}${am.time ? ` (${am.time})` : ''}: ${am.summary}`);
-            });
-          }
-        });
-      }
-
-      if (journalNotes[dayObj.date]) {
-        lines.push(`\nREFLECTION NOTE:\n${journalNotes[dayObj.date]}`);
-      }
-
-      return lines.join('\n');
-    }
-
-    function copyJournalDay(dateKey) {
-      const days = buildJournalByDate();
-      const target = days.find(d => d.date === dateKey);
-      if (!target) return;
-      navigator.clipboard.writeText(formatJournalDayText(target));
-      alert(`Journal entry for ${dateKey} copied to clipboard.`);
     }
 
     function copyAllJournal() {
       const days = buildJournalByDate();
-      if (days.length === 0) return;
-      const fullText = days.map(formatJournalDayText).join('\n\n------------------------------------\n\n');
-      navigator.clipboard.writeText(fullText);
-      alert('Full work & wins journal copied to clipboard.');
+      if (!days.length) return;
+      navigator.clipboard.writeText(days.map(d => `=== ${d.date} ===\nWins: ${d.wins.map(w => w.title).join(', ')}\nCompleted: ${d.tasks.map(t => t.title).join(', ')}\nNotes: ${journalNotes[d.date] || ''}`).join('\n\n'));
+      alert('Journal copied.');
     }
 
     function renderJournal() {
       const container = document.getElementById('journalList');
       let days = buildJournalByDate();
-
-      if (journalFilter === 'wins') {
-        days = days.filter(d => d.wins.length > 0);
-      } else if (journalFilter === 'tasks') {
-        days = days.filter(d => d.tasks.length > 0);
-      }
-
-      if (days.length === 0) {
-        container.innerHTML = `<div class="empty-box">Your journal is empty for this filter. Complete tasks on <strong>Today</strong> or save entries to your <strong>Wins Folder</strong> to automatically build your chronological work journal.</div>`;
+      if (journalFilter === 'wins') days = days.filter(d => d.wins.length > 0);
+      else if (journalFilter === 'tasks') days = days.filter(d => d.tasks.length > 0);
+      if (!days.length) {
+        container.innerHTML = `<div class="empty-box">No journal entries for this filter.</div>`;
         return;
       }
-
       container.innerHTML = days.map(dayObj => {
         const showWins = journalFilter !== 'tasks' && dayObj.wins.length > 0;
         const showTasks = journalFilter !== 'wins' && dayObj.tasks.length > 0;
-        const noteVal = journalNotes[dayObj.date] || '';
-
-        const winsHtml = showWins ? `
-          <div class="journal-section-label">Saved Wins (${dayObj.wins.length})</div>
-          ${dayObj.wins.map(w => {
-            const cat = CATEGORIES[normalizeCategory(w.category)];
-            return `
-              <div class="journal-win-box">
-                <div class="journal-win-title">${w.title} <span style="font-size:0.68rem; font-weight:700; color:var(--royal);">(${cat.code})</span></div>
-                ${w.problem ? `<div class="journal-win-detail"><strong>Problem:</strong> ${w.problem}</div>` : ''}
-                ${w.action ? `<div class="journal-win-detail"><strong>Action:</strong> ${w.action}</div>` : ''}
-                ${w.impact ? `<div class="journal-win-detail"><strong>Impact:</strong> ${w.impact}</div>` : ''}
-                ${w.evidence ? `<div class="journal-win-detail"><strong>Evidence:</strong> ${w.evidence}</div>` : ''}
-              </div>
-            `;
-          }).join('')}
-        ` : '';
-
-        const tasksHtml = showTasks ? `
-          <div class="journal-section-label">Completed Work Log (${dayObj.tasks.length})</div>
-          ${dayObj.tasks.map(t => {
-            const cat = CATEGORIES[normalizeCategory(t.category)];
-            const valTier = VALUE_TIERS[normalizeValueTier(t.valueTier)];
-            const displayTitle = t.title || `${cat.name} task cleared`;
-            const alreadyWin = wins.some(w => w.title.toLowerCase() === displayTitle.toLowerCase() && isoToLocalDate(w.date) === dayObj.date);
-            const amends = Array.isArray(t.amendments) ? t.amendments : [];
-            const amendHtml = amends.length > 0 ? `
-              <div class="journal-amend-list">
-                ${amends.map(am => `<div><strong>${am.date}</strong>${am.time ? ` (${am.time})` : ''}: ${am.summary}</div>`).join('')}
-              </div>
-            ` : '';
-            return `
-              <div class="journal-task-row">
-                <div style="flex:1; min-width:0;">
-                  <div class="journal-task-text">${displayTitle}</div>
-                  <div class="journal-task-meta">
-                    <span>${t.shift || 'AM'} Shift</span>
-                    <span>/</span>
-                    <span>${cat.code}</span>
-                    ${t.district ? `<span>/ ${t.district}</span>` : ''}
-                    <span>/</span>
-                    <span>${valTier.label}</span>
-                    ${t.createdDate ? `<span>/ Initial: ${t.createdDate}</span>` : ''}
-                  </div>
-                  ${amendHtml}
-                </div>
-                ${!alreadyWin ? `<button class="win-pill-btn" onclick="promoteHistoryToWin(${t._histIndex})">+ Win</button>` : `<span class="val-tag val-firm">In Wins</span>`}
-              </div>
-            `;
-          }).join('')}
-        ` : '';
-
         return `
           <div class="journal-day-card">
             <div class="journal-day-head">
-              <div>
-                <div class="journal-day-title">${formatDisplayDate(dayObj.date)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="journal-day-stats">${dayObj.wins.length} Win${dayObj.wins.length === 1 ? '' : 's'} · ${dayObj.tasks.length} Done</span>
-                <button class="sec-action" onclick="copyJournalDay('${dayObj.date}')">Copy</button>
-              </div>
+              <div class="journal-day-title">${formatDisplayDate(dayObj.date)}</div>
+              <span class="journal-day-stats">${dayObj.wins.length} Win(s) · ${dayObj.tasks.length} Done</span>
             </div>
-
-            ${winsHtml}
-            ${tasksHtml}
-
+            ${showWins ? `<div class="journal-section-label">Saved Wins</div>${dayObj.wins.map(w => `<div class="journal-win-box"><div class="journal-win-title">${w.title}</div>${w.impact ? `<div class="journal-win-detail"><strong>Impact:</strong> ${w.impact}</div>` : ''}</div>`).join('')}` : ''}
+            ${showTasks ? `<div class="journal-section-label">Completed Work</div>${dayObj.tasks.map(t => `<div class="journal-task-row"><div style="flex:1; min-width:0;"><div class="journal-task-text">${t.title}</div><div class="journal-task-meta"><span>${t.shift || 'AM'} Shift</span><span>/</span><span>${CATEGORIES[normalizeCategory(t.category)].code}</span></div></div>${!wins.some(w => w.title.toLowerCase() === (t.title || '').toLowerCase() && isoToLocalDate(w.date) === dayObj.date) ? `<button class="win-pill-btn" onclick="promoteHistoryToWin(${t._histIndex})">+ Win</button>` : ''}</div>`).join('')}` : ''}
             <div class="journal-note-box">
-              <div class="journal-section-label" style="margin-top:0;">Daily Reflection / Lesson Note</div>
-              <textarea
-                class="journal-note-input"
-                placeholder="Optional end-of-day takeaway, courtroom observation, or system note for ${dayObj.date}..."
-                onchange="saveJournalNote('${dayObj.date}', this.value)"
-              >${noteVal}</textarea>
+              <div class="journal-section-label" style="margin-top:0;">Daily Reflection Note</div>
+              <textarea class="journal-note-input" onchange="saveJournalNote('${dayObj.date}', this.value)">${journalNotes[dayObj.date] || ''}</textarea>
             </div>
           </div>
         `;
@@ -4117,81 +2810,47 @@
     }
 
     function buildTaskCard(task, options = {}) {
-      const catKey = normalizeCategory(task.category);
-      const cat = CATEGORIES[catKey];
+      const cat = CATEGORIES[normalizeCategory(task.category)];
       const districtLabel = normalizeDistrict(task.district);
       const valTier = VALUE_TIERS[normalizeValueTier(task.valueTier)];
       const hasStages = Array.isArray(task.stages) && task.stages.length > 0;
       const showStagePanel = hasStages || task.tracksHurdles;
       const isOpen = !!openDrawers[task.id];
       const taskDisbSum = getTaskDisbursementTotal(task.id);
-      const showInitDate = !options.hideInitDate && !!task.createdDate;
       const notesVal = typeof task.notes === 'string' ? task.notes : '';
-      const notesStatus = task.notesUpdatedAt
-        ? `Saved (${task.notesUpdatedAt})`
-        : (notesVal.trim() ? 'Saved' : 'Auto-saves');
+      const notesStatus = task.notesUpdatedAt ? `Saved (${task.notesUpdatedAt})` : (notesVal.trim() ? 'Saved' : 'Auto-saves');
 
       let hurdleSummary = 'Hurdles';
       let stageDrawerHtml = '';
-
       if (showStagePanel) {
-        const totalStages = task.stages.length;
         const doneStages = task.stages.filter(s => s.done).length;
         const nextStage = task.stages.find(s => !s.done);
-        const stagePct = totalStages === 0 ? 0 : Math.round((doneStages / totalStages) * 100);
-
-        hurdleSummary = totalStages === 0
-          ? 'No hurdles logged'
-          : nextStage
-            ? `Stage ${doneStages + 1}/${totalStages}: ${nextStage.label}`
-            : `All ${totalStages} stages done`;
-
+        const stagePct = task.stages.length === 0 ? 0 : Math.round((doneStages / task.stages.length) * 100);
+        hurdleSummary = task.stages.length === 0 ? 'No hurdles logged' : nextStage ? `Stage ${doneStages + 1}/${task.stages.length}: ${nextStage.label}` : `All ${task.stages.length} stages done`;
         stageDrawerHtml = `
           <div class="stage-strip">
-            ${totalStages > 0 ? `<div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${stagePct}%"></div></div>` : ''}
+            ${task.stages.length > 0 ? `<div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${stagePct}%"></div></div>` : ''}
             <div class="stage-drawer ${isOpen ? 'open' : ''}">
-              ${nextStage && !task.done ? `
-                <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-                  <button class="advance-btn" onclick="advanceNextStage(${task.id})">Clear Current Stage</button>
-                </div>
-              ` : ''}
+              ${nextStage && !task.done ? `<div style="display:flex; justify-content:flex-end; margin-bottom:6px;"><button class="advance-btn" onclick="advanceNextStage(${task.id})">Clear Current Stage</button></div>` : ''}
               ${task.stages.map((s, idx) => {
-                const isEditingThis = editingHurdleKey === `${task.id}_${idx}`;
-                if (isEditingThis) {
-                  return `
-                    <div class="req-item-wrap">
-                      <div class="req-item">
-                        <div class="req-edit-row">
-                          <input id="edit-hurdle-input-${task.id}-${idx}" type="text" value="${s.label.replace(/"/g, '&quot;')}" onkeypress="if(event.key==='Enter') saveEditHurdle(${task.id}, ${idx})" />
-                          <button type="button" class="req-mini-btn" onclick="saveEditHurdle(${task.id}, ${idx})">Save</button>
-                          <button type="button" class="req-mini-btn" onclick="cancelEditHurdle()">Cancel</button>
-                        </div>
-                      </div>
-                    </div>
-                  `;
+                if (editingHurdleKey === `${task.id}_${idx}`) {
+                  return `<div class="req-item-wrap"><div class="req-item"><div class="req-edit-row"><input id="edit-hurdle-input-${task.id}-${idx}" type="text" value="${s.label.replace(/"/g, '&quot;')}" onkeypress="if(event.key==='Enter') saveEditHurdle(${task.id}, ${idx})" /><button type="button" class="req-mini-btn" onclick="saveEditHurdle(${task.id}, ${idx})">Save</button><button type="button" class="req-mini-btn" onclick="cancelEditHurdle()">Cancel</button></div></div></div>`;
                 }
                 return `
                   <div class="req-item-wrap">
                     <div class="req-swipe-delete-bg">Swipe to Delete</div>
-                    <div
-                      class="req-item ${s.done ? 'req-done' : ''}"
-                      ontouchstart="onHurdleTouchStart(event, this)"
-                      ontouchmove="onHurdleTouchMove(event)"
-                      ontouchend="onHurdleTouchEnd(${task.id}, ${idx})"
-                    >
+                    <div class="req-item ${s.done ? 'req-done' : ''}" ontouchstart="onHurdleTouchStart(event, this)" ontouchmove="onHurdleTouchMove(event)" ontouchend="onHurdleTouchEnd(${task.id}, ${idx})">
                       <div class="req-main" onclick="toggleStageItem(${task.id}, ${idx})">
                         <div class="req-box">${s.done ? 'X' : ''}</div>
                         <span class="req-label-text">${idx + 1}. ${s.label}</span>
                       </div>
-                      <div class="req-actions">
-                        <button type="button" class="req-mini-btn" onclick="event.stopPropagation(); startEditHurdle(${task.id}, ${idx})">Edit</button>
-                      </div>
+                      <div class="req-actions"><button type="button" class="req-mini-btn" onclick="event.stopPropagation(); startEditHurdle(${task.id}, ${idx})">Edit</button></div>
                     </div>
                   </div>
                 `;
               }).join('')}
               <div class="add-req-row">
-                <input id="new-req-${task.id}" type="text" placeholder="Add hurdle or stage as it comes up..." onkeypress="if(event.key==='Enter') addCustomStage(${task.id})" />
+                <input id="new-req-${task.id}" type="text" placeholder="Add hurdle..." onkeypress="if(event.key==='Enter') addCustomStage(${task.id})" />
                 <button type="button" onclick="addCustomStage(${task.id})">Add</button>
               </div>
             </div>
@@ -4214,7 +2873,7 @@
               ${task.priority === 1 && !task.isCallback ? '<span class="prio-tag">URGENT</span>' : ''}
               ${task.carriedOver && !task.done ? '<span class="carry-tag">CARRIED OVER</span>' : ''}
               <span>${task.shift} Shift</span>
-              ${showInitDate ? `<span>/ Init: ${task.createdDate}</span>` : ''}
+              ${!options.hideInitDate && task.createdDate ? `<span>/ Init: ${task.createdDate}</span>` : ''}
             </div>
           </div>
         </div>
@@ -4223,18 +2882,10 @@
             <span class="task-notes-label">Notes &amp; Thoughts</span>
             <span class="task-notes-saved" id="task-notes-status-${task.id}">${notesStatus}</span>
           </div>
-          <textarea
-            class="task-notes-textarea"
-            placeholder="Jot down instructions, issues to check, or scattered thoughts before acting..."
-            onchange="updateTaskNotes(${task.id}, this.value)"
-            onblur="updateTaskNotes(${task.id}, this.value)"
-          >${notesVal}</textarea>
+          <textarea class="task-notes-textarea" placeholder="Notes or thoughts..." onchange="updateTaskNotes(${task.id}, this.value)" onblur="updateTaskNotes(${task.id}, this.value)">${notesVal}</textarea>
         </div>
         <div class="card-footer-bar">
-          ${showStagePanel
-            ? `<div class="stage-inline-trigger" onclick="toggleDrawer(${task.id})">${hurdleSummary} <span>(${isOpen ? 'Hide' : 'Open'})</span></div>`
-            : `<div class="stage-inline-trigger" style="color:var(--muted); font-weight:500;">Single action</div>`
-          }
+          ${showStagePanel ? `<div class="stage-inline-trigger" onclick="toggleDrawer(${task.id})">${hurdleSummary} <span>(${isOpen ? 'Hide' : 'Open'})</span></div>` : `<div class="stage-inline-trigger" style="color:var(--muted); font-weight:500;">Single action</div>`}
           <div class="task-actions">
             <button class="win-pill-btn" onclick="openEditTask(${task.id})">Edit</button>
             <button class="win-pill-btn" onclick="openDisbursementSheet({ taskId: ${task.id} })">+ K</button>
@@ -4254,7 +2905,6 @@
       const total = tasks.length;
       const done = tasks.filter(t => t.done).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
       document.getElementById('heroWindowLabel').textContent = `Today's Focus (${sched.start} – ${sched.end})`;
       document.getElementById('heroScore').textContent = `${done} / ${total} Done`;
       document.getElementById('heroSub').textContent = `${pct}% complete`;
@@ -4265,8 +2915,7 @@
       if (pendingSorted.length > 0) {
         const topItem = pendingSorted[0];
         upNextStrip.style.display = 'flex';
-        document.getElementById('heroUpNextLabel').textContent =
-          topItem.isCallback ? 'Up Next — First-Thing Callback' : `Up Next (${topItem.shift} Shift)`;
+        document.getElementById('heroUpNextLabel').textContent = topItem.isCallback ? 'Up Next — First-Thing Callback' : `Up Next (${topItem.shift} Shift)`;
         document.getElementById('heroUpNextTitle').textContent = topItem.title;
         document.getElementById('heroUpNextBtn').onclick = () => toggleTask(topItem.id);
       } else {
@@ -4277,8 +2926,7 @@
       const bannerEl = document.getElementById('homeBringUpBanner');
       if (dueCount > 0) {
         bannerEl.classList.add('show');
-        document.getElementById('bringupBannerTitle').textContent =
-          `${dueCount} File${dueCount === 1 ? '' : 's'} Due for Bring-Up Follow-Up`;
+        document.getElementById('bringupBannerTitle').textContent = `${dueCount} File(s) Due for Bring-Up Follow-Up`;
       } else {
         bannerEl.classList.remove('show');
       }
@@ -4295,22 +2943,14 @@
       }
 
       let filtered = tasks.filter(t => !(t.isCallback && !t.done && homeCatFilter === 'all'));
-      if (homeCatFilter !== 'all') {
-        filtered = tasks.filter(t => normalizeCategory(t.category) === homeCatFilter);
-      }
-
+      if (homeCatFilter !== 'all') filtered = tasks.filter(t => normalizeCategory(t.category) === homeCatFilter);
       const sorted = sortList(filtered);
-      const titleEl = document.getElementById('homeListTitle');
-      if (homeCatFilter !== 'all') {
-        titleEl.textContent = `${CATEGORIES[homeCatFilter].name} Tasks (${sorted.length})`;
-      } else {
-        titleEl.textContent = "Today's Queue";
-      }
+      document.getElementById('homeListTitle').textContent = homeCatFilter !== 'all' ? `${CATEGORIES[homeCatFilter].name} Tasks (${sorted.length})` : "Today's Queue";
 
       const listEl = document.getElementById('homeTaskList');
       listEl.innerHTML = '';
-      if (sorted.length === 0 && activeCallbacks.length === 0) {
-        listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add</strong> above to log workday tasks, after-hours items, or next-morning callbacks.</div>`;
+      if (!sorted.length && !activeCallbacks.length) {
+        listEl.innerHTML = `<div class="empty-box">Your queue is clear. Tap <strong>+ Add</strong> above.</div>`;
         return;
       }
       sorted.forEach(t => listEl.appendChild(buildTaskCard(t, { hideInitDate: true })));
@@ -4318,59 +2958,30 @@
 
     function renderShifts() {
       const sched = getActiveSchedule();
-      document.getElementById('shiftHeading').textContent =
-        currentShiftTab === 'AM'
-          ? `AM Shift (${sched.start} – ${sched.end}) — Callbacks & Workday Matters`
-          : `PM Shift (After ${sched.end} & Career / Personal)`;
-
+      document.getElementById('shiftHeading').textContent = currentShiftTab === 'AM' ? `AM Shift (${sched.start} – ${sched.end})` : `PM Shift (After ${sched.end})`;
       const listEl = document.getElementById('shiftTaskList');
       listEl.innerHTML = '';
       const filtered = sortList(tasks.filter(t => t.shift === currentShiftTab));
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-box">No ${currentShiftTab} Shift items queued yet.</div>`;
-        return;
-      }
+      if (!filtered.length) { listEl.innerHTML = `<div class="empty-box">No ${currentShiftTab} Shift items.</div>`; return; }
       filtered.forEach(t => listEl.appendChild(buildTaskCard(t)));
     }
 
     function renderMatters() {
-      ['all', ...CATEGORY_KEYS].forEach(k => {
-        const btn = document.getElementById(`matter-cat-filter-${k}`);
-        if (btn) btn.classList.toggle('active', matterCatFilter === k);
-      });
-      ['due', 'active', 'closed', 'all'].forEach(k => {
-        document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k);
-      });
-
+      ['all', ...CATEGORY_KEYS].forEach(k => { const btn = document.getElementById(`matter-cat-filter-${k}`); if (btn) btn.classList.toggle('active', matterCatFilter === k); });
+      ['due', 'active', 'closed', 'all'].forEach(k => document.getElementById(`matter-filter-${k}`).classList.toggle('active', matterFilter === k));
       const today = todayISO();
       const list = getFilteredMattersList();
-
       const container = document.getElementById('mattersList');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="empty-box">No files in this view. Tap <strong>+ Log File</strong> above when you encounter a matter for the first time.</div>`;
-        return;
-      }
-
+      if (!list.length) { container.innerHTML = `<div class="empty-box">No files in this view.</div>`; return; }
       container.innerHTML = list.map(m => {
         const cat = CATEGORIES[normalizeCategory(m.category)];
         const districtLabel = normalizeDistrict(m.district);
         const isClosed = m.status === 'closed';
         const isOpen = !!openMatterDrawers[m.id];
         const matterDisbSum = getMatterDisbursementTotal(m.id);
-
-        let dueBadge = '';
-        if (!isClosed && m.followUpDate) {
-          if (m.followUpDate < today) {
-            dueBadge = `<span class="due-tag due-overdue">OVERDUE (${m.followUpDate})</span>`;
-          } else if (m.followUpDate === today) {
-            dueBadge = `<span class="due-tag due-today">BRING UP TODAY</span>`;
-          } else {
-            dueBadge = `<span class="due-tag due-upcoming">Bring Up: ${m.followUpDate}</span>`;
-          }
-        }
-
-        const logs = Array.isArray(m.logs) ? m.logs : [];
-
+        const dueBadge = !isClosed && m.followUpDate
+          ? (m.followUpDate < today ? `<span class="due-tag due-overdue">OVERDUE (${m.followUpDate})</span>` : m.followUpDate === today ? `<span class="due-tag due-today">BRING UP TODAY</span>` : `<span class="due-tag due-upcoming">Bring Up: ${m.followUpDate}</span>`)
+          : '';
         return `
           <div class="task-card ${isClosed ? 'done' : ''}">
             <div class="task-top-row">
@@ -4382,16 +2993,11 @@
                   ${districtLabel ? `<span class="district-tag">${districtLabel}</span>` : ''}
                   ${matterDisbSum > 0 ? `<span class="disb-pill" onclick="event.stopPropagation(); openDisbursementsTable({ matterId: ${m.id} })">Disb: ${formatKwacha(matterDisbSum)}</span>` : ''}
                   <span>${cat.name}</span>
-                  <span>/</span>
-                  <span>${logs.length} log${logs.length === 1 ? '' : 's'}</span>
                 </div>
               </div>
             </div>
-
             <div class="card-footer-bar">
-              <div class="stage-inline-trigger" onclick="toggleMatterDrawer(${m.id})">
-                Next: ${m.nextStep} <span>(${isOpen ? 'Hide' : 'Log & Follow-Up'})</span>
-              </div>
+              <div class="stage-inline-trigger" onclick="toggleMatterDrawer(${m.id})">Next: ${m.nextStep} <span>(${isOpen ? 'Hide' : 'Log & Follow-Up'})</span></div>
               <div class="task-actions">
                 <button class="win-pill-btn" onclick="openDisbursementSheet({ matterId: ${m.id} })">+ K</button>
                 ${!isClosed ? `<button class="win-pill-btn" onclick="pushMatterToToday(${m.id})">+ Today</button>` : ''}
@@ -4399,19 +3005,12 @@
                 <button class="del-btn" onclick="deleteMatter(${m.id})">DEL</button>
               </div>
             </div>
-
             <div class="stage-drawer ${isOpen ? 'open' : ''}">
-              ${logs.map(entry => `
-                <div class="matter-log-item">
-                  <div class="matter-log-date">${entry.date}</div>
-                  <div>${entry.note}</div>
-                </div>
-              `).join('')}
-
+              ${(m.logs || []).map(entry => `<div class="matter-log-item"><div class="matter-log-date">${entry.date}</div><div>${entry.note}</div></div>`).join('')}
               ${!isClosed ? `
                 <div class="matter-update-box">
-                  <input id="m-note-${m.id}" type="text" placeholder="Log today's update (e.g., Served opposing counsel, awaiting ruling)..." />
-                  <input id="m-next-${m.id}" type="text" placeholder="Update next expected step (leave blank to keep current)..." />
+                  <input id="m-note-${m.id}" type="text" placeholder="Log update..." />
+                  <input id="m-next-${m.id}" type="text" placeholder="Update next step..." />
                   <div class="matter-update-row">
                     <input id="m-date-${m.id}" type="date" value="${m.followUpDate || todayISO()}" />
                     <button type="button" onclick="addMatterLog(${m.id})">Log Update</button>
@@ -4427,8 +3026,7 @@
     function getStartOfWeek(date) {
       const d = new Date(date);
       const day = d.getDay();
-      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-      d.setDate(diff);
+      d.setDate(d.getDate() - day + (day === 0 ? -6 : 1));
       d.setHours(0, 0, 0, 0);
       return d;
     }
@@ -4437,122 +3035,43 @@
       const now = new Date();
       const startOfWeek = getStartOfWeek(now);
       const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-      const scoped = history.filter(entry => {
-        const d = new Date(entry.completedAt);
+      const scoped = history.filter(e => {
+        const d = new Date(e.completedAt);
         if (analyticsRange === 'week') return d >= startOfWeek;
         if (analyticsRange === 'month') return d >= startOfMonth;
         return true;
       });
-
       const labels = { week: 'Cleared This Week', month: 'Cleared This Month', all: 'All-Time Cleared' };
       document.getElementById('rangeLabel').textContent = labels[analyticsRange];
       document.getElementById('rangeTotalNum').textContent = `${scoped.length} Step${scoped.length === 1 ? '' : 's'}`;
-
-      const amCount = scoped.filter(e => e.shift === 'AM').length;
-      const pmCount = scoped.filter(e => e.shift === 'PM').length;
-      document.getElementById('amPmRatioText').textContent = `${amCount} AM Shift  /  ${pmCount} PM Shift`;
+      document.getElementById('amPmRatioText').textContent = `${scoped.filter(e => e.shift === 'AM').length} AM Shift / ${scoped.filter(e => e.shift === 'PM').length} PM Shift`;
 
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       const dayCounts = [0, 0, 0, 0, 0, 0, 0];
-      history.forEach(entry => {
-        const d = new Date(entry.completedAt);
-        if (d >= startOfWeek) {
-          const idx = (d.getDay() + 6) % 7;
-          dayCounts[idx]++;
-        }
-      });
+      history.forEach(e => { const d = new Date(e.completedAt); if (d >= startOfWeek) dayCounts[(d.getDay() + 6) % 7]++; });
       const maxBar = Math.max(...dayCounts, 1);
       const todayIdx = (now.getDay() + 6) % 7;
-
-      document.getElementById('weeklyBarChart').innerHTML = days.map((day, i) => {
-        const hPct = Math.max(10, Math.round((dayCounts[i] / maxBar) * 100));
-        return `
-          <div class="bar-col">
-            <div class="bar-pill ${i === todayIdx ? 'today' : ''}" style="height: ${hPct}%;"></div>
-            <span class="bar-day">${day}</span>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('weeklyBarChart').innerHTML = days.map((day, i) => `<div class="bar-col"><div class="bar-pill ${i === todayIdx ? 'today' : ''}" style="height:${Math.max(10, Math.round((dayCounts[i] / maxBar) * 100))}%;"></div><span class="bar-day">${day}</span></div>`).join('');
 
       const valCounts = { firm: 0, career: 0, bounded: 0 };
       scoped.forEach(e => valCounts[normalizeValueTier(e.valueTier)]++);
-
-      document.getElementById('valueBreakdown').innerHTML = Object.keys(VALUE_TIERS).map(k => {
-        const v = VALUE_TIERS[k];
-        const count = valCounts[k];
-        const pct = scoped.length === 0 ? 0 : Math.round((count / scoped.length) * 100);
-        return `
-          <div class="breakdown-row">
-            <div>
-              <div class="breakdown-name">${v.label}</div>
-              <div class="breakdown-sub">${count} item${count === 1 ? '' : 's'} completed</div>
-            </div>
-            <div class="breakdown-right">
-              <div class="breakdown-pct">${pct}%</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('valueBreakdown').innerHTML = Object.keys(VALUE_TIERS).map(k => `<div class="breakdown-row"><div><div class="breakdown-name">${VALUE_TIERS[k].label}</div><div class="breakdown-sub">${valCounts[k]} item(s)</div></div><div class="breakdown-pct">${scoped.length ? Math.round((valCounts[k] / scoped.length) * 100) : 0}%</div></div>`).join('');
 
       const counts = { sub: 0, hc: 0, coa: 0, conveyancing: 0, probate: 0, corporate: 0, general: 0 };
       scoped.forEach(e => counts[normalizeCategory(e.category)]++);
-
-      document.getElementById('practiceBreakdown').innerHTML = CATEGORY_KEYS.map(k => {
-        const c = CATEGORIES[k];
-        const count = counts[k];
-        const pct = scoped.length === 0 ? 0 : Math.round((count / scoped.length) * 100);
-        return `
-          <div class="breakdown-row">
-            <div class="breakdown-left">
-              <div class="cat-badge ${c.bg}">${c.code}</div>
-              <div>
-                <div class="breakdown-name">${c.name}</div>
-                <div class="breakdown-sub">${count} stage${count === 1 ? '' : 's'} / task${count === 1 ? '' : 's'} cleared</div>
-              </div>
-            </div>
-            <div class="breakdown-right">
-              <div class="breakdown-pct">${pct}%</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('practiceBreakdown').innerHTML = CATEGORY_KEYS.map(k => `<div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge ${CATEGORIES[k].bg}">${CATEGORIES[k].code}</div><div><div class="breakdown-name">${CATEGORIES[k].name}</div></div></div><div class="breakdown-pct">${scoped.length ? Math.round((counts[k] / scoped.length) * 100) : 0}%</div></div>`).join('');
 
       const totalAll = history.length;
-      let currentBadge = 'Getting Started';
-      let prevTarget = 0;
-      let nextTarget = MILESTONES[0].target;
-
+      let currentBadge = 'Getting Started', prevTarget = 0, nextTarget = MILESTONES[0].target;
       for (let i = 0; i < MILESTONES.length; i++) {
-        if (totalAll >= MILESTONES[i].target) {
-          currentBadge = MILESTONES[i].label;
-          prevTarget = MILESTONES[i].target;
-          nextTarget = MILESTONES[i + 1] ? MILESTONES[i + 1].target : MILESTONES[i].target;
-        } else {
-          nextTarget = MILESTONES[i].target;
-          break;
-        }
+        if (totalAll >= MILESTONES[i].target) { currentBadge = MILESTONES[i].label; prevTarget = MILESTONES[i].target; nextTarget = MILESTONES[i + 1]?.target || MILESTONES[i].target; }
+        else { nextTarget = MILESTONES[i].target; break; }
       }
-
-      const mPct = totalAll >= MILESTONES[MILESTONES.length - 1].target
-        ? 100
-        : Math.min(100, Math.round(((totalAll - prevTarget) / (nextTarget - prevTarget)) * 100));
-
-      document.getElementById('milestoneCard').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="breakdown-name">${currentBadge}</div>
-            <div class="breakdown-sub">${totalAll} / ${nextTarget} stages toward next rank</div>
-          </div>
-          <div class="breakdown-pct">${mPct}%</div>
-        </div>
-        <div class="goal-progress-bg">
-          <div class="goal-progress-fill" style="width:${mPct}%"></div>
-        </div>
-      `;
+      const mPct = totalAll >= MILESTONES[MILESTONES.length - 1].target ? 100 : Math.min(100, Math.round(((totalAll - prevTarget) / (nextTarget - prevTarget)) * 100));
+      document.getElementById('milestoneCard').innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div><div class="breakdown-name">${currentBadge}</div><div class="breakdown-sub">${totalAll} / ${nextTarget}</div></div><div class="breakdown-pct">${mPct}%</div></div><div class="goal-progress-bg"><div class="goal-progress-fill" style="width:${mPct}%"></div></div>`;
 
       const sched = getActiveSchedule();
-      document.getElementById('profScheduleSub').textContent = `${sched.start} – ${sched.end} (PM: ${sched.end}+ & career/personal)`;
+      document.getElementById('profScheduleSub').textContent = `${sched.start} – ${sched.end}`;
       document.getElementById('profileRankBadge').textContent = currentBadge;
       document.getElementById('profDisbTotal').textContent = formatKwacha(getAllDisbursementsTotal());
       document.getElementById('profSystemsCount').textContent = systems.length;
@@ -4563,15 +3082,8 @@
 
     function renderWins() {
       const container = document.getElementById('winsList');
-      const filtered = winCatFilter === 'all'
-        ? wins
-        : wins.filter(w => normalizeCategory(w.category) === winCatFilter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-box">No wins recorded yet. Tap <strong>Save Win</strong> on a task card or <strong>+ Log Win</strong> above to record an achievement.</div>`;
-        return;
-      }
-
+      const filtered = winCatFilter === 'all' ? wins : wins.filter(w => normalizeCategory(w.category) === winCatFilter);
+      if (!filtered.length) { container.innerHTML = `<div class="empty-box">No wins recorded yet.</div>`; return; }
       container.innerHTML = filtered.map(w => {
         const cat = CATEGORIES[normalizeCategory(w.category)];
         return `
@@ -4579,10 +3091,7 @@
             <div class="win-top">
               <div style="display:flex; gap:10px; align-items:center;">
                 <div class="cat-badge ${cat.bg}">${cat.code}</div>
-                <div>
-                  <div class="win-title">${w.title}</div>
-                  <div class="win-date">${cat.name} / ${w.date || ''}</div>
-                </div>
+                <div><div class="win-title">${w.title}</div><div class="win-date">${cat.name} / ${w.date || ''}</div></div>
               </div>
             </div>
             ${w.problem ? `<div class="win-field"><span class="win-field-label">Problem</span>${w.problem}</div>` : ''}
@@ -4590,7 +3099,6 @@
             ${w.impact ? `<div class="win-field"><span class="win-field-label">Impact</span>${w.impact}</div>` : ''}
             ${w.evidence ? `<div class="win-field"><span class="win-field-label">Evidence</span>${w.evidence}</div>` : ''}
             <div class="win-footer">
-              <button class="sec-action" onclick="copySingleWin(${w.id})">Copy</button>
               <button class="sec-action secondary" onclick="openEditWin(${w.id})">Edit</button>
               <button class="del-btn" onclick="deleteWin(${w.id})">DEL</button>
             </div>
@@ -4600,22 +3108,8 @@
     }
 
     function copyReport() {
-      const total = history.length;
-      const activeFiles = matters.filter(m => m.status !== 'closed').length;
-      const disbTotal = formatKwacha(getAllDisbursementsTotal());
-      const firmCount = history.filter(h => normalizeValueTier(h.valueTier) === 'firm').length;
-      const careerCount = history.filter(h => normalizeValueTier(h.valueTier) === 'career').length;
-      const boundedCount = history.filter(h => normalizeValueTier(h.valueTier) === 'bounded').length;
-      const sub = history.filter(h => normalizeCategory(h.category) === 'sub').length;
-      const hc = history.filter(h => normalizeCategory(h.category) === 'hc').length;
-      const coa = history.filter(h => normalizeCategory(h.category) === 'coa').length;
-      const conv = history.filter(h => normalizeCategory(h.category) === 'conveyancing').length;
-      const prob = history.filter(h => normalizeCategory(h.category) === 'probate').length;
-      const corp = history.filter(h => normalizeCategory(h.category) === 'corporate').length;
-      const gen = history.filter(h => normalizeCategory(h.category) === 'general').length;
-      const text = `Am2Pm Progress Summary:\n- Total Disbursements Logged: ${disbTotal}\n- System Entries & SOPs: ${systems.length}\n- Active Files in Register: ${activeFiles}\n- Total Stages & Tasks Cleared: ${total}\n- Saved Wins: ${wins.length}\n- Time Tiers: Firm (${firmCount}), Career/Strategic (${careerCount}), Bounded/Unpaid (${boundedCount})\n- Subordinate Court: ${sub}\n- High Court: ${hc}\n- Court of Appeal: ${coa}\n- Conveyancing: ${conv}\n- Probate: ${prob}\n- Corporate Advisory & Compliance: ${corp}\n- General / Personal: ${gen}`;
-      navigator.clipboard.writeText(text);
-      alert('Progress summary copied to clipboard.');
+      navigator.clipboard.writeText(`Am2Pm Summary:\nDisbursements: ${formatKwacha(getAllDisbursementsTotal())}\nSystems: ${systems.length}\nActive Files: ${matters.filter(m => m.status !== 'closed').length}\nCleared: ${history.length}\nWins: ${wins.length}`);
+      alert('Summary copied.');
     }
 
     function setGreeting() {
@@ -4638,17 +3132,9 @@
       renderWins();
     }
 
-    document.getElementById('taskInput').addEventListener('keypress', e => {
-      if (e.key === 'Enter') addTask();
-    });
-
-    if (!workSchedule) {
-      updateSetupPreview();
-      document.getElementById('onboardingModal').classList.add('open');
-    }
-
-    migrateLegacyLitigation();
-    backfillDoneTasksToHistory();
+    document.getElementById('taskInput').addEventListener('keypress', e => { if (e.key === 'Enter') addTask(); });
+    if (!workSchedule) { updateSetupPreview(); document.getElementById('onboardingModal').classList.add('open'); }
+    initData();
     renderAll();
   </script>
 </body>
