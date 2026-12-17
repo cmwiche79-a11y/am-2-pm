@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Am2Pm</title>
+  <title>Am2Pm — LIFE</title>
   <style>
     :root {
       --bg: #f4f7fc;
@@ -55,11 +55,12 @@
       transition: background 0.25s ease;
     }
 
-    .app.personal-theme {
+    .app.life-theme {
       background: #f2f9f6;
     }
 
-    .app.personal-theme .disb-shortcut-btn {
+    /* Hide work disbursements shortcut whenever in LIFE mode */
+    .app.life-theme .disb-shortcut-btn {
       display: none !important;
     }
 
@@ -166,7 +167,7 @@
       gap: 6px;
     }
     .brand-title span { color: var(--royal); }
-    .app.personal-theme .brand-title span { color: var(--emerald); }
+    .app.life-theme .brand-title span { color: var(--emerald); }
     .mode-pill-tag {
       font-size: 0.62rem;
       font-weight: 800;
@@ -178,7 +179,7 @@
       color: var(--royal);
       border: 1px solid var(--royal-border);
     }
-    .app.personal-theme .mode-pill-tag {
+    .app.life-theme .mode-pill-tag {
       background: var(--emerald-soft);
       color: var(--emerald-dark);
       border-color: var(--emerald-border);
@@ -326,7 +327,7 @@
       box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
     }
 
-    /* Work / Personal Switcher on Today */
+    /* Work / LIFE Switcher on Today */
     .life-switch-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -353,7 +354,7 @@
       color: var(--white);
       box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
     }
-    .life-switch-btn.active-personal {
+    .life-switch-btn.active-life {
       background: var(--emerald);
       color: var(--white);
       box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
@@ -370,7 +371,7 @@
       overflow: hidden;
       transition: background 0.25s ease, box-shadow 0.25s ease;
     }
-    .hero-card.personal-hero {
+    .hero-card.life-hero {
       background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
       box-shadow: 0 12px 24px rgba(5, 150, 105, 0.24);
     }
@@ -443,8 +444,116 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .hero-card.personal-hero .upnext-done-btn {
+    .hero-card.life-hero .upnext-done-btn {
       color: var(--emerald-dark);
+    }
+
+    /* Context-Aware LIFE Suggestions Card */
+    .life-suggestions-card {
+      background: var(--white);
+      border: 1px solid var(--emerald-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .life-sug-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .life-sug-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .life-sug-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+    .life-sug-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+    .life-sug-reset {
+      background: none;
+      border: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .life-sug-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .life-sug-item {
+      background: #f8fcfa;
+      border: 1px solid #d1fae5;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .life-sug-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .life-sug-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .life-sug-signal {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .life-sug-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .life-sug-add-btn {
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .life-sug-dismiss-btn {
+      background: var(--white);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Pre-08:00 Morning Routine Card */
@@ -639,7 +748,7 @@
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
       flex-shrink: 0;
     }
-    .compact-add-btn.personal-btn {
+    .compact-add-btn.life-btn {
       background: var(--emerald);
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
     }
@@ -685,7 +794,7 @@
       cursor: pointer;
       padding: 4px 6px;
     }
-    .app.personal-theme .sec-action:not(.secondary) { color: var(--emerald); }
+    .app.life-theme .sec-action:not(.secondary) { color: var(--emerald); }
     .sec-action.secondary { color: var(--muted); }
     .share-pill-btn {
       background: var(--royal-soft);
@@ -707,7 +816,7 @@
       box-shadow: var(--shadow);
       transition: opacity 0.2s ease;
     }
-    .task-card.personal-card {
+    .task-card.life-card {
       border-left: 3.5px solid var(--emerald);
     }
     .task-card.done { opacity: 0.62; }
@@ -736,11 +845,11 @@
     .bg-admin { background: var(--royal-soft); color: var(--royal); }
     .bg-brand { background: var(--purple-soft); color: var(--purple); }
 
-    .bg-p-health { background: #d1fae5; color: #065f46; }
-    .bg-p-money { background: #fef3c7; color: #92400e; }
-    .bg-p-study { background: #e0e7ff; color: #3730a3; }
-    .bg-p-errands { background: #ffedd5; color: #9a3412; }
-    .bg-p-general { background: #f0fdf4; color: #166534; }
+    .bg-l-health { background: #d1fae5; color: #065f46; }
+    .bg-l-money { background: #fef3c7; color: #92400e; }
+    .bg-l-study { background: #e0e7ff; color: #3730a3; }
+    .bg-l-errands { background: #ffedd5; color: #9a3412; }
+    .bg-l-general { background: #f0fdf4; color: #166534; }
 
     .task-body { flex: 1; min-width: 0; cursor: pointer; }
     .task-title {
@@ -791,7 +900,7 @@
     .val-firm { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
     .val-career { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal-border); }
     .val-bounded { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
-    .val-personal { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .val-life { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
     .cb-tag { background: var(--royal); color: var(--white); padding: 1px 7px; border-radius: 999px; font-weight: 700; font-size: 0.66rem; }
     .disb-pill {
       background: var(--green-soft);
@@ -828,7 +937,7 @@
       letter-spacing: 0.05em;
       color: var(--royal-dark);
     }
-    .personal-card .task-notes-label { color: var(--emerald-dark); }
+    .life-card .task-notes-label { color: var(--emerald-dark); }
     .task-notes-saved { font-size: 0.64rem; color: var(--muted); font-weight: 600; }
     .task-notes-textarea {
       width: 100%;
@@ -845,7 +954,7 @@
       font-family: inherit;
     }
     .task-notes-textarea:focus { border-color: var(--royal); }
-    .personal-card .task-notes-textarea:focus { border-color: var(--emerald); }
+    .life-card .task-notes-textarea:focus { border-color: var(--emerald); }
 
     .card-footer-bar {
       display: flex;
@@ -881,12 +990,12 @@
       cursor: pointer;
     }
     .task-card.done .check-circle { background: var(--royal); border-color: var(--royal); color: var(--white); }
-    .personal-card .check-circle {
+    .life-card .check-circle {
       border-color: var(--emerald-border);
       background: var(--emerald-soft);
       color: var(--emerald-dark);
     }
-    .personal-card.done .check-circle {
+    .life-card.done .check-circle {
       background: var(--emerald);
       border-color: var(--emerald);
       color: var(--white);
@@ -902,7 +1011,7 @@
       font-size: 0.67rem;
       cursor: pointer;
     }
-    .personal-card .win-pill-btn {
+    .life-card .win-pill-btn {
       border-color: var(--emerald-border);
       color: var(--emerald-dark);
     }
@@ -1336,7 +1445,7 @@
       padding: 4px 1px;
     }
     .nav-btn.active { color: var(--royal); }
-    .app.personal-theme .nav-btn.active { color: var(--emerald); }
+    .app.life-theme .nav-btn.active { color: var(--emerald); }
 
     .sheet-backdrop {
       position: fixed;
@@ -1397,7 +1506,7 @@
       cursor: pointer;
     }
     .choice-chip.selected { background: var(--royal); color: var(--white); border-color: var(--royal); }
-    .personal-sheet .choice-chip.selected { background: var(--emerald); border-color: var(--emerald); }
+    .life-sheet .choice-chip.selected { background: var(--emerald); border-color: var(--emerald); }
     .auto-hint { font-size: 0.74rem; color: var(--royal); font-weight: 600; margin-top: 6px; }
     .save-task-btn {
       width: 100%;
@@ -1411,7 +1520,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .personal-sheet .save-task-btn {
+    .life-sheet .save-task-btn {
       background: var(--emerald);
     }
 
@@ -1485,7 +1594,7 @@
 
       <div class="life-switch-bar">
         <button type="button" class="life-switch-btn active-work" id="lifeSwitchWork" onclick="setTodayMode('work')">Work &amp; Practice</button>
-        <button type="button" class="life-switch-btn" id="lifeSwitchPersonal" onclick="setTodayMode('personal')">Personal Life</button>
+        <button type="button" class="life-switch-btn" id="lifeSwitchLife" onclick="setTodayMode('life')">LIFE</button>
       </div>
 
       <div id="todayWorkSection">
@@ -1545,17 +1654,28 @@
         <div id="homeTaskList" class="task-list"></div>
       </div>
 
-      <div id="todayPersonalSection" style="display:none;">
-        <div class="hero-card personal-hero">
+      <div id="todayLifeSection" style="display:none;">
+        <div class="hero-card life-hero">
           <div class="hero-top">
-            <span id="personalHeroWindow">Personal Life &amp; Morning Readiness</span>
-            <span id="personalRoutineMini">0/2 Pre-08:00</span>
+            <span id="lifeHeroWindow">LIFE — Personal Rhythm</span>
+            <span id="lifeRoutineMini">0/2 Pre-08:00</span>
           </div>
           <div class="hero-main-row">
-            <div class="hero-score" id="personalHeroScore">0 / 0 Done</div>
-            <div class="hero-sub" id="personalHeroSub">0% complete</div>
+            <div class="hero-score" id="lifeHeroScore">0 / 0 Done</div>
+            <div class="hero-sub" id="lifeHeroSub">0% complete</div>
           </div>
-          <div class="hero-bar-bg"><div class="hero-bar-fill" id="personalHeroBar"></div></div>
+          <div class="hero-bar-bg"><div class="hero-bar-fill" id="lifeHeroBar"></div></div>
+        </div>
+
+        <div class="life-suggestions-card" id="lifeSuggestionsCard">
+          <div class="life-sug-header">
+            <div class="life-sug-title-wrap">
+              <span class="life-sug-title">LIFE Suggestions</span>
+              <span class="life-sug-tag">From Your Signals</span>
+            </div>
+            <button type="button" class="life-sug-reset" id="lifeSugResetBtn" onclick="resetDismissedSuggestions()" style="display:none;">Restore Hidden</button>
+          </div>
+          <div class="life-sug-list" id="lifeSuggestionsList"></div>
         </div>
 
         <div class="routine-card" id="morningRoutineCard">
@@ -1577,24 +1697,24 @@
         </div>
 
         <div class="compact-controls">
-          <button class="compact-add-btn personal-btn" onclick="openPersonalSheet()">+ Personal</button>
+          <button class="compact-add-btn life-btn" onclick="openLifeSheet()">+ LIFE</button>
           <div class="compact-filter-bar six">
-            <button type="button" class="seg-btn active" id="p-filter-all" onclick="setPersonalFilter('all')">All</button>
-            <button type="button" class="seg-btn" id="p-filter-health" onclick="setPersonalFilter('health')">FIT</button>
-            <button type="button" class="seg-btn" id="p-filter-money" onclick="setPersonalFilter('money')">FIN</button>
-            <button type="button" class="seg-btn" id="p-filter-study" onclick="setPersonalFilter('study')">STD</button>
-            <button type="button" class="seg-btn" id="p-filter-errands" onclick="setPersonalFilter('errands')">ERR</button>
-            <button type="button" class="seg-btn" id="p-filter-general" onclick="setPersonalFilter('general')">GEN</button>
+            <button type="button" class="seg-btn active" id="l-filter-all" onclick="setLifeFilter('all')">All</button>
+            <button type="button" class="seg-btn" id="l-filter-health" onclick="setLifeFilter('health')">FIT</button>
+            <button type="button" class="seg-btn" id="l-filter-money" onclick="setLifeFilter('money')">FIN</button>
+            <button type="button" class="seg-btn" id="l-filter-study" onclick="setLifeFilter('study')">STD</button>
+            <button type="button" class="seg-btn" id="l-filter-errands" onclick="setLifeFilter('errands')">ERR</button>
+            <button type="button" class="seg-btn" id="l-filter-general" onclick="setLifeFilter('general')">GEN</button>
           </div>
         </div>
 
         <div class="sec-head">
-          <span class="sec-title" id="personalListTitle">Personal Queue</span>
+          <span class="sec-title" id="lifeListTitle">LIFE Queue</span>
           <div class="sec-actions">
-            <button class="sec-action" onclick="clearPersonalDone()">Clear Done</button>
+            <button class="sec-action" onclick="clearLifeDone()">Clear Done</button>
           </div>
         </div>
-        <div id="personalTaskList" class="task-list"></div>
+        <div id="lifeTaskList" class="task-list"></div>
       </div>
     </div>
 
@@ -1771,7 +1891,7 @@
         <div class="white-card" style="text-align:center; padding:24px 18px;">
           <div style="width:60px; height:60px; border-radius:50%; background:var(--royal-soft); color:var(--royal); display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; margin:0 auto 10px;">A2P</div>
           <div style="font-size:1.1rem; font-weight:800;">Am2Pm Workspace</div>
-          <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Offline-First Legal, System &amp; Personal Planner</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Offline-First Work, System &amp; LIFE Planner</div>
           <div id="profileRankBadge" style="display:inline-block; margin-top:12px; background:var(--royal); color:var(--white); padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:700;">Getting Started</div>
         </div>
         <div class="white-card">
@@ -1787,8 +1907,8 @@
             <div class="breakdown-pct" id="profRoutineCount">2 habits</div>
           </div>
           <div class="breakdown-row">
-            <div><div class="breakdown-name">Active Personal Tasks</div></div>
-            <div class="breakdown-pct" id="profPersonalCount">0</div>
+            <div><div class="breakdown-name">Active LIFE Items</div></div>
+            <div class="breakdown-pct" id="profLifeCount">0</div>
           </div>
           <div class="breakdown-row">
             <div><div class="breakdown-name">Total Disbursements Logged (ZMW)</div></div>
@@ -1853,7 +1973,7 @@
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="manualPickCategory(this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="manualPickCategory(this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="manualPickCategory(this)">Corporate Advisory &amp; Compliance</button>
-          <button type="button" class="choice-chip" data-val="general" onclick="manualPickCategory(this)">General / Personal</button>
+          <button type="button" class="choice-chip" data-val="general" onclick="manualPickCategory(this)">General</button>
         </div>
         <div class="chip-label">District / Town</div>
         <div class="chip-row" id="taskDistrictChips">
@@ -1884,27 +2004,27 @@
       </div>
     </div>
 
-    <div class="sheet-backdrop" id="personalSheetBackdrop" onclick="closePersonalSheetOnBg(event)">
-      <div class="sheet personal-sheet">
+    <div class="sheet-backdrop" id="lifeSheetBackdrop" onclick="closeLifeSheetOnBg(event)">
+      <div class="sheet life-sheet">
         <div class="sheet-handle"></div>
-        <div class="sheet-title" id="personalSheetTitle">New Personal Item</div>
-        <input id="personalTaskInput" type="text" placeholder="What do you want to get done personally?" />
-        <div class="chip-label">Notes / Details (Optional)</div>
-        <textarea id="personalNotesInput" placeholder="Meal ideas, workout plan, budget note, or details..."></textarea>
-        <div class="chip-label">Area (Optional)</div>
-        <div class="chip-row" id="personalCatChips">
-          <button type="button" class="choice-chip" data-val="health" onclick="pickChip('personalCatChips', this)">Health &amp; Fitness</button>
-          <button type="button" class="choice-chip" data-val="money" onclick="pickChip('personalCatChips', this)">Money &amp; Investments</button>
-          <button type="button" class="choice-chip" data-val="study" onclick="pickChip('personalCatChips', this)">Study &amp; Growth</button>
-          <button type="button" class="choice-chip" data-val="errands" onclick="pickChip('personalCatChips', this)">Errands &amp; Life Admin</button>
-          <button type="button" class="choice-chip selected" data-val="general" onclick="pickChip('personalCatChips', this)">General</button>
+        <div class="sheet-title" id="lifeSheetTitle">New LIFE Item</div>
+        <input id="lifeTaskInput" type="text" placeholder="What do you want to log in LIFE?" />
+        <div class="chip-label">Notes / Context (Optional)</div>
+        <textarea id="lifeNotesInput" placeholder="Notes, cadence, reminders, or details that shape LIFE over time..."></textarea>
+        <div class="chip-label">LIFE Area (Optional)</div>
+        <div class="chip-row" id="lifeCatChips">
+          <button type="button" class="choice-chip" data-val="health" onclick="pickChip('lifeCatChips', this)">Health &amp; Fitness</button>
+          <button type="button" class="choice-chip" data-val="money" onclick="pickChip('lifeCatChips', this)">Money &amp; Investments</button>
+          <button type="button" class="choice-chip" data-val="study" onclick="pickChip('lifeCatChips', this)">Study &amp; Growth</button>
+          <button type="button" class="choice-chip" data-val="errands" onclick="pickChip('lifeCatChips', this)">Errands &amp; Life Admin</button>
+          <button type="button" class="choice-chip selected" data-val="general" onclick="pickChip('lifeCatChips', this)">General</button>
         </div>
         <div class="chip-label">Priority</div>
-        <div class="chip-row" id="personalPrioChips">
-          <button type="button" class="choice-chip" data-val="1" onclick="pickChip('personalPrioChips', this)">High Priority</button>
-          <button type="button" class="choice-chip selected" data-val="2" onclick="pickChip('personalPrioChips', this)">Normal</button>
+        <div class="chip-row" id="lifePrioChips">
+          <button type="button" class="choice-chip" data-val="1" onclick="pickChip('lifePrioChips', this)">High Priority</button>
+          <button type="button" class="choice-chip selected" data-val="2" onclick="pickChip('lifePrioChips', this)">Normal</button>
         </div>
-        <button class="save-task-btn" id="savePersonalBtn" onclick="savePersonalTask()">Save Personal Item</button>
+        <button class="save-task-btn" id="saveLifeBtn" onclick="saveLifeTask()">Save to LIFE</button>
       </div>
     </div>
 
@@ -1924,7 +2044,7 @@
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="pickChip('matterCatChips', this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('matterCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('matterCatChips', this)">Corporate Advisory &amp; Compliance</button>
-          <button type="button" class="choice-chip" data-val="general" onclick="pickChip('matterCatChips', this)">General / Personal</button>
+          <button type="button" class="choice-chip" data-val="general" onclick="pickChip('matterCatChips', this)">General</button>
         </div>
         <div class="chip-label">District / Town</div>
         <div class="chip-row" id="matterDistrictChips">
@@ -2013,7 +2133,7 @@
           <button type="button" class="choice-chip" data-val="conveyancing" onclick="pickChip('winCatChips', this)">Conveyancing</button>
           <button type="button" class="choice-chip" data-val="probate" onclick="pickChip('winCatChips', this)">Probate</button>
           <button type="button" class="choice-chip" data-val="corporate" onclick="pickChip('winCatChips', this)">Corporate Advisory &amp; Compliance</button>
-          <button type="button" class="choice-chip" data-val="general" onclick="pickChip('winCatChips', this)">General / Personal</button>
+          <button type="button" class="choice-chip" data-val="general" onclick="pickChip('winCatChips', this)">General</button>
         </div>
         <div class="chip-label">Date</div>
         <input id="winDateInput" type="date" />
@@ -2055,7 +2175,14 @@
     let journalNotes = JSON.parse(localStorage.getItem('am2pm_journal_notes')) || {};
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
 
-    let personalTasks = JSON.parse(localStorage.getItem('am2pm_personal_tasks')) || [];
+    // LIFE state (migrates cleanly from am2pm_personal_tasks if present)
+    let lifeTasks = JSON.parse(localStorage.getItem('am2pm_life_tasks'));
+    if (!Array.isArray(lifeTasks)) {
+      const legacyPersonal = JSON.parse(localStorage.getItem('am2pm_personal_tasks'));
+      lifeTasks = Array.isArray(legacyPersonal) ? legacyPersonal : [];
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+    }
+    let dismissedLifeSuggestions = JSON.parse(localStorage.getItem('am2pm_dismissed_life_suggestions')) || [];
     let routineSteps = JSON.parse(localStorage.getItem('am2pm_routine_steps'));
     if (!Array.isArray(routineSteps) || routineSteps.length === 0) {
       routineSteps = [
@@ -2068,8 +2195,8 @@
     let transitionState = JSON.parse(localStorage.getItem('am2pm_transition_state')) || { date: '', dismissed: false };
     let todayMode = 'work';
     let routineManualOverride = null;
-    let personalCatFilter = 'all';
-    let editingPersonalTaskId = null;
+    let lifeCatFilter = 'all';
+    let editingLifeTaskId = null;
 
     let openDrawers = {};
     let openMatterDrawers = {};
@@ -2102,18 +2229,18 @@
       conveyancing: { name: 'Conveyancing', code: 'CON', bg: 'bg-conveyancing' },
       probate: { name: 'Probate', code: 'PRB', bg: 'bg-probate' },
       corporate: { name: 'Corporate Advisory & Compliance', code: 'COR', bg: 'bg-corporate' },
-      general: { name: 'General / Personal', code: 'GEN', bg: 'bg-general' }
+      general: { name: 'General', code: 'GEN', bg: 'bg-general' }
     };
     const CATEGORY_KEYS = ['sub', 'hc', 'coa', 'conveyancing', 'probate', 'corporate', 'general'];
 
-    const PERSONAL_CATEGORIES = {
-      health: { name: 'Health & Fitness', code: 'FIT', bg: 'bg-p-health' },
-      money: { name: 'Money & Investments', code: 'FIN', bg: 'bg-p-money' },
-      study: { name: 'Study & Growth', code: 'STD', bg: 'bg-p-study' },
-      errands: { name: 'Errands & Life Admin', code: 'ERR', bg: 'bg-p-errands' },
-      general: { name: 'General', code: 'GEN', bg: 'bg-p-general' }
+    const LIFE_CATEGORIES = {
+      health: { name: 'Health & Fitness', code: 'FIT', bg: 'bg-l-health' },
+      money: { name: 'Money & Investments', code: 'FIN', bg: 'bg-l-money' },
+      study: { name: 'Study & Growth', code: 'STD', bg: 'bg-l-study' },
+      errands: { name: 'Errands & Life Admin', code: 'ERR', bg: 'bg-l-errands' },
+      general: { name: 'General', code: 'GEN', bg: 'bg-l-general' }
     };
-    const PERSONAL_CAT_KEYS = ['health', 'money', 'study', 'errands', 'general'];
+    const LIFE_CAT_KEYS = ['health', 'money', 'study', 'errands', 'general'];
 
     const DISB_CATEGORIES = {
       court: 'Court / Registry Fees',
@@ -2145,6 +2272,181 @@
       { target: 250, label: 'Unstoppable' }
     ];
 
+    /* =====================================================================
+       CONTEXT-AWARE LIFE SUGGESTIONS ENGINE
+       Generates suggestions dynamically from actual LIFE items, habits,
+       time-of-day/weekend context, and notes — never generic filler.
+       ===================================================================== */
+    function computeLifeSuggestions() {
+      const suggestions = [];
+      const today = todayISO();
+      const now = new Date();
+      const isWeekend = now.getDay() === 0 || now.getDay() === 6;
+      const afterWork = isWeekendOrAfterHours();
+
+      const allLifeTexts = lifeTasks.map(t => `${t.title || ''} ${t.notes || ''}`.toLowerCase()).join(' ');
+      const routineTexts = routineSteps.map(s => (s.label || '').toLowerCase()).join(' ');
+      const combinedLifeSignal = `${allLifeTexts} ${routineTexts}`;
+
+      // 1. Recurring / subscription / bundle / cadence signals mentioned in LIFE items or notes
+      const recurringMatches = lifeTasks.filter(t =>
+        !t.done && /\b(recurring|monthly|weekly|subscription|bundle|data|internet|rent|bill|renew)\b/i.test(`${t.title} ${t.notes || ''}`)
+      );
+      recurringMatches.forEach(item => {
+        const ageDays = item.createdDate
+          ? Math.max(0, Math.floor((new Date(today + 'T00:00:00') - new Date(item.createdDate + 'T00:00:00')) / 86400000))
+          : 0;
+        if (ageDays >= 7 || /\b(bundle|internet|data|recurring)\b/i.test(`${item.title} ${item.notes || ''}`)) {
+          suggestions.push({
+            id: `recur_${item.id}`,
+            title: `Check cadence & renewal for "${item.title}"`,
+            reason: `Signal: recurring/cadence item in LIFE (${item.createdDate || 'logged'})`,
+            category: item.category || 'money',
+            priority: 1
+          });
+        }
+      });
+
+      // 2. Active open LIFE items that have been sitting open across days
+      const staleOpen = lifeTasks.filter(t => {
+        if (t.done || !t.createdDate) return false;
+        const diff = Math.floor((new Date(today + 'T00:00:00') - new Date(t.createdDate + 'T00:00:00')) / 86400000);
+        return diff >= 3;
+      });
+      if (staleOpen.length > 0) {
+        const pick = staleOpen[0];
+        suggestions.push({
+          id: `open_thread_${pick.id}`,
+          title: `Take one concrete step on "${pick.title}"`,
+          reason: `Signal: open in LIFE since ${pick.createdDate}`,
+          category: pick.category || 'general',
+          priority: 1
+        });
+      }
+
+      // 3. Area imbalance signal when user has logged items in one LIFE area (e.g., study/money/errands) without health/recovery
+      const areaCounts = { health: 0, money: 0, study: 0, errands: 0, general: 0 };
+      lifeTasks.forEach(t => { areaCounts[LIFE_CATEGORIES[t.category] ? t.category : 'general']++; });
+      const hasNonHealthItems = (areaCounts.money + areaCounts.study + areaCounts.errands) >= 2;
+      const mentionsPhysicalOrTraining = /\b(gym|workout|leg|train|run|walk|physical|fitness|health)\b/i.test(combinedLifeSignal);
+      if (hasNonHealthItems && mentionsPhysicalOrTraining && areaCounts.health === 0) {
+        suggestions.push({
+          id: 'balance_physical_from_habits',
+          title: 'Schedule a dedicated physical/training block in LIFE',
+          reason: 'Signal: physical/training habits noted, but no active Health & Fitness item in LIFE',
+          category: 'health',
+          priority: 2
+        });
+      }
+
+      // 4. Weekend / off-work boundary signal when off the clock
+      if (afterWork) {
+        const hasUnboundedNote = lifeTasks.some(t => !t.done && /\b(unpaid|boundary|after hours|off-clock|protect)\b/i.test(`${t.title} ${t.notes || ''}`));
+        suggestions.push({
+          id: isWeekend ? 'weekend_off_clock_guard' : 'after_hours_unplug_check',
+          title: isWeekend ? 'Keep weekend time protected from unscheduled work spillover' : 'Log any lingering after-hours thought into LIFE notes so you can switch off',
+          reason: isWeekend ? 'Signal: weekend window active' : 'Signal: outside working hours',
+          category: 'general',
+          priority: 2
+        });
+        if (hasUnboundedNote) {
+          suggestions.push({
+            id: 'boundary_audit_prompt',
+            title: 'Review any unpaid/after-hours commitments you said yes to this week',
+            reason: 'Signal: boundary/time-protection keywords in your LIFE log',
+            category: 'general',
+            priority: 2
+          });
+        }
+      }
+
+      // 5. Routine-to-LIFE bridge when pre-08:00 steps are completed
+      const rDoneCount = routineSteps.filter(s => routineProgress.doneIds.includes(s.id)).length;
+      if (rDoneCount > 0 && rDoneCount === routineSteps.length && lifeTasks.filter(t => !t.done).length === 0) {
+        suggestions.push({
+          id: 'post_routine_life_anchor',
+          title: 'Pick one personal priority for today while your morning routine is complete',
+          reason: `Signal: all ${routineSteps.length} Pre-08:00 habits marked ready today`,
+          category: 'general',
+          priority: 2
+        });
+      }
+
+      // Filter out dismissed IDs and cap at 3 sharpest signals
+      return suggestions
+        .filter(s => !dismissedLifeSuggestions.includes(s.id))
+        .sort((a, b) => a.priority - b.priority)
+        .slice(0, 3);
+    }
+
+    function acceptLifeSuggestion(sugId) {
+      const sug = computeLifeSuggestions().find(s => s.id === sugId);
+      if (!sug) return;
+      lifeTasks.unshift({
+        id: Date.now(),
+        title: sug.title,
+        notes: sug.reason,
+        notesUpdatedAt: nowTimeLabel(),
+        category: LIFE_CATEGORIES[sug.category] ? sug.category : 'general',
+        priority: sug.priority || 2,
+        done: false,
+        createdDate: todayISO()
+      });
+      if (!dismissedLifeSuggestions.includes(sugId)) {
+        dismissedLifeSuggestions.push(sugId);
+        localStorage.setItem('am2pm_dismissed_life_suggestions', JSON.stringify(dismissedLifeSuggestions));
+      }
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+      renderLifeToday();
+      renderAnalytics();
+    }
+
+    function dismissLifeSuggestion(sugId) {
+      if (!dismissedLifeSuggestions.includes(sugId)) {
+        dismissedLifeSuggestions.push(sugId);
+        localStorage.setItem('am2pm_dismissed_life_suggestions', JSON.stringify(dismissedLifeSuggestions));
+      }
+      renderLifeSuggestions();
+    }
+
+    function resetDismissedSuggestions() {
+      dismissedLifeSuggestions = [];
+      localStorage.setItem('am2pm_dismissed_life_suggestions', JSON.stringify(dismissedLifeSuggestions));
+      renderLifeSuggestions();
+    }
+
+    function renderLifeSuggestions() {
+      const listEl = document.getElementById('lifeSuggestionsList');
+      const resetBtn = document.getElementById('lifeSugResetBtn');
+      if (!listEl) return;
+
+      if (resetBtn) {
+        resetBtn.style.display = dismissedLifeSuggestions.length > 0 ? 'inline-block' : 'none';
+      }
+
+      const items = computeLifeSuggestions();
+      if (!items.length) {
+        listEl.innerHTML = `<div class="life-sug-signal">No new signals right now. As you add items, routines, and notes in LIFE, tailored suggestions will appear here.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(s => `
+        <div class="life-sug-item">
+          <div class="life-sug-main">
+            <div class="life-sug-text">${s.title}</div>
+            <div class="life-sug-signal">${s.reason}</div>
+          </div>
+          <div class="life-sug-actions">
+            <button type="button" class="life-sug-add-btn" onclick="acceptLifeSuggestion('${s.id}')">+ LIFE</button>
+            <button type="button" class="life-sug-dismiss-btn" onclick="dismissLifeSuggestion('${s.id}')">Hide</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =====================================================================
+       WORKDAY TRANSITION & LIFE MODE
+       ===================================================================== */
     function isWorkdayActiveWindow() {
       const sched = getActiveSchedule();
       const now = new Date();
@@ -2214,16 +2516,16 @@
     }
 
     function setTodayMode(mode) {
-      todayMode = mode === 'personal' ? 'personal' : 'work';
-      const isPersonal = todayMode === 'personal';
-      document.getElementById('appRoot').classList.toggle('personal-theme', isPersonal);
-      document.getElementById('topModeBadge').textContent = isPersonal ? 'Personal' : 'Work';
-      document.getElementById('lifeSwitchWork').className = `life-switch-btn ${!isPersonal ? 'active-work' : ''}`;
-      document.getElementById('lifeSwitchPersonal').className = `life-switch-btn ${isPersonal ? 'active-personal' : ''}`;
-      document.getElementById('todayWorkSection').style.display = isPersonal ? 'none' : 'block';
-      document.getElementById('todayPersonalSection').style.display = isPersonal ? 'block' : 'none';
+      todayMode = mode === 'life' ? 'life' : 'work';
+      const isLife = todayMode === 'life';
+      document.getElementById('appRoot').classList.toggle('life-theme', isLife);
+      document.getElementById('topModeBadge').textContent = isLife ? 'LIFE' : 'Work';
+      document.getElementById('lifeSwitchWork').className = `life-switch-btn ${!isLife ? 'active-work' : ''}`;
+      document.getElementById('lifeSwitchLife').className = `life-switch-btn ${isLife ? 'active-life' : ''}`;
+      document.getElementById('todayWorkSection').style.display = isLife ? 'none' : 'block';
+      document.getElementById('todayLifeSection').style.display = isLife ? 'block' : 'none';
       renderMorningTransitionBanner();
-      if (isPersonal) renderPersonalToday();
+      if (isLife) renderLifeToday();
       else renderHome();
     }
 
@@ -2262,7 +2564,7 @@
       localStorage.setItem('am2pm_routine_steps', JSON.stringify(routineSteps));
       inp.value = '';
       routineManualOverride = true;
-      renderPersonalToday();
+      renderLifeToday();
       renderMorningTransitionBanner();
       renderAnalytics();
     }
@@ -2277,7 +2579,7 @@
       if (routineSteps.length > 0 && routineSteps.every(s => routineProgress.doneIds.includes(s.id))) {
         routineManualOverride = false;
       }
-      renderPersonalToday();
+      renderLifeToday();
       renderMorningTransitionBanner();
     }
 
@@ -2286,7 +2588,7 @@
       routineProgress.doneIds = routineProgress.doneIds.filter(id => id !== stepId);
       localStorage.setItem('am2pm_routine_steps', JSON.stringify(routineSteps));
       localStorage.setItem('am2pm_routine_progress', JSON.stringify(routineProgress));
-      renderPersonalToday();
+      renderLifeToday();
       renderMorningTransitionBanner();
       renderAnalytics();
     }
@@ -2300,7 +2602,7 @@
       const expanded = isRoutineExpanded();
 
       document.getElementById('routineProgressBadge').textContent = `${doneCount} / ${total} Ready`;
-      document.getElementById('personalRoutineMini').textContent = `${doneCount}/${total} Pre-${sched.start}`;
+      document.getElementById('lifeRoutineMini').textContent = `${doneCount}/${total} Pre-${sched.start}`;
       document.getElementById('routineWindowHint').textContent = beforeWork
         ? `Active before ${sched.start}`
         : `Auto-collapsed after ${sched.start}`;
@@ -2322,41 +2624,41 @@
       }).join('');
     }
 
-    function openPersonalSheet(editId = null) {
-      editingPersonalTaskId = editId;
-      const existing = editId !== null ? personalTasks.find(t => t.id === editId) : null;
-      document.getElementById('personalSheetTitle').textContent = existing ? 'Edit Personal Item' : 'New Personal Item';
-      document.getElementById('savePersonalBtn').textContent = existing ? 'Save Changes' : 'Save Personal Item';
-      document.getElementById('personalTaskInput').value = existing ? existing.title : '';
-      document.getElementById('personalNotesInput').value = existing ? (existing.notes || '') : '';
-      setChipGroupValue('personalCatChips', existing ? (existing.category || 'general') : 'general');
-      setChipGroupValue('personalPrioChips', existing ? String(existing.priority || 2) : '2');
-      document.getElementById('personalSheetBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('personalTaskInput').focus(), 100);
+    function openLifeSheet(editId = null) {
+      editingLifeTaskId = editId;
+      const existing = editId !== null ? lifeTasks.find(t => t.id === editId) : null;
+      document.getElementById('lifeSheetTitle').textContent = existing ? 'Edit LIFE Item' : 'New LIFE Item';
+      document.getElementById('saveLifeBtn').textContent = existing ? 'Save Changes' : 'Save to LIFE';
+      document.getElementById('lifeTaskInput').value = existing ? existing.title : '';
+      document.getElementById('lifeNotesInput').value = existing ? (existing.notes || '') : '';
+      setChipGroupValue('lifeCatChips', existing ? (existing.category || 'general') : 'general');
+      setChipGroupValue('lifePrioChips', existing ? String(existing.priority || 2) : '2');
+      document.getElementById('lifeSheetBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('lifeTaskInput').focus(), 100);
     }
 
-    function closePersonalSheetOnBg(e) {
-      if (e.target.id === 'personalSheetBackdrop') {
-        document.getElementById('personalSheetBackdrop').classList.remove('open');
-        editingPersonalTaskId = null;
+    function closeLifeSheetOnBg(e) {
+      if (e.target.id === 'lifeSheetBackdrop') {
+        document.getElementById('lifeSheetBackdrop').classList.remove('open');
+        editingLifeTaskId = null;
       }
     }
 
-    function savePersonalTask() {
-      const title = document.getElementById('personalTaskInput').value.trim();
+    function saveLifeTask() {
+      const title = document.getElementById('lifeTaskInput').value.trim();
       if (!title) return;
-      const notes = document.getElementById('personalNotesInput').value;
-      const category = PERSONAL_CATEGORIES[getChipVal('personalCatChips')] ? getChipVal('personalCatChips') : 'general';
-      const priority = Number(getChipVal('personalPrioChips') || 2);
+      const notes = document.getElementById('lifeNotesInput').value;
+      const category = LIFE_CATEGORIES[getChipVal('lifeCatChips')] ? getChipVal('lifeCatChips') : 'general';
+      const priority = Number(getChipVal('lifePrioChips') || 2);
 
-      if (editingPersonalTaskId !== null) {
-        personalTasks = personalTasks.map(t => t.id === editingPersonalTaskId
+      if (editingLifeTaskId !== null) {
+        lifeTasks = lifeTasks.map(t => t.id === editingLifeTaskId
           ? { ...t, title, notes, category, priority, notesUpdatedAt: (t.notes || '') !== notes ? nowTimeLabel() : t.notesUpdatedAt }
           : t
         );
-        editingPersonalTaskId = null;
+        editingLifeTaskId = null;
       } else {
-        personalTasks.unshift({
+        lifeTasks.unshift({
           id: Date.now(),
           title,
           notes,
@@ -2367,69 +2669,71 @@
           createdDate: todayISO()
         });
       }
-      localStorage.setItem('am2pm_personal_tasks', JSON.stringify(personalTasks));
-      document.getElementById('personalSheetBackdrop').classList.remove('open');
-      renderPersonalToday();
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+      document.getElementById('lifeSheetBackdrop').classList.remove('open');
+      renderLifeToday();
       renderAnalytics();
     }
 
-    function togglePersonalTask(id) {
-      personalTasks = personalTasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      localStorage.setItem('am2pm_personal_tasks', JSON.stringify(personalTasks));
-      renderPersonalToday();
+    function toggleLifeTask(id) {
+      lifeTasks = lifeTasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+      renderLifeToday();
       renderAnalytics();
     }
 
-    function updatePersonalNotes(id, val) {
+    function updateLifeNotes(id, val) {
       const trimmed = String(val || '');
       let changed = false;
-      personalTasks = personalTasks.map(t => {
+      lifeTasks = lifeTasks.map(t => {
         if (t.id !== id || (t.notes || '') === trimmed) return t;
         changed = true;
         return { ...t, notes: trimmed, notesUpdatedAt: nowTimeLabel() };
       });
       if (changed) {
-        localStorage.setItem('am2pm_personal_tasks', JSON.stringify(personalTasks));
-        const st = document.getElementById(`p-notes-status-${id}`);
+        localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+        const st = document.getElementById(`l-notes-status-${id}`);
         if (st) st.textContent = `Saved (${nowTimeLabel()})`;
+        renderLifeSuggestions();
       }
     }
 
-    function deletePersonalTask(id) {
-      personalTasks = personalTasks.filter(t => t.id !== id);
-      localStorage.setItem('am2pm_personal_tasks', JSON.stringify(personalTasks));
-      renderPersonalToday();
+    function deleteLifeTask(id) {
+      lifeTasks = lifeTasks.filter(t => t.id !== id);
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+      renderLifeToday();
       renderAnalytics();
     }
 
-    function clearPersonalDone() {
-      personalTasks = personalTasks.filter(t => !t.done);
-      localStorage.setItem('am2pm_personal_tasks', JSON.stringify(personalTasks));
-      renderPersonalToday();
+    function clearLifeDone() {
+      lifeTasks = lifeTasks.filter(t => !t.done);
+      localStorage.setItem('am2pm_life_tasks', JSON.stringify(lifeTasks));
+      renderLifeToday();
       renderAnalytics();
     }
 
-    function setPersonalFilter(cat) {
-      personalCatFilter = cat === 'all' ? 'all' : (personalCatFilter === cat ? 'all' : cat);
-      ['all', ...PERSONAL_CAT_KEYS].forEach(k => {
-        const btn = document.getElementById(`p-filter-${k}`);
-        if (btn) btn.classList.toggle('active', personalCatFilter === k);
+    function setLifeFilter(cat) {
+      lifeCatFilter = cat === 'all' ? 'all' : (lifeCatFilter === cat ? 'all' : cat);
+      ['all', ...LIFE_CAT_KEYS].forEach(k => {
+        const btn = document.getElementById(`l-filter-${k}`);
+        if (btn) btn.classList.toggle('active', lifeCatFilter === k);
       });
-      renderPersonalToday();
+      renderLifeToday();
     }
 
-    function renderPersonalToday() {
+    function renderLifeToday() {
+      renderLifeSuggestions();
       renderMorningRoutine();
-      const total = personalTasks.length;
-      const done = personalTasks.filter(t => t.done).length;
+      const total = lifeTasks.length;
+      const done = lifeTasks.filter(t => t.done).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById('personalHeroScore').textContent = `${done} / ${total} Done`;
-      document.getElementById('personalHeroSub').textContent = `${pct}% complete`;
-      document.getElementById('personalHeroBar').style.width = `${pct}%`;
+      document.getElementById('lifeHeroScore').textContent = `${done} / ${total} Done`;
+      document.getElementById('lifeHeroSub').textContent = `${pct}% complete`;
+      document.getElementById('lifeHeroBar').style.width = `${pct}%`;
 
-      let filtered = [...personalTasks];
-      if (personalCatFilter !== 'all') {
-        filtered = filtered.filter(t => (t.category || 'general') === personalCatFilter);
+      let filtered = [...lifeTasks];
+      if (lifeCatFilter !== 'all') {
+        filtered = filtered.filter(t => (t.category || 'general') === lifeCatFilter);
       }
       filtered.sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
@@ -2437,45 +2741,45 @@
         return (b.id || 0) - (a.id || 0);
       });
 
-      document.getElementById('personalListTitle').textContent = personalCatFilter !== 'all'
-        ? `${PERSONAL_CATEGORIES[personalCatFilter].name} (${filtered.length})`
-        : 'Personal Queue';
+      document.getElementById('lifeListTitle').textContent = lifeCatFilter !== 'all'
+        ? `LIFE — ${LIFE_CATEGORIES[lifeCatFilter].name} (${filtered.length})`
+        : 'LIFE Queue';
 
-      const container = document.getElementById('personalTaskList');
+      const container = document.getElementById('lifeTaskList');
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-box">No personal items in this view. Tap <strong>+ Personal</strong> above to log anything.</div>`;
+        container.innerHTML = `<div class="empty-box">Your LIFE queue is clear for this filter. Tap <strong>+ LIFE</strong> above to log anything.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(t => {
-        const cat = PERSONAL_CATEGORIES[t.category] || PERSONAL_CATEGORIES.general;
+        const cat = LIFE_CATEGORIES[t.category] || LIFE_CATEGORIES.general;
         const notesVal = typeof t.notes === 'string' ? t.notes : '';
         const notesStatus = t.notesUpdatedAt ? `Saved (${t.notesUpdatedAt})` : (notesVal.trim() ? 'Saved' : 'Auto-saves');
         return `
-          <div class="task-card personal-card ${t.done ? 'done' : ''}">
+          <div class="task-card life-card ${t.done ? 'done' : ''}">
             <div class="task-top-row">
               <div class="cat-badge ${cat.bg}">${cat.code}</div>
               <div class="task-body">
                 <div class="task-title">${t.title}</div>
                 <div class="task-meta">
-                  <span class="val-tag val-personal">${cat.name}</span>
+                  <span class="val-tag val-life">${cat.name}</span>
                   ${t.priority === 1 ? '<span class="prio-tag">PRIORITY</span>' : ''}
                 </div>
               </div>
             </div>
             <div class="task-notes-box">
               <div class="task-notes-head">
-                <span class="task-notes-label">Notes &amp; Details</span>
-                <span class="task-notes-saved" id="p-notes-status-${t.id}">${notesStatus}</span>
+                <span class="task-notes-label">LIFE Notes &amp; Details</span>
+                <span class="task-notes-saved" id="l-notes-status-${t.id}">${notesStatus}</span>
               </div>
-              <textarea class="task-notes-textarea" placeholder="Add details..." onchange="updatePersonalNotes(${t.id}, this.value)" onblur="updatePersonalNotes(${t.id}, this.value)">${notesVal}</textarea>
+              <textarea class="task-notes-textarea" placeholder="Add details..." onchange="updateLifeNotes(${t.id}, this.value)" onblur="updateLifeNotes(${t.id}, this.value)">${notesVal}</textarea>
             </div>
             <div class="card-footer-bar">
-              <div class="stage-inline-trigger" style="color:var(--emerald-dark); font-weight:600;">Personal Life</div>
+              <div class="stage-inline-trigger" style="color:var(--emerald-dark); font-weight:600;">LIFE</div>
               <div class="task-actions">
-                <button class="win-pill-btn" onclick="openPersonalSheet(${t.id})">Edit</button>
-                <button class="check-circle" onclick="togglePersonalTask(${t.id})">${t.done ? 'DONE' : 'CLOSE'}</button>
-                <button class="del-btn" onclick="deletePersonalTask(${t.id})">DEL</button>
+                <button class="win-pill-btn" onclick="openLifeSheet(${t.id})">Edit</button>
+                <button class="check-circle" onclick="toggleLifeTask(${t.id})">${t.done ? 'DONE' : 'CLOSE'}</button>
+                <button class="del-btn" onclick="deleteLifeTask(${t.id})">DEL</button>
               </div>
             </div>
           </div>
@@ -2730,7 +3034,7 @@
       document.getElementById(`view-${viewName}`).classList.add('active');
       document.getElementById(`nav-${viewName}`).classList.add('active');
       if (viewName !== 'today') {
-        document.getElementById('appRoot').classList.remove('personal-theme');
+        document.getElementById('appRoot').classList.remove('life-theme');
         document.getElementById('topModeBadge').textContent = 'Work';
       } else {
         setTodayMode(todayMode);
@@ -3889,7 +4193,7 @@
       const sched = getActiveSchedule();
       document.getElementById('profScheduleSub').textContent = `${sched.start} – ${sched.end}`;
       document.getElementById('profRoutineCount').textContent = `${routineSteps.length} habit${routineSteps.length === 1 ? '' : 's'}`;
-      document.getElementById('profPersonalCount').textContent = personalTasks.filter(t => !t.done).length;
+      document.getElementById('profLifeCount').textContent = lifeTasks.filter(t => !t.done).length;
       document.getElementById('profileRankBadge').textContent = currentBadge;
       document.getElementById('profDisbTotal').textContent = formatKwacha(getAllDisbursementsTotal());
       document.getElementById('profSystemsCount').textContent = systems.length;
@@ -3926,7 +4230,7 @@
     }
 
     function copyReport() {
-      navigator.clipboard.writeText(`Am2Pm Summary:\nDisbursements: ${formatKwacha(getAllDisbursementsTotal())}\nSystems: ${systems.length}\nActive Files: ${matters.filter(m => m.status !== 'closed').length}\nCleared: ${history.length}\nWins: ${wins.length}`);
+      navigator.clipboard.writeText(`Am2Pm Summary:\nDisbursements: ${formatKwacha(getAllDisbursementsTotal())}\nSystems: ${systems.length}\nActive Files: ${matters.filter(m => m.status !== 'closed').length}\nOpen LIFE Items: ${lifeTasks.filter(t => !t.done).length}\nCleared: ${history.length}\nWins: ${wins.length}`);
       alert('Summary copied.');
     }
 
@@ -3941,7 +4245,7 @@
       setGreeting();
       document.getElementById('topDisbTotal').textContent = formatKwacha(getAllDisbursementsTotal());
       renderHome();
-      renderPersonalToday();
+      renderLifeToday();
       renderShifts();
       renderMatters();
       renderDisbursements();
@@ -3952,7 +4256,7 @@
     }
 
     document.getElementById('taskInput').addEventListener('keypress', e => { if (e.key === 'Enter') addTask(); });
-    document.getElementById('personalTaskInput').addEventListener('keypress', e => { if (e.key === 'Enter') savePersonalTask(); });
+    document.getElementById('lifeTaskInput').addEventListener('keypress', e => { if (e.key === 'Enter') saveLifeTask(); });
     if (!workSchedule) { updateSetupPreview(); document.getElementById('onboardingModal').classList.add('open'); }
     initData();
     renderAll();
@@ -3960,6 +4264,7 @@
     setInterval(() => {
       renderMorningTransitionBanner();
       renderMorningRoutine();
+      if (todayMode === 'life') renderLifeSuggestions();
     }, 30000);
   </script>
 </body>
