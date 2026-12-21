@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,8 +16,6 @@
       --navy: #1e3a8a;
       --navy-soft: #eff6ff;
       --navy-border: #bfdbfe;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -150,12 +149,6 @@
       border: 1px solid var(--accent-border);
     }
 
-    .tag.warn {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: #fcd34d;
-    }
-
     .link-btn { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
 
     .btn-accent {
@@ -181,7 +174,8 @@
     }
 
     .quick-bar { display: flex; gap: 6px; margin-bottom: 12px; }
-    .quick-bar input, .quick-bar select {
+    .quick-bar input {
+      flex: 1;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -189,7 +183,6 @@
       font-size: 0.84rem;
       outline: none;
     }
-    .quick-bar input { flex: 1; }
 
     .filters {
       display: flex;
@@ -280,16 +273,6 @@
     }
     .routine-row.done .box { background: var(--emerald); }
 
-    .caffeine-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .counter-group { display: flex; align-items: center; gap: 6px; }
-    .counter-val { font-size: 1.1rem; font-weight: 900; min-width: 54px; text-align: center; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -355,24 +338,6 @@
     <div id="lifePanel">
       <div class="card">
         <div class="card-head">
-          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-            <span class="card-title">Caffeine Tracker</span>
-            <span class="tag" id="caffeineStatusTag">On Target</span>
-          </div>
-          <button class="link-btn" onclick="editCaffeineLimit()">Set Limit</button>
-        </div>
-        <div class="caffeine-row">
-          <div class="sug-reason">Daily servings logged for today (<span id="caffeineLimitLabel">limit: 2</span>)</div>
-          <div class="counter-group">
-            <button class="btn-ghost" onclick="adjustCaffeine(-1)">-</button>
-            <div class="counter-val" id="caffeineCount">0 / 2</div>
-            <button class="btn-accent" onclick="adjustCaffeine(1)">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
           <div style="display:flex; align-items:center; gap:7px;">
             <span class="card-title">LIFE Suggestions</span>
             <span class="tag">From Your Signals</span>
@@ -384,10 +349,9 @@
 
       <div class="card">
         <div class="card-head" style="cursor:pointer; margin-bottom:0;" onclick="toggleRoutine()">
-          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:7px;">
             <span class="card-title">Pre-Cutoff Routine</span>
             <span class="tag" id="routineBadge">0 / 2 Ready</span>
-            <span class="tag" id="streakBadge">0d Streak</span>
           </div>
           <span class="link-btn" id="routineToggleLabel">Open</span>
         </div>
@@ -395,11 +359,6 @@
           <div id="routineList"></div>
           <div class="quick-bar" style="margin-top:8px; margin-bottom:0;">
             <input id="newRoutineInput" type="text" placeholder="Add a personal habit..." onkeydown="if(event.key==='Enter') addRoutine()" />
-            <select id="newRoutineSched">
-              <option value="daily">Daily</option>
-              <option value="weekday">Weekday</option>
-              <option value="weekend">Weekend</option>
-            </select>
             <button class="btn-accent" onclick="addRoutine()">+ Habit</button>
           </div>
         </div>
@@ -438,13 +397,12 @@
   </div>
 
   <script>
-    const SCHEMA_VERSION = 3;
+    const SCHEMA_VERSION = 2;
     const LIFE_CATS = {
       uncategorized: 'Uncategorized',
       health: 'Health & Fitness',
       money: 'Money & Investments',
       study: 'Study & Growth',
-      home: 'Home & Projects',
       errands: 'Errands & Admin',
       general: 'General'
     };
@@ -473,12 +431,6 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function isWeekendDay(iso = todayISO()) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const day = new Date(y, m - 1, d).getDay();
-      return day === 0 || day === 6;
-    }
-
     function timeLabel() {
       return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
@@ -486,22 +438,23 @@
     function loadArr(key, fallback = []) {
       try { const p = JSON.parse(localStorage.getItem(key)); return Array.isArray(p) ? p : fallback; } catch { return fallback; }
     }
-    function loadObj(key, fallback = {}) {
-      try { const p = JSON.parse(localStorage.getItem(key)); return p && typeof p === 'object' ? p : fallback; } catch { return fallback; }
-    }
 
     let lifeItems = loadArr('am2pm_life_tasks', loadArr('am2pm_personal_tasks', []));
     let workItems = loadArr('am2pm_work_tasks', []);
     let workMatters = loadArr('am2pm_work_matters', []);
     let routineSteps = loadArr('am2pm_routine_steps', [
-      { id: 101, label: 'Physical readiness', schedule: 'daily' },
-      { id: 102, label: 'Healthy breakfast', schedule: 'daily' }
+      { id: 101, label: 'Physical readiness' },
+      { id: 102, label: 'Healthy breakfast' }
     ]);
-    let routineProg = loadObj('am2pm_routine_progress', { date: '', doneIds: [] });
-    let routineHistory = loadObj('am2pm_life_routine_history', {});
-    let caffeineLog = loadObj('am2pm_life_caffeine_log', { limit: 2, days: {} });
+    let routineProg = (() => {
+      try { return JSON.parse(localStorage.getItem('am2pm_routine_progress')) || { date: '', doneIds: [] }; }
+      catch { return { date: '', doneIds: [] }; }
+    })();
     let dismissedSugs = loadArr('am2pm_dismissed_life_suggestions', []);
-    let sched = loadObj('am2pm_schedule', { start: '08:00', end: '17:00' });
+    let sched = (() => {
+      try { return JSON.parse(localStorage.getItem('am2pm_schedule')) || { start: '08:00', end: '17:00' }; }
+      catch { return { start: '08:00', end: '17:00' }; }
+    })();
 
     function saveAll() {
       localStorage.setItem('am2pm_active_mode', mode);
@@ -510,14 +463,17 @@
       localStorage.setItem('am2pm_work_matters', JSON.stringify(workMatters));
       localStorage.setItem('am2pm_routine_steps', JSON.stringify(routineSteps));
       localStorage.setItem('am2pm_routine_progress', JSON.stringify(routineProg));
-      localStorage.setItem('am2pm_life_routine_history', JSON.stringify(routineHistory));
-      localStorage.setItem('am2pm_life_caffeine_log', JSON.stringify(caffeineLog));
       localStorage.setItem('am2pm_dismissed_life_suggestions', JSON.stringify(dismissedSugs));
       localStorage.setItem('am2pm_schedule', JSON.stringify(sched));
       render();
     }
 
-    function setMode(next) { mode = next; activeFilter = 'all'; saveAll(); }
+    function setMode(next) {
+      mode = next;
+      activeFilter = 'all';
+      saveAll();
+    }
+
     function currentItems() { return mode === 'work' ? workItems : lifeItems; }
     function setCurrentItems(next) { if (mode === 'work') workItems = next; else lifeItems = next; }
     function currentCats() { return mode === 'work' ? WORK_CATS : LIFE_CATS; }
@@ -537,33 +493,22 @@
       const aInp = document.getElementById('disbAmountInput');
       const ref = mInp.value.trim();
       if (!ref) return;
-      workMatters.unshift({ id: Date.now(), ref, disbursement: Math.max(0, Number(aInp.value || 0)), createdDate: todayISO() });
-      mInp.value = ''; aInp.value = '';
+      const disbursement = Math.max(0, Number(aInp.value || 0));
+      workMatters.unshift({ id: Date.now(), ref, disbursement, createdDate: todayISO() });
+      mInp.value = '';
+      aInp.value = '';
       saveAll();
     }
-    function delMatter(id) { workMatters = workMatters.filter(m => m.id !== id); saveAll(); }
+
+    function delMatter(id) {
+      workMatters = workMatters.filter(m => m.id !== id);
+      saveAll();
+    }
 
     function openScheduleModal() {
       const next = prompt('Start cutoff (HH:MM):', sched.start);
       if (next && /^\d{2}:\d{2}$/.test(next.trim())) {
         sched = { ...sched, start: next.trim() };
-        saveAll();
-      }
-    }
-
-    function adjustCaffeine(delta) {
-      const t = todayISO();
-      const days = { ...(caffeineLog.days || {}) };
-      days[t] = Math.max(0, (Number(days[t]) || 0) + delta);
-      caffeineLog = { ...caffeineLog, days };
-      saveAll();
-    }
-
-    function editCaffeineLimit() {
-      const next = prompt('Daily caffeine servings limit:', String(caffeineLog.limit ?? 2));
-      const num = Number(next);
-      if (next !== null && !Number.isNaN(num) && num >= 0 && num <= 20) {
-        caffeineLog = { ...caffeineLog, limit: Math.round(num) };
         saveAll();
       }
     }
@@ -574,7 +519,7 @@
         exportedAt: new Date().toISOString(),
         sched,
         work: { items: workItems, matters: workMatters },
-        life: { items: lifeItems, routineSteps, routineProg, routineHistory, caffeineLog, dismissedSugs }
+        life: { items: lifeItems, routineSteps, routineProg, dismissedSugs }
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -601,15 +546,14 @@
           const hasLife = Array.isArray(p?.life?.items) || Array.isArray(p?.lifeItems);
           if (!p || !hasLife) return alert('Invalid Am2Pm backup JSON.');
           if (!confirm('Restore backup and overwrite current local Am2Pm data?')) return;
-          lifeItems = Array.isArray(p.life?.items) ? p.life.items : p.lifeItems;
+          if (Array.isArray(p.life?.items)) lifeItems = p.life.items;
+          else if (Array.isArray(p.lifeItems)) lifeItems = p.lifeItems;
           if (Array.isArray(p.work?.items)) workItems = p.work.items;
           if (Array.isArray(p.work?.matters)) workMatters = p.work.matters;
           if (Array.isArray(p.life?.routineSteps)) routineSteps = p.life.routineSteps;
           else if (Array.isArray(p.routineSteps)) routineSteps = p.routineSteps;
           if (p.life?.routineProg) routineProg = p.life.routineProg;
           else if (p.routineProg) routineProg = p.routineProg;
-          if (p.life?.routineHistory && typeof p.life.routineHistory === 'object') routineHistory = p.life.routineHistory;
-          if (p.life?.caffeineLog && typeof p.life.caffeineLog === 'object') caffeineLog = p.life.caffeineLog;
           if (Array.isArray(p.life?.dismissedSugs)) dismissedSugs = p.life.dismissedSugs;
           else if (Array.isArray(p.dismissedSugs)) dismissedSugs = p.dismissedSugs;
           if (p.sched?.start) sched = { ...sched, ...p.sched };
@@ -628,70 +572,36 @@
       return (now.getHours() * 60 + now.getMinutes()) < (h * 60 + (m || 0));
     }
 
-    function stepsForToday() {
-      const wknd = isWeekendDay();
-      return routineSteps.filter(s => {
-        const sch = s.schedule || 'daily';
-        return sch === 'daily' || (sch === 'weekend' ? wknd : !wknd);
-      });
+    function toggleRoutine() {
+      routineOverride = !(routineOverride !== null ? routineOverride : isBeforeCutoff());
+      renderRoutine();
     }
 
     function syncRoutineDay() {
       const t = todayISO();
-      if (routineProg.date && routineProg.date !== t && Array.isArray(routineProg.doneIds)) {
-        routineHistory[routineProg.date] = routineProg.doneIds;
-      }
       if (routineProg.date !== t) routineProg = { date: t, doneIds: [] };
     }
 
-    function computeStreak() {
-      let streak = 0;
-      const d = new Date();
-      const activeToday = stepsForToday();
-      if (activeToday.length && activeToday.every(s => routineProg.doneIds.includes(s.id))) streak++;
-      for (let i = 1; i <= 30; i++) {
-        const prev = new Date(d);
-        prev.setDate(d.getDate() - i);
-        const iso = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}-${String(prev.getDate()).padStart(2, '0')}`;
-        const hist = routineHistory[iso];
-        if (Array.isArray(hist) && hist.length > 0) streak++;
-        else break;
-      }
-      return streak;
-    }
-
-    function toggleRoutine() { routineOverride = !(routineOverride !== null ? routineOverride : isBeforeCutoff()); renderRoutine(); }
     function toggleRoutineStep(id) {
       syncRoutineDay();
       routineProg.doneIds = routineProg.doneIds.includes(id)
         ? routineProg.doneIds.filter(x => x !== id)
         : [...routineProg.doneIds, id];
-      routineHistory[todayISO()] = routineProg.doneIds;
       saveAll();
     }
+
     function addRoutine() {
       const inp = document.getElementById('newRoutineInput');
-      const schedule = document.getElementById('newRoutineSched').value;
       if (!inp.value.trim()) return;
-      routineSteps.push({ id: Date.now(), label: inp.value.trim(), schedule });
+      routineSteps.push({ id: Date.now(), label: inp.value.trim() });
       inp.value = '';
       routineOverride = true;
-      saveAll();
-    }
-    function delRoutine(id) {
-      routineSteps = routineSteps.filter(s => s.id !== id);
-      routineProg.doneIds = routineProg.doneIds.filter(x => x !== id);
       saveAll();
     }
 
     function computeSuggestions() {
       const sugs = [];
       const today = todayISO();
-      const cafToday = Number(caffeineLog.days?.[today] || 0);
-      const cafLimit = Number(caffeineLog.limit ?? 2);
-      if (cafToday > cafLimit) {
-        sugs.push({ id: `caf_over_${today}`, title: 'Switch to water or decaf for the rest of today', reason: `Signal: caffeine at ${cafToday}/${cafLimit} servings`, category: 'health' });
-      }
       lifeItems
         .filter(i => !i.done && /\b(recurring|monthly|weekly|bundle|data|internet|bill|renew)\b/i.test(`${i.title} ${i.notes || ''}`))
         .forEach(i => sugs.push({ id: `recur_${i.id}`, title: `Check cadence for "${i.title}"`, reason: 'Signal: recurring item', category: i.category || 'money' }));
@@ -707,7 +617,12 @@
       dismissedSugs.push(id);
       saveAll();
     }
-    function hideSuggestion(id) { if (!dismissedSugs.includes(id)) dismissedSugs.push(id); saveAll(); }
+
+    function hideSuggestion(id) {
+      if (!dismissedSugs.includes(id)) dismissedSugs.push(id);
+      saveAll();
+    }
+
     function restoreSuggestions() { dismissedSugs = []; saveAll(); }
 
     function openSheet(id = null) {
@@ -723,27 +638,38 @@
       ).join('');
       document.getElementById('sheetBackdrop').classList.add('open');
     }
-    function pickChip(btn) { document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('selected', c === btn)); }
+
+    function pickChip(btn) {
+      document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('selected', c === btn));
+    }
+
     function closeSheet() { editingId = null; document.getElementById('sheetBackdrop').classList.remove('open'); }
+
     function saveSheetItem() {
       const title = document.getElementById('titleInput').value.trim();
       if (!title) return;
       const notes = document.getElementById('notesInput').value;
       const category = document.querySelector('#catChips .chip.selected')?.dataset.val || 'uncategorized';
       const list = currentItems();
-      if (editingId) setCurrentItems(list.map(x => x.id === editingId ? { ...x, title, notes, category, updatedAt: timeLabel() } : x));
-      else setCurrentItems([{ id: Date.now(), title, notes, category, done: false, createdDate: todayISO(), updatedAt: notes.trim() ? timeLabel() : '' }, ...list]);
-      closeSheet(); saveAll();
+      if (editingId) {
+        setCurrentItems(list.map(x => x.id === editingId ? { ...x, title, notes, category, updatedAt: timeLabel() } : x));
+      } else {
+        setCurrentItems([{ id: Date.now(), title, notes, category, done: false, createdDate: todayISO(), updatedAt: notes.trim() ? timeLabel() : '' }, ...list]);
+      }
+      closeSheet();
+      saveAll();
     }
 
     function toggleDone(id) { setCurrentItems(currentItems().map(x => x.id === id ? { ...x, done: !x.done } : x)); saveAll(); }
     function delItem(id) { setCurrentItems(currentItems().filter(x => x.id !== id)); saveAll(); }
+
     function handleNotesInput(id, val) {
       const el = document.getElementById(`note-status-${id}`);
       if (el) el.textContent = 'Saving...';
       clearTimeout(noteTimers[id]);
       noteTimers[id] = setTimeout(() => commitNotes(id, val), 450);
     }
+
     function commitNotes(id, val) {
       clearTimeout(noteTimers[id]);
       const stamp = timeLabel();
@@ -753,29 +679,16 @@
       if (el) el.textContent = `Saved ${stamp}`;
     }
 
-    function renderCaffeine() {
-      const count = Number(caffeineLog.days?.[todayISO()] || 0);
-      const limit = Number(caffeineLog.limit ?? 2);
-      document.getElementById('caffeineCount').textContent = `${count} / ${limit}`;
-      document.getElementById('caffeineLimitLabel').textContent = `limit: ${limit}`;
-      const tag = document.getElementById('caffeineStatusTag');
-      if (count > limit) { tag.textContent = 'Over Limit'; tag.className = 'tag warn'; }
-      else if (count === limit) { tag.textContent = 'At Limit'; tag.className = 'tag warn'; }
-      else { tag.textContent = 'On Target'; tag.className = 'tag'; }
-    }
-
     function renderRoutine() {
       syncRoutineDay();
-      const activeSteps = stepsForToday();
-      const done = activeSteps.filter(s => routineProg.doneIds.includes(s.id)).length;
-      const open = routineOverride !== null ? routineOverride : (isBeforeCutoff() && done < activeSteps.length);
-      document.getElementById('routineBadge').textContent = `${done} / ${activeSteps.length} Ready`;
-      document.getElementById('streakBadge').textContent = `${computeStreak()}d Streak`;
+      const done = routineSteps.filter(s => routineProg.doneIds.includes(s.id)).length;
+      const open = routineOverride !== null ? routineOverride : (isBeforeCutoff() && done < routineSteps.length);
+      document.getElementById('routineBadge').textContent = `${done} / ${routineSteps.length} Ready`;
       document.getElementById('routineToggleLabel').textContent = open ? 'Hide' : 'Open';
       document.getElementById('routineBody').classList.toggle('open', open);
-      document.getElementById('routineList').innerHTML = activeSteps.map(s => {
+      document.getElementById('routineList').innerHTML = routineSteps.map(s => {
         const isDone = routineProg.doneIds.includes(s.id);
-        return `<div class="routine-row ${isDone ? 'done' : ''}"><div class="routine-main" onclick="toggleRoutineStep(${Number(s.id)})"><div class="box">${isDone ? 'X' : ''}</div><span class="routine-label">${escapeHtml(s.label)}</span><span class="tag">${escapeHtml(s.schedule || 'daily')}</span></div><button class="link-btn" onclick="delRoutine(${Number(s.id)})">DEL</button></div>`;
+        return `<div class="routine-row ${isDone ? 'done' : ''}"><div class="routine-main" onclick="toggleRoutineStep(${Number(s.id)})"><div class="box">${isDone ? 'X' : ''}</div><span class="routine-label">${escapeHtml(s.label)}</span></div></div>`;
       }).join('');
     }
 
@@ -807,7 +720,6 @@
       document.getElementById('handoverStatus').textContent = isBeforeCutoff() ? `Pre-${sched.start} window` : `Post-${sched.start} active`;
 
       if (mode === 'life') {
-        renderCaffeine();
         const sugs = computeSuggestions();
         document.getElementById('restoreBtn').style.display = dismissedSugs.length ? 'inline-block' : 'none';
         document.getElementById('suggestionsList').innerHTML = sugs.length ? sugs.map(s =>
@@ -851,3 +763,5 @@
   </script>
 </body>
 </html>
+
+```
