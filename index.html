@@ -1446,6 +1446,12 @@
     .ph-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .ph-check { display:flex; align-items:center; gap:7px; font-size:.76rem; margin-top:7px; }
     .ph-check input { accent-color:var(--emerald); }
+    .ph-help-search { width:100%; padding:10px 11px; border:1px solid var(--emerald-border); border-radius:10px; font:inherit; font-size:.78rem; margin:8px 0 12px; }
+    .ph-help-item { border-top:1px solid var(--border); padding:11px 0; }
+    .ph-help-item:first-of-type { border-top:0; }
+    .ph-help-item h4 { margin:0 0 5px; font-size:.8rem; color:var(--emerald-dark); }
+    .ph-help-item p { margin:0; font-size:.74rem; line-height:1.5; color:var(--text); }
+    .ph-help-item ul { margin:6px 0 0; padding-left:18px; font-size:.73rem; line-height:1.55; color:var(--muted); }
     @media(max-width:380px) { .personal-hub-tab { font-size:.59rem; padding:8px 1px; } }
 
   </style>
@@ -1476,7 +1482,7 @@
 
     <div class="topbar">
       <div>
-        <div class="brand-sub" id="greetingDate">Good Evening / Tue 22 Dec</div>
+        <div class="brand-sub" id="greetingDate">Good Morning / Wed 23 Dec</div>
         <div class="brand-title">
           <div><span>Am</span>2<span>Pm</span></div>
           <span class="mode-pill-tag" id="topModeBadge">Work</span>
@@ -1584,11 +1590,11 @@
             <div class="routine-title-wrap">
               <span class="routine-title">Pre-08:00 Routine</span>
               <span class="routine-badge" id="routineProgressBadge">0 / 2 Ready</span>
-              <span class="routine-window-tag" id="routineWindowHint">Auto-collapsed after 08:00</span>
+              <span class="routine-window-tag" id="routineWindowHint">Active before 08:00</span>
             </div>
-            <span class="routine-toggle-hint" id="routineToggleLabel">Open</span>
+            <span class="routine-toggle-hint" id="routineToggleLabel">Hide</span>
           </div>
-          <div class="routine-body" id="routineBody">
+          <div class="routine-body open" id="routineBody">
             <div id="routineStepsList">
           <div class="routine-step-row ">
             <div class="routine-step-main" onclick="toggleRoutineStep(101)">
@@ -1634,13 +1640,14 @@
         <div id="personalTaskList" class="task-list"><div class="empty-box">No personal items in this view. Tap <strong>+ Personal</strong> above to log anything.</div></div>
 
         <div class="personal-hub">
-          <div class="sec-head"><span class="sec-title">Personal Workspace</span></div>
+          <div class="sec-head"><span class="sec-title">Personal Workspace</span><button type="button" class="ph-secondary" id="personalHelpToggle" onclick="togglePersonalHelp()">? Help</button></div>
           <div class="personal-hub-tabs">
             <button type="button" class="personal-hub-tab active" data-personal-tab="tracking" onclick="setPersonalHubTab('tracking')">Tracking</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="journal" onclick="setPersonalHubTab('journal')">Journal</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="projects" onclick="setPersonalHubTab('projects')">Personal Projects</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="professional" onclick="setPersonalHubTab('professional')">Professional</button>
           </div>
+          <div id="personalHelpPanel" class="ph-card" style="display:none"></div>
           <div id="personalHubPanel">
         <div class="ph-card">
           <h3>New tracker</h3>
@@ -1792,7 +1799,7 @@
           <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
           <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
           <div class="big-stat-sub" id="amPmRatioText">0 AM Shift / 0 PM Shift</div>
-          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
+          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
         </div>
         <div class="sec-head"><span class="sec-title">Time Allocation (Value Tiers)</span></div>
         <div class="white-card" id="valueBreakdown"><div class="breakdown-row"><div><div class="breakdown-name">Firm</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Career / Strategic</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Bounded / Unpaid</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div></div>
@@ -2533,6 +2540,40 @@
         btn.classList.toggle('active', btn.dataset.personalTab === personalHubTab));
       renderPersonalHub();
     }
+    function togglePersonalHelp() {
+      const help = document.getElementById('personalHelpPanel');
+      const content = document.getElementById('personalHubPanel');
+      const button = document.getElementById('personalHelpToggle');
+      if (!help || !content) return;
+      const opening = help.style.display === 'none';
+      help.style.display = opening ? 'block' : 'none';
+      content.style.display = opening ? 'none' : 'block';
+      if (button) button.textContent = opening ? 'Close Help' : '? Help';
+      if (opening) renderPersonalHelp();
+    }
+    const PERSONAL_HELP_GUIDES = [
+      {key:'tracking',title:'Personal Tracking',body:'Use Tracking to monitor habits or measurable activities over time.',steps:['Create a tracker and give it a clear name.','Choose Daily completion for a habit, or Numerical measure when you want to record an amount.','For numerical trackers, add a unit such as cups, minutes or kilometres.','Record your daily result. Your recent entries appear beneath the tracker.','Use Rename or Delete to manage a tracker.']},
+      {key:'journal',title:'Personal Journal',body:'Use Journal to keep dated reflections, experiences and lessons in one place.',steps:['Enter a title and write your reflection.','Add lessons or takeaways if you want to capture what the experience taught you.','Save the entry. Your saved entries appear below the writing area.','Use the entry actions to edit or delete an entry.']},
+      {key:'projects',title:'Personal Projects',body:'Use Personal Projects for goals and undertakings outside your day-to-day work.',steps:['Create a project with a title and a short description.','Add a target date if the project has one.','Break the project into milestones or smaller tasks.','Tick milestones as you complete them.','Change the project status to Planned, Active, On Hold or Completed.']},
+      {key:'professional',title:'Professional Projects',body:'Use this area for independent professional, creative or business pursuits outside your legal-practice workflow.',steps:['Create a project and describe the outcome you are working towards.','Set a target date where useful.','Add milestones to break the work into manageable steps.','Mark milestones complete and update the project status as it progresses.']},
+      {key:'basics',title:'Saving and managing your information',body:'Personal Life records are saved in this browser on this device.',steps:['Your entries are stored locally using browser storage; they are not automatically synced to another device.','Keep a separate backup if the information is important to you.','Deleting a tracker, journal entry or project removes that record from this app.','The Help button is available only in the Personal Life section.']}
+    ];
+    function renderPersonalHelp(query='') {
+      const help = document.getElementById('personalHelpPanel');
+      const searchHadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('ph-help-search');
+      const cursorPosition = searchHadFocus ? document.activeElement.selectionStart : null;
+      if (!help) return;
+      const q = String(query).trim().toLowerCase();
+      const preferred = PERSONAL_HELP_GUIDES.find(g => g.key === personalHubTab);
+      const guides = preferred ? [preferred, ...PERSONAL_HELP_GUIDES.filter(g => g.key !== preferred.key)] : PERSONAL_HELP_GUIDES;
+      const matches = guides.filter(g => !q || (g.title+' '+g.body+' '+g.steps.join(' ')).toLowerCase().includes(q));
+      help.innerHTML = `<div class="ph-row"><h3 style="margin:0">Personal Life Help</h3><span class="ph-muted">Guides</span></div>
+        <p class="ph-muted" style="margin:6px 0 0">Guidance for the section you are using, with other topics available below.</p>
+        <input class="ph-help-search" type="search" placeholder="Search help topics..." value="${phEscape(query)}" oninput="renderPersonalHelp(this.value)">
+        ${matches.length ? matches.map(g=>`<div class="ph-help-item"><h4>${phEscape(g.title)}</h4><p>${phEscape(g.body)}</p><ul>${g.steps.map(step=>`<li>${phEscape(step)}</li>`).join('')}</ul></div>`).join('') : '<p class="ph-muted">No matching help topics. Try another search term.</p>'}`;
+      if (searchHadFocus) { const input = help.querySelector('.ph-help-search'); if (input) { input.focus(); if (cursorPosition !== null) input.setSelectionRange(cursorPosition,cursorPosition); } }
+    }
+
     function renderPersonalHub() {
       const panel = document.getElementById('personalHubPanel');
       if (!panel) return;
