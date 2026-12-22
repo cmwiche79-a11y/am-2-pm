@@ -2031,46 +2031,22 @@
   </div>
 
   <script>
-    function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function safeLoad(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(fallback)) return Array.isArray(parsed) ? parsed : fallback;
-    if (fallback && typeof fallback === 'object') {
-      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : fallback;
-    }
-    return parsed ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-let tasks = safeLoad('am2pm_tasks', []);
-let history = safeLoad('am2pm_history', []);
-let wins = safeLoad('am2pm_wins', []);
-let matters = safeLoad('am2pm_matters', []);
-let disbursements = safeLoad('am2pm_disbursements', [
-  {
-    id: 1733160000000,
-    taskId: null,
-    taskTitle: '',
-    matterId: 'general',
-    description: 'State Consent to Assign (Conveyancing)',
-    amount: 444.80,
-    date: '2026-12-02',
-    category: 'state_consent'
-  }
-]);
+    let tasks = JSON.parse(localStorage.getItem('am2pm_tasks')) || [];
+    let history = JSON.parse(localStorage.getItem('am2pm_history')) || [];
+    let wins = JSON.parse(localStorage.getItem('am2pm_wins')) || [];
+    let matters = JSON.parse(localStorage.getItem('am2pm_matters')) || [];
+    let disbursements = JSON.parse(localStorage.getItem('am2pm_disbursements'));
+    if (!Array.isArray(disbursements)) {
+      disbursements = [
+        {
+          id: 1733160000000,
+          taskId: null,
+          taskTitle: '',
+          matterId: 'general',
+          description: 'State Consent to Assign (Conveyancing)',
+          amount: 444.80,
+          date: '2026-12-02',
+          category: 'state_consent'
         }
       ];
       localStorage.setItem('am2pm_disbursements', JSON.stringify(disbursements));
