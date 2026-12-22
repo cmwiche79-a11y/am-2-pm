@@ -1524,11 +1524,6 @@
         </div>
       </div>
 
-      <div class="life-switch-bar">
-        <button type="button" class="life-switch-btn active-work" id="lifeSwitchWork" onclick="setTodayMode('work')">Work &amp; Practice</button>
-        <button type="button" class="life-switch-btn" id="lifeSwitchPersonal" onclick="setTodayMode('personal')">Personal Life</button>
-      </div>
-
       <div id="todayWorkSection">
         <div class="hero-card">
           <div class="hero-top"><span id="heroWindowLabel">Work Focus (08:00 – 17:00)</span></div>
@@ -2364,20 +2359,10 @@
       renderMorningTransitionBanner();
     }
 
+    // Backwards-compatible entry point: the permanent environment switcher is the
+    // single control for moving between Work and Personal Life.
     function setTodayMode(mode) {
-      if (mode === 'personal') { switchEnvironment('life'); return; }
-      if (activeEnvironment === 'life') { switchEnvironment('work'); return; }
-      todayMode = 'work';
-      const isPersonal = todayMode === 'personal';
-      document.getElementById('appRoot').classList.toggle('personal-theme', isPersonal);
-      document.getElementById('topModeBadge').textContent = isPersonal ? 'Personal' : 'Work';
-      document.getElementById('lifeSwitchWork').className = `life-switch-btn ${!isPersonal ? 'active-work' : ''}`;
-      document.getElementById('lifeSwitchPersonal').className = `life-switch-btn ${isPersonal ? 'active-personal' : ''}`;
-      document.getElementById('todayWorkSection').style.display = isPersonal ? 'none' : 'block';
-      document.getElementById('todayPersonalSection').style.display = isPersonal ? 'block' : 'none';
-      renderMorningTransitionBanner();
-      if (isPersonal) renderPersonalToday();
-      else renderHome();
+      switchEnvironment(mode === 'personal' ? 'life' : 'work');
     }
 
     function isBeforeWorkStart() {
