@@ -1335,6 +1335,8 @@
     }
     .nav-btn.active { color: var(--royal); }
     .app.personal-theme .nav-btn.active { color: var(--emerald); }
+    /* Keep the Work navigation out of the Personal Life experience. */
+    .app.personal-theme .bottom-nav { display: none; }
 
     .sheet-backdrop {
       position: fixed;
@@ -1467,7 +1469,7 @@
             <input id="setupEndTime" type="time" value="17:00" oninput="updateSetupPreview()">
           </div>
         </div>
-        <div class="schedule-note" id="setupPreviewText">Pre-08:00 Routine Cutoff: <strong>08:00</strong><br>AM Shift: <strong>08:00 – 17:00</strong><br>PM Shift: <strong>After 17:00</strong> &amp; career work</div>
+        <div class="schedule-note" id="setupPreviewText"></div>
         <button class="save-task-btn" style="margin-top:4px;" onclick="saveScheduleSetup()">Confirm Schedule</button>
       </div>
     </div>
