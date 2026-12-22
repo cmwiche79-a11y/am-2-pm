@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>Am2Pm</title>
   <style>
     :root {
@@ -1427,6 +1425,27 @@
       font-size: 0.84rem;
       line-height: 1.45;
     }
+
+    /* Personal Life workspace additions */
+    .personal-hub { margin-top: 18px; }
+    .personal-hub-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding:4px; background:#fff; border:1px solid var(--emerald-border); border-radius:13px; margin-bottom:12px; }
+    .personal-hub-tab { border:0; border-radius:9px; padding:9px 3px; background:transparent; color:var(--muted); font-size:.66rem; font-weight:800; cursor:pointer; }
+    .personal-hub-tab.active { background:var(--emerald); color:#fff; }
+    .ph-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px; margin-bottom:10px; box-shadow:var(--shadow); }
+    .ph-card h3 { font-size:.88rem; margin:0 0 6px; }
+    .ph-muted { color:var(--muted); font-size:.72rem; line-height:1.4; }
+    .ph-form { display:grid; gap:8px; margin-bottom:12px; }
+    .ph-form input,.ph-form textarea,.ph-form select,.ph-inline-input { width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:9px; background:#fff; color:var(--text); font:inherit; font-size:.78rem; }
+    .ph-form textarea { min-height:75px; resize:vertical; }
+    .ph-primary { border:0; border-radius:9px; padding:9px 12px; background:var(--emerald); color:#fff; font-weight:800; font-size:.75rem; cursor:pointer; }
+    .ph-secondary { border:1px solid var(--emerald-border); border-radius:8px; padding:6px 9px; background:var(--emerald-soft); color:var(--emerald-dark); font-weight:700; font-size:.68rem; cursor:pointer; }
+    .ph-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+    .ph-entry { white-space:pre-wrap; font-size:.78rem; line-height:1.5; margin-top:7px; overflow-wrap:anywhere; }
+    .ph-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .ph-check { display:flex; align-items:center; gap:7px; font-size:.76rem; margin-top:7px; }
+    .ph-check input { accent-color:var(--emerald); }
+    @media(max-width:380px) { .personal-hub-tab { font-size:.59rem; padding:8px 1px; } }
+
   </style>
 </head>
 <body>
@@ -1441,21 +1460,21 @@
         <div class="time-grid">
           <div class="time-field">
             <label for="setupStartTime">Start Work</label>
-            <input id="setupStartTime" type="time" value="08:00" oninput="updateSetupPreview()" />
+            <input id="setupStartTime" type="time" value="08:00" oninput="updateSetupPreview()">
           </div>
           <div class="time-field">
             <label for="setupEndTime">Leave Work</label>
-            <input id="setupEndTime" type="time" value="17:00" oninput="updateSetupPreview()" />
+            <input id="setupEndTime" type="time" value="17:00" oninput="updateSetupPreview()">
           </div>
         </div>
-        <div class="schedule-note" id="setupPreviewText"></div>
+        <div class="schedule-note" id="setupPreviewText">Pre-08:00 Routine Cutoff: <strong>08:00</strong><br>AM Shift: <strong>08:00 – 17:00</strong><br>PM Shift: <strong>After 17:00</strong> &amp; career work</div>
         <button class="save-task-btn" style="margin-top:4px;" onclick="saveScheduleSetup()">Confirm Schedule</button>
       </div>
     </div>
 
     <div class="topbar">
       <div>
-        <div class="brand-sub" id="greetingDate">Good Morning</div>
+        <div class="brand-sub" id="greetingDate">Good Evening / Tue 22 Dec</div>
         <div class="brand-title">
           <div><span>Am</span>2<span>Pm</span></div>
           <span class="mode-pill-tag" id="topModeBadge">Work</span>
@@ -1463,7 +1482,7 @@
       </div>
       <div class="topbar-right">
         <button type="button" class="disb-shortcut-btn" onclick="openDisbursementsTable()">
-          Disbursements (<span id="topDisbTotal">K 0.00</span>)
+          Disbursements (<span id="topDisbTotal">K 444.80</span>)
         </button>
         <div class="status-pill"><span class="dot"></span> Offline</div>
       </div>
@@ -1479,7 +1498,7 @@
         <div class="transition-pills" id="transitionPills"></div>
         <div class="transition-actions">
           <div class="transition-focus-text" id="transitionFocusText"></div>
-          <button type="button" class="transition-cta-btn" onclick="acknowledgeWorkTransition()">Enter Work Queue &rarr;</button>
+          <button type="button" class="transition-cta-btn" onclick="acknowledgeWorkTransition()">Enter Work Queue →</button>
         </div>
       </div>
 
@@ -1490,12 +1509,12 @@
 
       <div id="todayWorkSection">
         <div class="hero-card">
-          <div class="hero-top"><span id="heroWindowLabel">Work Focus</span></div>
+          <div class="hero-top"><span id="heroWindowLabel">Work Focus (08:00 – 17:00)</span></div>
           <div class="hero-main-row">
             <div class="hero-score" id="heroScore">0 / 0 Done</div>
             <div class="hero-sub" id="heroSub">0% complete</div>
           </div>
-          <div class="hero-bar-bg"><div class="hero-bar-fill" id="heroBar"></div></div>
+          <div class="hero-bar-bg"><div class="hero-bar-fill" id="heroBar" style="width: 0%;"></div></div>
           <div class="upnext-strip" id="heroUpNextStrip" style="display:none;">
             <div style="min-width:0; flex:1;">
               <div class="upnext-label" id="heroUpNextLabel">Up Next</div>
@@ -1510,7 +1529,7 @@
             <div class="bringup-banner-text" id="bringupBannerTitle">0 Files Due for Bring-Up Follow-Up</div>
             <div class="bringup-banner-sub">Tap to review your Matter &amp; Bring-Up Register</div>
           </div>
-          <div class="bringup-banner-cta">Review &rarr;</div>
+          <div class="bringup-banner-cta">Review →</div>
         </div>
 
         <div class="callback-box" id="homeCallbackBox">
@@ -1542,7 +1561,7 @@
             <button class="sec-action" onclick="clearAllDone()">Clear Done</button>
           </div>
         </div>
-        <div id="homeTaskList" class="task-list"></div>
+        <div id="homeTaskList" class="task-list"><div class="empty-box">Your work queue is clear. Tap <strong>+ Add</strong> above.</div></div>
       </div>
 
       <div id="todayPersonalSection" style="display:none;">
@@ -1555,7 +1574,7 @@
             <div class="hero-score" id="personalHeroScore">0 / 0 Done</div>
             <div class="hero-sub" id="personalHeroSub">0% complete</div>
           </div>
-          <div class="hero-bar-bg"><div class="hero-bar-fill" id="personalHeroBar"></div></div>
+          <div class="hero-bar-bg"><div class="hero-bar-fill" id="personalHeroBar" style="width: 0%;"></div></div>
         </div>
 
         <div class="routine-card" id="morningRoutineCard">
@@ -1563,14 +1582,30 @@
             <div class="routine-title-wrap">
               <span class="routine-title">Pre-08:00 Routine</span>
               <span class="routine-badge" id="routineProgressBadge">0 / 2 Ready</span>
-              <span class="routine-window-tag" id="routineWindowHint">Auto-hides at 08:00</span>
+              <span class="routine-window-tag" id="routineWindowHint">Auto-collapsed after 08:00</span>
             </div>
             <span class="routine-toggle-hint" id="routineToggleLabel">Open</span>
           </div>
           <div class="routine-body" id="routineBody">
-            <div id="routineStepsList"></div>
+            <div id="routineStepsList">
+          <div class="routine-step-row ">
+            <div class="routine-step-main" onclick="toggleRoutineStep(101)">
+              <div class="routine-check"></div>
+              <span class="routine-step-text">Physical readiness</span>
+            </div>
+            <button type="button" class="del-btn" onclick="deleteRoutineStep(101)">DEL</button>
+          </div>
+        
+          <div class="routine-step-row ">
+            <div class="routine-step-main" onclick="toggleRoutineStep(102)">
+              <div class="routine-check"></div>
+              <span class="routine-step-text">Healthy breakfast</span>
+            </div>
+            <button type="button" class="del-btn" onclick="deleteRoutineStep(102)">DEL</button>
+          </div>
+        </div>
             <div class="routine-add-row">
-              <input id="newRoutineStepInput" type="text" placeholder="Add another pre-08:00 habit..." onkeypress="if(event.key==='Enter') addRoutineStep()" />
+              <input id="newRoutineStepInput" type="text" placeholder="Add another pre-08:00 habit..." onkeypress="if(event.key==='Enter') addRoutineStep()">
               <button type="button" onclick="addRoutineStep()">+ Habit</button>
             </div>
           </div>
@@ -1594,7 +1629,29 @@
             <button class="sec-action" onclick="clearPersonalDone()">Clear Done</button>
           </div>
         </div>
-        <div id="personalTaskList" class="task-list"></div>
+        <div id="personalTaskList" class="task-list"><div class="empty-box">No personal items in this view. Tap <strong>+ Personal</strong> above to log anything.</div></div>
+
+        <div class="personal-hub">
+          <div class="sec-head"><span class="sec-title">Personal Workspace</span></div>
+          <div class="personal-hub-tabs">
+            <button type="button" class="personal-hub-tab active" data-personal-tab="tracking" onclick="setPersonalHubTab('tracking')">Tracking</button>
+            <button type="button" class="personal-hub-tab" data-personal-tab="journal" onclick="setPersonalHubTab('journal')">Journal</button>
+            <button type="button" class="personal-hub-tab" data-personal-tab="projects" onclick="setPersonalHubTab('projects')">Personal Projects</button>
+            <button type="button" class="personal-hub-tab" data-personal-tab="professional" onclick="setPersonalHubTab('professional')">Professional</button>
+          </div>
+          <div id="personalHubPanel">
+        <div class="ph-card">
+          <h3>New tracker</h3>
+          <div class="ph-form">
+            <input id="phTrackerName" maxlength="80" placeholder="What would you like to track?">
+            <select id="phTrackerType"><option value="check">Daily completion / habit</option><option value="number">Numerical measure</option></select>
+            <input id="phTrackerUnit" maxlength="24" placeholder="Unit for numerical tracker (e.g. cups, minutes)">
+            <button class="ph-primary" onclick="addPersonalTracker()">Create tracker</button>
+          </div>
+          <div class="ph-muted">Track only what matters to you. Entries are dated and stored on this device.</div>
+        </div>
+        <div class="ph-card ph-muted">No trackers yet. Create one when you are ready.</div></div>
+        </div>
       </div>
     </div>
 
@@ -1604,10 +1661,10 @@
         <button class="seg-btn" id="tab-PM" onclick="setShiftTab('PM')">PM Shift</button>
       </div>
       <div class="sec-head">
-        <span class="sec-title" id="shiftHeading">AM Shift</span>
+        <span class="sec-title" id="shiftHeading">AM Shift (08:00 – 17:00)</span>
         <button class="sec-action" onclick="openSheet()">+ Add</button>
       </div>
-      <div id="shiftTaskList" class="task-list"></div>
+      <div id="shiftTaskList" class="task-list"><div class="empty-box">No AM Shift items.</div></div>
     </div>
 
     <div id="view-matters" class="view">
@@ -1635,12 +1692,12 @@
           <button type="button" class="seg-btn" id="matter-cat-filter-general" onclick="setMatterCatFilter('general')">GEN</button>
         </div>
         <div class="segmented four">
-          <button class="seg-btn active" id="matter-filter-due" onclick="setMatterFilter('due')">Due / Overdue</button>
-          <button class="seg-btn" id="matter-filter-active" onclick="setMatterFilter('active')">Active Files</button>
+          <button class="seg-btn" id="matter-filter-due" onclick="setMatterFilter('due')">Due / Overdue</button>
+          <button class="seg-btn active" id="matter-filter-active" onclick="setMatterFilter('active')">Active Files</button>
           <button class="seg-btn" id="matter-filter-closed" onclick="setMatterFilter('closed')">Closed</button>
           <button class="seg-btn" id="matter-filter-all" onclick="setMatterFilter('all')">All</button>
         </div>
-        <div id="mattersList" class="task-list"></div>
+        <div id="mattersList" class="task-list"><div class="empty-box">No files in this view.</div></div>
       </div>
 
       <div id="filesDisbursementsSubView" style="display:none;">
@@ -1653,15 +1710,13 @@
         </div>
         <div class="disb-summary-bar">
           <div>
-            <div class="disb-total-label" id="disbScopeLabel">Total Filtered Disbursements</div>
-            <div class="disb-total-amount" id="disbFilteredTotal">K 0.00</div>
+            <div class="disb-total-label" id="disbScopeLabel">Total Disbursements (1)</div>
+            <div class="disb-total-amount" id="disbFilteredTotal">K 444.80</div>
           </div>
           <button class="compact-add-btn" onclick="openDisbursementSheet()">+ Add Expense</button>
         </div>
         <div class="disb-filter-row">
-          <select id="disbMatterFilter" class="disb-select" onchange="renderDisbursements()">
-            <option value="all">All Matters / Files</option>
-          </select>
+          <select id="disbMatterFilter" class="disb-select" onchange="renderDisbursements()"><option value="all">All Matters / Files</option><option value="general">General / Office Petty Cash</option></select>
           <select id="disbCatFilter" class="disb-select" onchange="renderDisbursements()">
             <option value="all">All Payment Categories</option>
             <option value="court">Court / Registry Fees</option>
@@ -1673,11 +1728,33 @@
           </select>
         </div>
         <div class="disb-filter-row-full">
-          <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()">
-            <option value="all">All Tasks</option>
-          </select>
+          <select id="disbTaskFilter" class="disb-select" onchange="renderDisbursements()"><option value="all">All Tasks</option><option value="none">No Specific Task</option></select>
         </div>
-        <div id="disbursementsTableContainer"></div>
+        <div id="disbursementsTableContainer">
+        <div class="disb-table-card">
+          <table class="disb-table">
+            <thead>
+              <tr><th>Date</th><th>Matter</th><th>Task</th><th>Disbursement</th><th>Category</th><th class="num">Amount</th><th></th></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td style="white-space:nowrap; color:var(--muted); font-weight:600;">2026-12-02</td>
+                  <td class="disb-matter-cell">General / Office Petty Cash</td>
+                  <td class="disb-task-cell">—</td>
+                  <td>State Consent to Assign (Conveyancing)</td>
+                  <td><span class="disb-cat-badge">State Consent to Assign</span></td>
+                  <td class="num disb-amt-cell">K 444.80</td>
+                  <td style="text-align:right;"><button class="del-btn" onclick="deleteDisbursement(1733160000000)">DEL</button></td>
+                </tr>
+              
+            </tbody>
+            <tfoot>
+              <tr><td colspan="5">Total (1)</td><td class="num">K 444.80</td><td></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
       </div>
     </div>
 
@@ -1694,7 +1771,7 @@
         <button class="seg-btn" id="sys-filter-admin" onclick="setSystemFilter('admin')">Admin &amp; Forms</button>
         <button class="seg-btn" id="sys-filter-brand" onclick="setSystemFilter('brand')">Brand &amp; Identity</button>
       </div>
-      <div id="systemsList"></div>
+      <div id="systemsList"><div class="empty-box">No system improvements logged yet.</div></div>
     </div>
 
     <div id="view-analytics" class="view">
@@ -1713,14 +1790,14 @@
           <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
           <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
           <div class="big-stat-sub" id="amPmRatioText">0 AM Shift / 0 PM Shift</div>
-          <div class="bar-chart" id="weeklyBarChart"></div>
+          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
         </div>
         <div class="sec-head"><span class="sec-title">Time Allocation (Value Tiers)</span></div>
-        <div class="white-card" id="valueBreakdown"></div>
+        <div class="white-card" id="valueBreakdown"><div class="breakdown-row"><div><div class="breakdown-name">Firm</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Career / Strategic</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Bounded / Unpaid</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div></div>
         <div class="sec-head"><span class="sec-title">Category Breakdown</span></div>
-        <div class="white-card" id="practiceBreakdown"></div>
+        <div class="white-card" id="practiceBreakdown"><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-sub">SUB</div><div><div class="breakdown-name">Subordinate Court</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-hc">HC</div><div><div class="breakdown-name">High Court</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-coa">COA</div><div><div class="breakdown-name">Court of Appeal</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-conveyancing">CON</div><div><div class="breakdown-name">Conveyancing</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-probate">PRB</div><div><div class="breakdown-name">Probate</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-corporate">COR</div><div><div class="breakdown-name">Corporate Advisory &amp; Compliance</div></div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div class="breakdown-left"><div class="cat-badge bg-general">GEN</div><div><div class="breakdown-name">General / Personal</div></div></div><div class="breakdown-pct">0%</div></div></div>
         <div class="sec-head"><span class="sec-title">Milestone Progress</span></div>
-        <div class="white-card" id="milestoneCard"></div>
+        <div class="white-card" id="milestoneCard"><div style="display:flex; justify-content:space-between; align-items:center;"><div><div class="breakdown-name">Getting Started</div><div class="breakdown-sub">0 / 10</div></div><div class="breakdown-pct">0%</div></div><div class="goal-progress-bg"><div class="goal-progress-fill" style="width:0%"></div></div></div>
       </div>
 
       <div id="journalSubView" style="display:none;">
@@ -1736,7 +1813,7 @@
           <button class="seg-btn" id="journal-filter-wins" onclick="setJournalFilter('wins')">Wins Only</button>
           <button class="seg-btn" id="journal-filter-tasks" onclick="setJournalFilter('tasks')">Completed Tasks</button>
         </div>
-        <div id="journalList"></div>
+        <div id="journalList"><div class="empty-box">No journal entries for this filter.</div></div>
       </div>
     </div>
 
@@ -1764,7 +1841,7 @@
           <button class="seg-btn" id="win-filter-corporate" onclick="setWinFilter('corporate')">COR</button>
           <button class="seg-btn" id="win-filter-general" onclick="setWinFilter('general')">GEN</button>
         </div>
-        <div id="winsList"></div>
+        <div id="winsList"><div class="empty-box">No wins recorded yet.</div></div>
       </div>
 
       <div id="profileSubView" style="display:none;">
@@ -1792,7 +1869,7 @@
           </div>
           <div class="breakdown-row">
             <div><div class="breakdown-name">Total Disbursements Logged (ZMW)</div></div>
-            <div class="breakdown-pct" id="profDisbTotal">K 0.00</div>
+            <div class="breakdown-pct" id="profDisbTotal">K 444.80</div>
           </div>
           <div class="breakdown-row">
             <div><div class="breakdown-name">System Entries &amp; SOPs</div></div>
@@ -1831,7 +1908,7 @@
       <div class="sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="taskSheetTitle">New Task or Callback</div>
-        <input id="taskInput" type="text" placeholder="Task title or callback..." oninput="recomputeAutoShift()" />
+        <input id="taskInput" type="text" placeholder="Task title or callback..." oninput="recomputeAutoShift()">
         <div class="chip-label">Notes / Thoughts (Optional)</div>
         <textarea id="taskNotesInput" placeholder="Jot down notes, instructions, or thoughts..."></textarea>
         <div class="chip-label">Value &amp; Time Boundary</div>
@@ -1888,7 +1965,7 @@
       <div class="sheet personal-sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="personalSheetTitle">New Personal Item</div>
-        <input id="personalTaskInput" type="text" placeholder="What do you want to get done personally?" />
+        <input id="personalTaskInput" type="text" placeholder="What do you want to get done personally?">
         <div class="chip-label">Notes / Details (Optional)</div>
         <textarea id="personalNotesInput" placeholder="Meal ideas, workout plan, budget note, or details..."></textarea>
         <div class="chip-label">Area (Optional)</div>
@@ -1913,9 +1990,9 @@
         <div class="sheet-handle"></div>
         <div class="sheet-title">Log File on First Contact</div>
         <div class="chip-label">Matter / Parties Name</div>
-        <input id="matterTitleInput" type="text" placeholder="Matter or parties name..." />
+        <input id="matterTitleInput" type="text" placeholder="Matter or parties name...">
         <div class="chip-label">Cause No. / File Reference (Optional)</div>
-        <input id="matterRefInput" type="text" placeholder="File reference..." />
+        <input id="matterRefInput" type="text" placeholder="File reference...">
         <div class="chip-label">Practice Lane / Court</div>
         <div class="chip-row" id="matterCatChips">
           <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('matterCatChips', this)">Subordinate Court</button>
@@ -1936,9 +2013,9 @@
           <button type="button" class="choice-chip" data-val="" onclick="pickChip('matterDistrictChips', this)">None</button>
         </div>
         <div class="chip-label">Next Expected Step</div>
-        <input id="matterNextStepInput" type="text" placeholder="Next action..." />
+        <input id="matterNextStepInput" type="text" placeholder="Next action...">
         <div class="chip-label">Bring-Up Date</div>
-        <input id="matterFollowUpInput" type="date" />
+        <input id="matterFollowUpInput" type="date">
         <div class="chip-label">First-Contact Note</div>
         <textarea id="matterInitNoteInput" placeholder="Initial instructions..."></textarea>
         <button class="save-task-btn" onclick="saveNewMatter()">Register File</button>
@@ -1950,15 +2027,15 @@
         <div class="sheet-handle"></div>
         <div class="sheet-title">Log Disbursement / Expense (ZMW)</div>
         <div class="chip-label">Related Task (Optional)</div>
-        <select id="disbTaskSelect"></select>
+        <select id="disbTaskSelect"><option value="none">No Specific Task</option></select>
         <div class="chip-label">Matter / File</div>
-        <select id="disbMatterSelect"></select>
+        <select id="disbMatterSelect"><option value="general">General / Office Petty Cash</option></select>
         <div class="chip-label">Description</div>
-        <input id="disbDescInput" type="text" placeholder="Expense description..." />
+        <input id="disbDescInput" type="text" placeholder="Expense description...">
         <div class="chip-label">Amount (Kwacha — K)</div>
-        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="0.00" />
+        <input id="disbAmountInput" type="number" step="0.01" min="0" placeholder="0.00">
         <div class="chip-label">Date Paid</div>
-        <input id="disbDateInput" type="date" />
+        <input id="disbDateInput" type="date">
         <div class="chip-label">Payment Category</div>
         <div class="chip-row" id="disbCatChips">
           <button type="button" class="choice-chip selected" data-val="court" onclick="pickChip('disbCatChips', this)">Court / Registry Fees</button>
@@ -1988,13 +2065,13 @@
           <button type="button" class="choice-chip" data-val="standard" onclick="pickChip('sysStageChips', this)">Standard SOP</button>
         </div>
         <div class="chip-label">Title</div>
-        <input id="sysTitleInput" type="text" placeholder="System or SOP title..." />
+        <input id="sysTitleInput" type="text" placeholder="System or SOP title...">
         <div class="chip-label">Trigger / Gap Addressed</div>
         <textarea id="sysTriggerInput" placeholder="Gap addressed..."></textarea>
         <div class="chip-label">Standard Procedure / Structure Built</div>
         <textarea id="sysProcedureInput" placeholder="Steps or rules..."></textarea>
         <div class="chip-label">Form / Template / Asset Reference (Optional)</div>
-        <input id="sysAssetInput" type="text" placeholder="Reference..." />
+        <input id="sysAssetInput" type="text" placeholder="Reference...">
         <button class="save-task-btn" onclick="saveSystemEntry()">Save Improvement</button>
       </div>
     </div>
@@ -2004,7 +2081,7 @@
         <div class="sheet-handle"></div>
         <div class="sheet-title" id="winSheetTitle">Save to Wins Folder</div>
         <div class="chip-label">Achievement / Matter Title</div>
-        <input id="winTitleInput" type="text" placeholder="Win title..." />
+        <input id="winTitleInput" type="text" placeholder="Win title...">
         <div class="chip-label">Category</div>
         <div class="chip-row" id="winCatChips">
           <button type="button" class="choice-chip" data-val="sub" onclick="pickChip('winCatChips', this)">Subordinate Court</button>
@@ -2016,7 +2093,7 @@
           <button type="button" class="choice-chip" data-val="general" onclick="pickChip('winCatChips', this)">General / Personal</button>
         </div>
         <div class="chip-label">Date</div>
-        <input id="winDateInput" type="date" />
+        <input id="winDateInput" type="date">
         <div class="chip-label">Problem</div>
         <textarea id="winProblemInput" placeholder="Problem..."></textarea>
         <div class="chip-label">Action</div>
@@ -2024,7 +2101,7 @@
         <div class="chip-label">Impact</div>
         <textarea id="winImpactInput" placeholder="Outcome..."></textarea>
         <div class="chip-label">Evidence</div>
-        <input id="winEvidenceInput" type="text" placeholder="Evidence..." />
+        <input id="winEvidenceInput" type="text" placeholder="Evidence...">
         <button class="save-task-btn" onclick="saveWinEntry()">Save Win</button>
       </div>
     </div>
@@ -2056,6 +2133,22 @@
     let workSchedule = JSON.parse(localStorage.getItem('am2pm_schedule')) || null;
 
     let personalTasks = JSON.parse(localStorage.getItem('am2pm_personal_tasks')) || [];
+    // Separate Personal Life records; existing Work and Personal task keys remain untouched.
+    function loadPersonalStore(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch (error) {
+        console.warn('Unable to read personal data store:', key, error);
+        return [];
+      }
+    }
+    let personalTrackers = loadPersonalStore('am2pm_personal_tracking');
+    let personalJournalEntries = loadPersonalStore('am2pm_personal_journal');
+    let personalProjects = loadPersonalStore('am2pm_personal_projects');
+    let professionalProjects = loadPersonalStore('am2pm_professional_projects');
+    let personalHubTab = 'tracking';
+
     let routineSteps = JSON.parse(localStorage.getItem('am2pm_routine_steps'));
     if (!Array.isArray(routineSteps) || routineSteps.length === 0) {
       routineSteps = [
@@ -2418,8 +2511,193 @@
       renderPersonalToday();
     }
 
+
+    function savePersonalStore(key, records) {
+      try { localStorage.setItem(key, JSON.stringify(records)); }
+      catch (error) { alert('Unable to save this record. Your browser storage may be full.'); }
+    }
+    function phEscape(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[ch]));
+    }
+    function phToday() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function setPersonalHubTab(tab) {
+      personalHubTab = ['tracking','journal','projects','professional'].includes(tab) ? tab : 'tracking';
+      document.querySelectorAll('.personal-hub-tab').forEach(btn =>
+        btn.classList.toggle('active', btn.dataset.personalTab === personalHubTab));
+      renderPersonalHub();
+    }
+    function renderPersonalHub() {
+      const panel = document.getElementById('personalHubPanel');
+      if (!panel) return;
+      if (personalHubTab === 'tracking') renderPersonalTracking(panel);
+      else if (personalHubTab === 'journal') renderPersonalJournal(panel);
+      else renderPersonalProjects(panel, personalHubTab === 'professional');
+    }
+    function renderPersonalTracking(panel) {
+      panel.innerHTML = `
+        <div class="ph-card">
+          <h3>New tracker</h3>
+          <div class="ph-form">
+            <input id="phTrackerName" maxlength="80" placeholder="What would you like to track?">
+            <select id="phTrackerType"><option value="check">Daily completion / habit</option><option value="number">Numerical measure</option></select>
+            <input id="phTrackerUnit" maxlength="24" placeholder="Unit for numerical tracker (e.g. cups, minutes)">
+            <button class="ph-primary" onclick="addPersonalTracker()">Create tracker</button>
+          </div>
+          <div class="ph-muted">Track only what matters to you. Entries are dated and stored on this device.</div>
+        </div>
+        ${personalTrackers.length ? personalTrackers.map(t => {
+          const entries = (t.entries || []).slice().sort((a,b) => b.date.localeCompare(a.date));
+          const todayEntry = entries.find(e => e.date === phToday());
+          return `<div class="ph-card">
+            <div class="ph-row"><h3>${phEscape(t.name)}</h3><span class="ph-muted">${t.type === 'number' ? 'Numerical' : 'Daily habit'}</span></div>
+            ${t.type === 'number' ? `<div class="ph-row" style="margin-top:9px"><input class="ph-inline-input" style="max-width:130px" type="number" step="any" id="phTrackValue-${t.id}" placeholder="${phEscape(t.unit || 'Value')}"><button class="ph-primary" onclick="logPersonalTracker(${t.id})">Log today</button></div>` :
+              `<label class="ph-check"><input type="checkbox" ${todayEntry && todayEntry.value ? 'checked' : ''} onchange="setPersonalTrackerToday(${t.id},this.checked)"> Completed today</label>`}
+            <div class="ph-muted" style="margin-top:8px">${entries.length} recorded ${entries.length === 1 ? 'entry' : 'entries'}${t.unit ? ' · Unit: '+phEscape(t.unit) : ''}</div>
+            ${entries.slice(0,5).map(e=>`<div class="ph-row ph-muted" style="padding-top:5px"><span>${phEscape(e.date)}</span><strong>${phEscape(e.value)}${t.type==='number' && t.unit ? ' '+phEscape(t.unit) : ''}</strong></div>`).join('')}
+            <div class="ph-actions"><button class="ph-secondary" onclick="renamePersonalTracker(${t.id})">Rename</button><button class="ph-secondary" onclick="deletePersonalTracker(${t.id})">Delete</button></div>
+          </div>`;
+        }).join('') : '<div class="ph-card ph-muted">No trackers yet. Create one when you are ready.</div>'}`;
+    }
+    function addPersonalTracker() {
+      const name = document.getElementById('phTrackerName').value.trim();
+      if (!name) return alert('Enter a tracker name.');
+      const type = document.getElementById('phTrackerType').value;
+      personalTrackers.unshift({id:Date.now(),name,type,unit:document.getElementById('phTrackerUnit').value.trim(),entries:[]});
+      savePersonalStore('am2pm_personal_tracking',personalTrackers); renderPersonalHub();
+    }
+    function setPersonalTrackerToday(id, value) {
+      const t=personalTrackers.find(x=>x.id===id); if(!t)return;
+      t.entries=t.entries||[]; t.entries=t.entries.filter(e=>e.date!==phToday());
+      t.entries.push({date:phToday(),value:!!value});
+      savePersonalStore('am2pm_personal_tracking',personalTrackers); renderPersonalHub();
+    }
+    function logPersonalTracker(id) {
+      const t=personalTrackers.find(x=>x.id===id); if(!t)return;
+      const input=document.getElementById(`phTrackValue-${id}`); const value=input.value;
+      if(value==='' || !Number.isFinite(Number(value))) return alert('Enter a valid number.');
+      t.entries=t.entries||[]; t.entries=t.entries.filter(e=>e.date!==phToday());
+      t.entries.push({date:phToday(),value:Number(value)});
+      savePersonalStore('am2pm_personal_tracking',personalTrackers); renderPersonalHub();
+    }
+    function renamePersonalTracker(id) {
+      const t=personalTrackers.find(x=>x.id===id); if(!t)return;
+      const name=prompt('Tracker name:',t.name); if(name===null)return;
+      if(!name.trim())return alert('Name cannot be blank.');
+      t.name=name.trim(); savePersonalStore('am2pm_personal_tracking',personalTrackers); renderPersonalHub();
+    }
+    function deletePersonalTracker(id) {
+      if(!confirm('Delete this tracker and its entries?'))return;
+      personalTrackers=personalTrackers.filter(t=>t.id!==id);
+      savePersonalStore('am2pm_personal_tracking',personalTrackers); renderPersonalHub();
+    }
+    function renderPersonalJournal(panel) {
+      panel.innerHTML = `<div class="ph-card">
+        <h3>New reflection</h3>
+        <div class="ph-form">
+          <input id="phJournalTitle" maxlength="120" placeholder="Title (optional)">
+          <input id="phJournalDate" type="date" value="${phToday()}">
+          <textarea id="phJournalBody" placeholder="Write your reflection, observations or thoughts..."></textarea>
+          <textarea id="phJournalLesson" placeholder="Lessons or takeaways (optional)"></textarea>
+          <button class="ph-primary" onclick="savePersonalJournalEntry()">Save reflection</button>
+        </div>
+      </div>
+      ${personalJournalEntries.length ? personalJournalEntries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="ph-card">
+        <div class="ph-row"><h3>${phEscape(e.title || 'Personal reflection')}</h3><span class="ph-muted">${phEscape(e.date)}</span></div>
+        <div class="ph-entry">${phEscape(e.body)}</div>
+        ${e.lesson ? `<div class="ph-entry"><strong>Lessons / takeaways</strong><br>${phEscape(e.lesson)}</div>` : ''}
+        <div class="ph-actions"><button class="ph-secondary" onclick="editPersonalJournalEntry(${e.id})">Edit</button><button class="ph-secondary" onclick="deletePersonalJournalEntry(${e.id})">Delete</button></div>
+      </div>`).join('') : '<div class="ph-card ph-muted">Your personal reflections will appear here.</div>'}`;
+    }
+    function savePersonalJournalEntry() {
+      const body=document.getElementById('phJournalBody').value.trim();
+      if(!body)return alert('Write something before saving.');
+      const date=document.getElementById('phJournalDate').value || phToday();
+      personalJournalEntries.unshift({id:Date.now(),date,title:document.getElementById('phJournalTitle').value.trim(),body,lesson:document.getElementById('phJournalLesson').value.trim(),updatedAt:new Date().toISOString()});
+      savePersonalStore('am2pm_personal_journal',personalJournalEntries); renderPersonalHub();
+    }
+    function editPersonalJournalEntry(id) {
+      const e=personalJournalEntries.find(x=>x.id===id); if(!e)return;
+      const title=prompt('Entry title:',e.title||''); if(title===null)return;
+      const body=prompt('Reflection text:',e.body); if(body===null)return;
+      if(!body.trim())return alert('Reflection cannot be blank.');
+      const lesson=prompt('Lessons / takeaways:',e.lesson||''); if(lesson===null)return;
+      e.title=title.trim();e.body=body.trim();e.lesson=lesson.trim();e.updatedAt=new Date().toISOString();
+      savePersonalStore('am2pm_personal_journal',personalJournalEntries);renderPersonalHub();
+    }
+    function deletePersonalJournalEntry(id) {
+      if(!confirm('Delete this journal entry?'))return;
+      personalJournalEntries=personalJournalEntries.filter(e=>e.id!==id);
+      savePersonalStore('am2pm_personal_journal',personalJournalEntries);renderPersonalHub();
+    }
+    function renderPersonalProjects(panel, professional) {
+      const records=professional?professionalProjects:personalProjects;
+      const key=professional?'am2pm_professional_projects':'am2pm_personal_projects';
+      const heading=professional?'Professional projects':'Personal projects';
+      panel.innerHTML=`<div class="ph-card">
+        <h3>Start a ${professional?'professional':'personal'} project</h3>
+        <div class="ph-form">
+          <input id="phProjectName" maxlength="100" placeholder="Project title">
+          <textarea id="phProjectDesc" placeholder="Purpose, description or intended outcome"></textarea>
+          <input id="phProjectDate" type="date" aria-label="Target date (optional)">
+          <button class="ph-primary" onclick="addPersonalProject(${professional})">Create project</button>
+        </div>
+        <div class="ph-muted">${professional?'Independent creative, business or professional pursuits outside legal-practice workflow.':'Personal undertakings, interests and home projects.'}</div>
+      </div>
+      ${records.length?records.map(p=>`<div class="ph-card">
+        <div class="ph-row"><h3>${phEscape(p.title)}</h3><span class="ph-muted">${phEscape(p.status||'Planned')}</span></div>
+        <div class="ph-entry">${phEscape(p.description||'')}</div>
+        ${p.targetDate?`<div class="ph-muted">Target: ${phEscape(p.targetDate)}</div>`:''}
+        <div class="ph-muted" style="margin-top:8px">Milestones: ${(p.milestones||[]).filter(m=>m.done).length}/${(p.milestones||[]).length} completed</div>
+        ${(p.milestones||[]).map((m,i)=>`<label class="ph-check"><input type="checkbox" ${m.done?'checked':''} onchange="toggleProjectMilestone(${professional},${p.id},${i},this.checked)"><span>${phEscape(m.title)}</span></label>`).join('')}
+        <div class="ph-row" style="margin-top:9px"><input class="ph-inline-input" id="phMilestone-${p.id}" placeholder="Add milestone or task"><button class="ph-secondary" onclick="addProjectMilestone(${professional},${p.id})">+ Add</button></div>
+        <div class="ph-actions"><button class="ph-secondary" onclick="changeProjectStatus(${professional},${p.id})">Change status</button><button class="ph-secondary" onclick="editPersonalProject(${professional},${p.id})">Edit</button><button class="ph-secondary" onclick="deletePersonalProject(${professional},${p.id})">Delete</button></div>
+      </div>`).join(''):'<div class="ph-card ph-muted">No projects recorded yet.</div>'}`;
+    }
+    function addPersonalProject(professional) {
+      const title=document.getElementById('phProjectName').value.trim();
+      if(!title)return alert('Enter a project title.');
+      const records=professional?professionalProjects:personalProjects;
+      records.unshift({id:Date.now(),title,description:document.getElementById('phProjectDesc').value.trim(),targetDate:document.getElementById('phProjectDate').value,status:'Planned',milestones:[],createdAt:new Date().toISOString()});
+      savePersonalStore(professional?'am2pm_professional_projects':'am2pm_personal_projects',records);renderPersonalHub();
+    }
+    function getProjectRecords(professional){return professional?professionalProjects:personalProjects;}
+    function saveProjectRecords(professional,records){if(professional)professionalProjects=records;else personalProjects=records;savePersonalStore(professional?'am2pm_professional_projects':'am2pm_personal_projects',records);}
+    function addProjectMilestone(professional,id) {
+      const p=getProjectRecords(professional).find(x=>x.id===id);const input=document.getElementById(`phMilestone-${id}`);
+      if(!p||!input||!input.value.trim())return;
+      p.milestones=p.milestones||[];p.milestones.push({title:input.value.trim(),done:false});
+      saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+    }
+    function toggleProjectMilestone(professional,id,index,done) {
+      const p=getProjectRecords(professional).find(x=>x.id===id);if(!p||!p.milestones||!p.milestones[index])return;
+      p.milestones[index].done=done;saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+    }
+    function changeProjectStatus(professional,id) {
+      const p=getProjectRecords(professional).find(x=>x.id===id);if(!p)return;
+      const statuses=['Planned','Active','On Hold','Completed'];
+      const current=statuses.indexOf(p.status||'Planned');
+      p.status=statuses[(current+1)%statuses.length];saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+    }
+    function editPersonalProject(professional,id) {
+      const records=getProjectRecords(professional);const p=records.find(x=>x.id===id);if(!p)return;
+      const title=prompt('Project title:',p.title);if(title===null)return;
+      const description=prompt('Project description:',p.description||'');if(description===null)return;
+      if(!title.trim())return alert('Project title cannot be blank.');
+      p.title=title.trim();p.description=description.trim();saveProjectRecords(professional,records);renderPersonalHub();
+    }
+    function deletePersonalProject(professional,id) {
+      if(!confirm('Delete this project and its milestones?'))return;
+      saveProjectRecords(professional,getProjectRecords(professional).filter(p=>p.id!==id));renderPersonalHub();
+    }
+
     function renderPersonalToday() {
       renderMorningRoutine();
+      renderPersonalHub();
       const total = personalTasks.length;
       const done = personalTasks.filter(t => t.done).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
@@ -3962,5 +4240,5 @@
       renderMorningRoutine();
     }, 30000);
   </script>
-</body>
-</html>
+
+</body></html>
