@@ -685,6 +685,15 @@
     }
     .app.personal-theme .sec-action:not(.secondary) { color: var(--emerald); }
     .sec-action.secondary { color: var(--muted); }
+    .fee-library-launch {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 12px 0; padding: 14px 15px; border-radius: 14px;
+      border: 1px solid var(--royal-border); background: var(--royal-soft);
+      color: var(--royal); text-align: left; cursor: pointer; font: inherit;
+    }
+    .fee-library-launch strong { display:block; font-size:.9rem; }
+    .fee-library-launch small { display:block; margin-top:3px; color:var(--muted); font-size:.72rem; }
+    .fee-library-launch .launch-arrow { font-size:1.2rem; font-weight:700; }
     .share-pill-btn {
       background: var(--royal-soft);
       border: 1px solid var(--royal-border);
@@ -1558,6 +1567,11 @@
             <button class="upnext-done-btn" id="heroUpNextBtn">Done</button>
           </div>
         </div>
+
+        <button type="button" class="fee-library-launch" onclick="openFeeLibrary()" aria-label="Open Personal Legal Service Fee Library">
+          <span><strong>Personal Legal Service Fee Library</strong><small>Browse service fees, reusable checklists and instructions handled</small></span>
+          <span class="launch-arrow" aria-hidden="true">→</span>
+        </button>
 
         <div class="bringup-banner" id="homeBringUpBanner" onclick="openDueMatters()">
           <div>
