@@ -1338,6 +1338,24 @@
     /* Keep the Work navigation out of the Personal Life experience. */
     .app.personal-theme .bottom-nav { display: none; }
 
+    .fee-library-page { display:none; position:fixed; inset:0; z-index:90; width:100%; max-width:520px; margin:0 auto; overflow-y:auto; background:var(--bg); padding:16px 16px 34px; }
+    .fee-library-page.open { display:block; }
+    .fee-library-header { position:sticky; top:-16px; z-index:2; background:var(--bg); padding:12px 0 10px; border-bottom:1px solid var(--border); }
+    .fee-library-create { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:13px; margin:14px 0; }
+    .fee-library-create input,.fee-library-create textarea { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:10px; margin:5px 0 9px; background:var(--white); color:var(--text); font:inherit; }
+    .fee-library-create textarea { min-height:68px; resize:vertical; }
+    .fee-library-list-heading { display:flex; justify-content:space-between; align-items:center; margin:18px 2px 8px; }
+    .fee-library-columns { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 74px; gap:8px; padding:8px 10px; color:var(--muted); font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+    .fee-library-entry { background:var(--white); border:1px solid var(--border); border-radius:13px; padding:12px; margin:8px 0; }
+    .fee-library-entry-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 74px; gap:8px; align-items:start; }
+    .fee-library-service { font-size:.84rem; font-weight:800; line-height:1.3; overflow-wrap:anywhere; }
+    .fee-library-fee { font-size:.76rem; color:var(--muted); margin-top:5px; }
+    .fee-library-checklist { font-size:.72rem; color:var(--text); line-height:1.4; }
+    .fee-library-count { font-size:1.1rem; font-weight:900; text-align:center; }
+    .fee-library-count-label { display:block; font-size:.62rem; font-weight:600; color:var(--muted); }
+    .fee-library-entry .step-row { display:flex; align-items:center; gap:5px; padding:6px 0; border-bottom:1px solid var(--border); }
+    .fee-library-entry .step-row span { flex:1; font-size:.76rem; }
+    @media(max-width:370px){ .fee-library-columns,.fee-library-entry-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 58px;gap:5px}.fee-library-entry{padding:9px}.fee-library-count{font-size:1rem} }
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1979,21 +1997,29 @@
       </div>
     </div>
 
-    <div class="sheet-backdrop" id="feeLibraryBackdrop" onclick="if(event.target===this)closeFeeLibrary()">
-      <div class="sheet" style="max-height:88vh;overflow:auto">
-        <div class="sheet-handle"></div><div class="sheet-title">Personal Legal Service Fee Library</div>
-        <div class="auto-hint" style="margin-bottom:12px">Record the first agreed fee for a service as its baseline. Later similar instructions can use it as a reference, with adjustments recorded separately.</div>
+    <section id="feeLibraryPage" class="fee-library-page" aria-label="Personal Legal Service Fee Library">
+      <div class="fee-library-header">
+        <button type="button" class="choice-chip" onclick="closeFeeLibrary()">← Back</button>
+        <div><div class="sheet-title" style="margin:10px 0 3px">Personal Legal Service Fee Library</div><div class="auto-hint">Your service benchmarks and reusable execution checklists.</div></div>
+      </div>
+      <div class="fee-library-create">
         <div class="chip-label">Add a legal service / pricing baseline</div>
         <input id="feeServiceName" type="text" placeholder="e.g. Contract of Sale preparation">
         <textarea id="feeServiceScope" placeholder="Scope, assumptions and what the fee covers..."></textarea>
+        <div class="chip-label">Initial execution checklist (one step per line)</div>
+        <textarea id="feeServiceChecklist" placeholder="Receive client instructions
+Review supporting documents
+Prepare draft
+Obtain client approval
+Complete agreed filing / follow-up"></textarea>
         <input id="feeBaselineAmount" type="number" min="0" step="0.01" placeholder="First agreed service fee (ZMW)">
         <input id="feeBaselineDate" type="date">
         <button class="save-task-btn" onclick="addFeeBaseline()">Save Baseline</button>
-        <div class="chip-label" style="margin-top:18px">Your service fee references</div>
-        <div id="feeLibraryList"></div>
-        <button type="button" class="sec-action" style="width:100%;margin-top:12px" onclick="closeFeeLibrary()">Close</button>
       </div>
-    </div>
+      <div class="fee-library-list-heading"><strong>Service benchmarks</strong><span class="auto-hint">Alphabetical order</span></div>
+      <div class="fee-library-columns"><span>Service / fee</span><span>Checklist</span><span>Tasks handled</span></div>
+      <div id="feeLibraryList"></div>
+    </section>
 
     <div class="sheet-backdrop" id="personalSheetBackdrop" onclick="closePersonalSheetOnBg(event)">
       <div class="sheet personal-sheet">
@@ -3290,18 +3316,19 @@
     }
 
     function openFeeLibrary() {
-      document.getElementById('feeLibraryBackdrop').classList.add('open');
+      document.getElementById('feeLibraryPage').classList.add('open');
       document.getElementById('feeBaselineDate').value=todayISO();
       renderFeeLibrary();
     }
-    function closeFeeLibrary() { document.getElementById('feeLibraryBackdrop').classList.remove('open'); }
+    function closeFeeLibrary() { document.getElementById('feeLibraryPage').classList.remove('open'); }
     function addFeeBaseline() {
       const name=document.getElementById('feeServiceName').value.trim();
       const amount=Number(document.getElementById('feeBaselineAmount').value);
       if(!name || !Number.isFinite(amount) || amount<0) { alert('Enter a service name and a valid baseline fee.'); return; }
-      const entry={id:Date.now(),name,scope:document.getElementById('feeServiceScope').value.trim(),baselineFee:amount,currency:'ZMW',baselineDate:document.getElementById('feeBaselineDate').value||todayISO(),quotes:[],createdAt:new Date().toISOString()};
+      const checklist=document.getElementById('feeServiceChecklist').value.split('\n').map(v=>v.trim()).filter(Boolean).map((text,index)=>({id:Date.now()+index,text}));
+      const entry={id:Date.now(),name,scope:document.getElementById('feeServiceScope').value.trim(),baselineFee:amount,currency:'ZMW',baselineDate:document.getElementById('feeBaselineDate').value||todayISO(),checklist,quotes:[],createdAt:new Date().toISOString()};
       personalLegalFees.unshift(entry); savePersonalStore('am2pm_personal_legal_fees',personalLegalFees);
-      ['feeServiceName','feeServiceScope','feeBaselineAmount'].forEach(id=>document.getElementById(id).value='');
+      ['feeServiceName','feeServiceScope','feeServiceChecklist','feeBaselineAmount'].forEach(id=>document.getElementById(id).value='');
       renderFeeLibrary();
     }
     function addFeeQuote(id) {
@@ -3313,10 +3340,42 @@
       entry.currentReference=amount; savePersonalStore('am2pm_personal_legal_fees',personalLegalFees); renderFeeLibrary();
     }
     function deleteFeeBaseline(id) { if(!confirm('Delete this service and its pricing history?'))return; personalLegalFees=personalLegalFees.filter(x=>x.id!==id); savePersonalStore('am2pm_personal_legal_fees',personalLegalFees); renderFeeLibrary(); }
+    function saveFeeLibrary() { savePersonalStore('am2pm_personal_legal_fees',personalLegalFees); }
+    function addChecklistStep(id) {
+      const entry=personalLegalFees.find(x=>x.id===id); if(!entry)return;
+      const text=prompt('Enter the new checklist step:',''); if(!text || !text.trim())return;
+      entry.checklist=Array.isArray(entry.checklist)?entry.checklist:[];
+      entry.checklist.push({id:Date.now(),text:text.trim()}); saveFeeLibrary(); renderFeeLibrary();
+    }
+    function editChecklistStep(id,stepId) {
+      const entry=personalLegalFees.find(x=>x.id===id); if(!entry)return;
+      const step=(entry.checklist||[]).find(x=>x.id===stepId); if(!step)return;
+      const text=prompt('Edit this checklist step:',step.text); if(text===null || !text.trim())return;
+      step.text=text.trim(); saveFeeLibrary(); renderFeeLibrary();
+    }
+    function deleteChecklistStep(id,stepId) {
+      const entry=personalLegalFees.find(x=>x.id===id); if(!entry)return;
+      if(!confirm('Remove this step from the master checklist?'))return;
+      entry.checklist=(entry.checklist||[]).filter(x=>x.id!==stepId); saveFeeLibrary(); renderFeeLibrary();
+    }
+    function moveChecklistStep(id,stepId,direction) {
+      const entry=personalLegalFees.find(x=>x.id===id); if(!entry)return;
+      const steps=entry.checklist||[], index=steps.findIndex(x=>x.id===stepId), target=index+direction;
+      if(index<0 || target<0 || target>=steps.length)return;
+      [steps[index],steps[target]]=[steps[target],steps[index]]; entry.checklist=steps; saveFeeLibrary(); renderFeeLibrary();
+    }
     function renderFeeLibrary() {
       const el=document.getElementById('feeLibraryList'); if(!el)return;
-      if(!personalLegalFees.length){el.innerHTML='<div class="auto-hint">No fee benchmarks yet. Your first recorded instruction can establish the baseline.</div>';return;}
-      el.innerHTML=personalLegalFees.map(x=>`<div class="personal-card" style="margin:9px 0;padding:12px;border:1px solid var(--border);border-radius:12px"><strong>${phEscape(x.name)}</strong><div class="auto-hint">Baseline: K${Number(x.baselineFee).toFixed(2)} · ${phEscape(x.baselineDate||'Date not set')}</div>${x.scope?`<p class="auto-hint">${phEscape(x.scope)}</p>`:''}<div class="auto-hint">Current reference: K${Number(x.currentReference??x.baselineFee).toFixed(2)} · ${Array.isArray(x.quotes)?x.quotes.length:0} subsequent records</div><div class="chip-row" style="margin-top:8px"><button class="choice-chip" onclick="addFeeQuote(${x.id})">Record similar instruction</button><button class="choice-chip" onclick="deleteFeeBaseline(${x.id})">Delete</button></div>${(x.quotes||[]).map(q=>`<div class="auto-hint">${phEscape(q.date)} · K${Number(q.amount).toFixed(2)}${q.reason?' · '+phEscape(q.reason):''}</div>`).join('')}</div>`).join('');
+      if(!personalLegalFees.length){el.innerHTML='<div class="auto-hint" style="padding:14px">No service benchmarks yet. Your first completed instruction for a service can establish its baseline.</div>';return;}
+      const sorted=[...personalLegalFees].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'}));
+      el.innerHTML=sorted.map(x=>{
+        const steps=Array.isArray(x.checklist)?x.checklist:[];
+        const later=Array.isArray(x.quotes)?x.quotes.length:0;
+        // The baseline represents the first handled instruction; each subsequent instruction is recorded in quotes.
+        const handled=(x.baselineInstructionCount===0?0:1)+later;
+        const current=Number(x.currentReference??x.baselineFee);
+        return `<article class="fee-library-entry"><div class="fee-library-entry-grid"><div><div class="fee-library-service">${phEscape(x.name)}</div><div class="fee-library-fee">Baseline: K${Number(x.baselineFee).toFixed(2)}<br>Current reference: K${current.toFixed(2)}</div></div><div class="fee-library-checklist">${steps.length?`${steps.length} checklist steps`:'No checklist steps yet'}<div style="margin-top:5px;color:var(--muted)">${steps.slice(0,3).map((v,i)=>`${i+1}. ${phEscape(v.text)}`).join('<br>')}${steps.length>3?`<br>+ ${steps.length-3} more`:''}</div></div><div class="fee-library-count">${handled}<span class="fee-library-count-label">handled</span></div></div>${x.scope?`<div class="auto-hint" style="margin-top:9px">${phEscape(x.scope)}</div>`:''}<details style="margin-top:10px"><summary class="choice-chip" style="display:inline-block;cursor:pointer">View / edit checklist (${steps.length})</summary><div style="margin-top:8px">${steps.length?steps.map((step,index)=>`<div class="step-row"><span>${index+1}. ${phEscape(step.text)}</span><button class="choice-chip" onclick="moveChecklistStep(${x.id},${step.id},-1)" aria-label="Move step up">↑</button><button class="choice-chip" onclick="moveChecklistStep(${x.id},${step.id},1)" aria-label="Move step down">↓</button><button class="choice-chip" onclick="editChecklistStep(${x.id},${step.id})">Edit</button><button class="choice-chip" onclick="deleteChecklistStep(${x.id},${step.id})">×</button></div>`).join(''):'<div class="auto-hint">No checklist steps yet.</div>'}<button class="choice-chip" style="margin-top:8px" onclick="addChecklistStep(${x.id})">+ Add step</button></div></details><div class="chip-row" style="margin-top:11px"><button class="choice-chip" onclick="addFeeQuote(${x.id})">Record handled instruction / fee</button><button class="choice-chip" onclick="deleteFeeBaseline(${x.id})">Delete service</button></div><div class="auto-hint" style="margin-top:7px">${phEscape(x.baselineDate||'Date not set')} · ${later} subsequent instruction record${later===1?'':'s'}</div>${(x.quotes||[]).map(q=>`<div class="auto-hint">${phEscape(q.date)} · K${Number(q.amount).toFixed(2)}${q.reason?' · '+phEscape(q.reason):''}</div>`).join('')}</article>`;
+      }).join('');
     }
 
     function recordHistory(id, cat, shift, valueTier = 'firm', title = '', entryType = 'task', createdDate = '', amendments = [], district = '') {
