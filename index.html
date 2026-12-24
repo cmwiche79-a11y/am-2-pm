@@ -1532,7 +1532,7 @@
       </div>
     </div>
 
-    <div class="environment-switcher" role="group" aria-label="Switch Am2Pm environment">
+    <div class="environment-switcher" role="group" aria-label="Switch Am2Pm environment" style="display: flex;">
       <button type="button" class="environment-btn active-work" id="environmentWorkBtn" onclick="switchEnvironment('work')" aria-pressed="true"><span>WORK<span class="env-sub">Practice</span></span></button>
       <button type="button" class="environment-btn" id="environmentLifeBtn" onclick="switchEnvironment('life')" aria-pressed="false"><span>LIFE<span class="env-sub">Personal</span></span></button>
     </div>
@@ -2384,6 +2384,11 @@ Complete agreed filing / follow-up"></textarea>
       banner.classList.add('show');
     }
 
+    function updateEnvironmentSwitcherVisibility(viewName) {
+      const switcher = document.querySelector('.environment-switcher');
+      if (switcher) switcher.style.display = viewName === 'today' ? 'flex' : 'none';
+    }
+
     function switchEnvironment(environment) {
       activeEnvironment = environment === 'life' ? 'life' : 'work';
       localStorage.setItem('am2pm_active_environment', activeEnvironment);
@@ -2414,6 +2419,7 @@ Complete agreed filing / follow-up"></textarea>
         if (nav) nav.classList.add('active');
         if (lastWorkView === 'today') renderHome();
       }
+      updateEnvironmentSwitcherVisibility(activeEnvironment === 'life' ? 'today' : lastWorkView);
       renderMorningTransitionBanner();
     }
 
@@ -3147,6 +3153,7 @@ Complete agreed filing / follow-up"></textarea>
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(`view-${viewName}`).classList.add('active');
       document.getElementById(`nav-${viewName}`).classList.add('active');
+      updateEnvironmentSwitcherVisibility(viewName);
       if (viewName !== 'today') {
         document.getElementById('appRoot').classList.remove('personal-theme');
         document.getElementById('topModeBadge').textContent = 'Work';
@@ -4453,6 +4460,7 @@ Complete agreed filing / follow-up"></textarea>
     initData();
     renderAll();
     if (activeEnvironment === 'life') switchEnvironment('life');
+    else updateEnvironmentSwitcherVisibility(lastWorkView);
 
     setInterval(() => {
       renderMorningTransitionBanner();
