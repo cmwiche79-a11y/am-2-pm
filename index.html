@@ -1518,7 +1518,7 @@
 
     <div class="topbar">
       <div>
-        <div class="brand-sub" id="greetingDate">Good Morning / Thu 24 Dec</div>
+        <div class="brand-sub" id="greetingDate">Good Morning / Fri 25 Dec</div>
         <div class="brand-title">
           <div><span>Am</span>2<span>Pm</span></div>
           <span class="mode-pill-tag" id="topModeBadge">Work</span>
@@ -1555,7 +1555,7 @@
         <div class="hero-card">
           <div class="hero-top"><span id="heroWindowLabel">Work Focus (08:00 – 17:00)</span></div>
           <div class="hero-main-row">
-            <div class="hero-score" id="heroScore">0 / 0 Done</div>
+            <div class="hero-score" id="heroScore">0 / 0 Steps Done</div>
             <div class="hero-sub" id="heroSub">0% complete</div>
           </div>
           <div class="hero-bar-bg"><div class="hero-bar-fill" id="heroBar" style="width: 0%;"></div></div>
@@ -1840,7 +1840,7 @@
           <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
           <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
           <div class="big-stat-sub" id="amPmRatioText">0 AM Shift / 0 PM Shift</div>
-          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
+          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
         </div>
         <div class="sec-head"><span class="sec-title">Time Allocation (Value Tiers)</span></div>
         <div class="white-card" id="valueBreakdown"><div class="breakdown-row"><div><div class="breakdown-name">Firm Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">undefined item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div></div>
@@ -4201,11 +4201,24 @@ Complete agreed filing / follow-up"></textarea>
       syncHomeFilterUI();
       renderMorningTransitionBanner();
       const sched = getActiveSchedule();
-      const total = tasks.length;
-      const done = tasks.filter(t => t.done).length;
+      // Count each individual hurdle as one unit. Tasks without hurdles count
+      // as one action so they remain represented in the overall progress.
+      const progressUnits = tasks.reduce((totals, task) => {
+        const hurdles = Array.isArray(task.stages) ? task.stages : [];
+        if (hurdles.length > 0) {
+          totals.total += hurdles.length;
+          totals.done += hurdles.filter(hurdle => hurdle.done).length;
+        } else {
+          totals.total += 1;
+          totals.done += task.done ? 1 : 0;
+        }
+        return totals;
+      }, { done: 0, total: 0 });
+      const total = progressUnits.total;
+      const done = progressUnits.done;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
       document.getElementById('heroWindowLabel').textContent = `Work Focus (${sched.start} – ${sched.end})`;
-      document.getElementById('heroScore').textContent = `${done} / ${total} Done`;
+      document.getElementById('heroScore').textContent = `${done} / ${total} Steps Done`;
       document.getElementById('heroSub').textContent = `${pct}% complete`;
       document.getElementById('heroBar').style.width = `${pct}%`;
 
