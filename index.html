@@ -1611,6 +1611,16 @@
           </div>
         </div>
         <div id="homeTaskList" class="task-list"><div class="empty-box">Your work queue is clear. Tap <strong>+ Add</strong> above.</div></div>
+        <div class="personal-hub" id="workRegisterHub" style="margin-top:18px;">
+          <div class="sec-head"><span class="sec-title">Career &amp; Professional Register</span></div>
+          <div id="workRegisterPanel"><div class="ph-card"><div class="ph-row"><h3>Career applications</h3><span class="ph-muted">4 records</span></div>
+        <div class="ph-help-item"><div class="ph-row"><b>KCM — Graduate Trainee — Legal &amp; Corporate Affairs</b><span class="ph-muted">In progress</span></div><div class="ph-muted">Date conflict in source: 2 April versus August 2026; left unconfirmed.</div><p>Specialised cover letter referenced the Minerals Regulation Commission Act No. 14 of 2024. Submission not independently verified.</p></div><div class="ph-help-item"><div class="ph-row"><b>LJ Michael’s — Legal Assistant</b><span class="ph-muted">In progress</span></div><div class="ph-muted">Date not supplied.</div><p>Source does not establish whether the application was submitted or remained a draft.</p></div><div class="ph-help-item"><div class="ph-row"><b>CEC — Graduate Development Trainee</b><span class="ph-muted">Received / under review</span></div><div class="ph-muted">Reference: VAC-2026-0043</div><div class="ph-muted">Application date not supplied.</div><p>Recruitment confirmation email screenshot was reported in the Tracker chat.</p></div><div class="ph-help-item"><div class="ph-row"><b>ZCCM Investments Holdings PLC — Temporal Archives Digitization Assistant</b><span class="ph-muted">Unsuccessful — archived</span></div><div class="ph-muted">Applied: 2026-08-11</div><p>Rejection email screenshot reported; archived as closed.</p></div>
+        <details><summary class="ph-secondary">Add application</summary><div class="ph-form"><input id="appOrg" placeholder="Organisation"><input id="appRole" placeholder="Role"><input id="appRef" placeholder="Reference (optional)"><input id="appDate" type="date"><select id="appStatus"><option>Draft</option><option>Submitted</option><option>Received / under review</option><option>Interview</option><option>Offer</option><option>Unsuccessful — archived</option><option>Withdrawn</option></select><textarea id="appNotes" placeholder="Notes / next action"></textarea><button class="ph-primary" onclick="addCareerApplication()">Save application</button></div></details></div>
+        <div class="ph-card"><div class="ph-row"><h3>Professional events</h3><span class="ph-muted">2 records</span></div><div class="ph-help-item"><b>COMESA Youth Career Talk</b><div class="ph-muted">Attended · Date not supplied</div></div><div class="ph-help-item"><b>GM Legal Practitioners Seminar — Bridging the Gap</b><div class="ph-muted">Attended · 2026-07-31</div></div></div>
+        <div class="ph-card"><div class="ph-row"><h3>Firm operations</h3><span class="ph-muted">3 projects</span></div><div class="ph-help-item"><b>Reception Log Book</b><div class="ph-muted">Completed / launched</div><p>Firm operational improvement.</p></div><div class="ph-help-item"><b>Employees Case Management &amp; Progress Diary</b><div class="ph-muted">Completed / launched</div><p>Firm operational improvement.</p></div><div class="ph-help-item"><b>Suggestion Box</b><div class="ph-muted">Form completed; deployment pending</div><p>Physical or digital suggestion box remains to be put in place.</p></div></div>
+        <div class="ph-card"><div class="ph-row"><h3>Professional project &amp; receivable</h3><span class="ph-muted">LEXIR</span></div><div class="ph-help-item"><b>LEXIR Company Profile Design</b><div class="ph-muted">Counterparty: Leon Mwape · Delivered — payment / benefits pending</div><div class="ph-muted">Amount: Not established · Received: Not established · Due: Not established</div><div class="ph-muted">Cash / non-cash benefits: Unknown</div><p>Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.</p></div>
+        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value=""><input id="lexCurrency" placeholder="Currency" value=""><input id="lexReceived" placeholder="Amount / benefits received" value=""><input id="lexDue" type="date" value=""><select id="lexKind"><option selected="">Unknown</option><option>Cash</option><option>Non-cash</option><option>Both</option></select><textarea id="lexNotes" placeholder="Notes">Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div></div>
+        </div>
       </div>
 
       <div id="todayPersonalSection" style="display:none;">
@@ -1688,6 +1698,7 @@
             <button type="button" class="personal-hub-tab" data-personal-tab="projects" onclick="setPersonalHubTab('projects')">Personal Projects</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="professional" onclick="setPersonalHubTab('professional')">Professional</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="investments" onclick="setPersonalHubTab('investments')">Investments</button>
+            <button type="button" class="personal-hub-tab" data-personal-tab="life-register" onclick="setPersonalHubTab('life-register')">Vehicle &amp; Learning</button>
           </div>
           <div id="personalHelpPanel" class="ph-card" style="display:none"></div>
           <div id="personalHubPanel">
@@ -2240,6 +2251,39 @@ Complete agreed filing / follow-up"></textarea>
       localStorage.setItem('am2pm_investments',JSON.stringify(investmentData));
     }
     let personalLegalFees = loadPersonalStore('am2pm_personal_legal_fees');
+    // Tracker migration: seed once, preserve uncertainty and never overwrite existing user data.
+    function loadSeededStore(key, seed) {
+      const raw = localStorage.getItem(key);
+      if (raw !== null) return loadPersonalStore(key);
+      localStorage.setItem(key, JSON.stringify(seed));
+      return seed;
+    }
+    let careerApplications = loadSeededStore('am2pm_applications', [
+      {id:'app-kcm',organisation:'KCM',role:'Graduate Trainee — Legal & Corporate Affairs',reference:'',appliedDate:'',status:'In progress',dateNote:'Date conflict in source: 2 April versus August 2026; left unconfirmed.',notes:'Specialised cover letter referenced the Minerals Regulation Commission Act No. 14 of 2024. Submission not independently verified.'},
+      {id:'app-ljm',organisation:"LJ Michael’s",role:'Legal Assistant',reference:'',appliedDate:'',status:'In progress',dateNote:'Date not supplied.',notes:'Source does not establish whether the application was submitted or remained a draft.'},
+      {id:'app-cec',organisation:'CEC',role:'Graduate Development Trainee',reference:'VAC-2026-0043',appliedDate:'',status:'Received / under review',dateNote:'Application date not supplied.',notes:'Recruitment confirmation email screenshot was reported in the Tracker chat.'},
+      {id:'app-zccm',organisation:'ZCCM Investments Holdings PLC',role:'Temporal Archives Digitization Assistant',reference:'',appliedDate:'2026-08-11',status:'Unsuccessful — archived',dateNote:'',notes:'Rejection email screenshot reported; archived as closed.'}
+    ]);
+    let professionalReceivables = loadSeededStore('am2pm_receivables', [
+      {id:'recv-lexir',project:'LEXIR Company Profile Design',counterparty:'Leon Mwape',amount:'',currency:'',received:'',dueDate:'',status:'Delivered — payment / benefits pending',cashOrNonCash:'Unknown',notes:'Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.'}
+    ]);
+    let workActivities = loadSeededStore('am2pm_work_activities', [
+      {id:'work-comesa',type:'Professional event',title:'COMESA Youth Career Talk',date:'',status:'Attended',notes:'Date not supplied.'},
+      {id:'work-gm',type:'Professional event',title:'GM Legal Practitioners Seminar — Bridging the Gap',date:'2026-07-31',status:'Attended',notes:''}
+    ]);
+    let firmProjects = loadSeededStore('am2pm_firm_projects', [
+      {id:'firm-reception',title:'Reception Log Book',status:'Completed / launched',notes:'Firm operational improvement.'},
+      {id:'firm-diary',title:'Employees Case Management & Progress Diary',status:'Completed / launched',notes:'Firm operational improvement.'},
+      {id:'firm-suggestion',title:'Suggestion Box',status:'Form completed; deployment pending',notes:'Physical or digital suggestion box remains to be put in place.'}
+    ]);
+    let vehicleRecords = loadSeededStore('am2pm_vehicle_maintenance', [
+      {id:'vehicle-knock',asset:'Vehicle',issue:'Engine knock',reportedDate:'',status:'Unresolved',mileage:'',diagnosis:'',quote:'',cost:'',notes:'Conflicting duration in Tracker source: “two weeks” versus “two months since August 2026”. Onset date and mileage left unconfirmed.'}
+    ]);
+    let lifeActivities = loadSeededStore('am2pm_life_activities', [
+      {id:'act-winter',type:'Social event',title:'Winter Spin Fest 2026 | DK’s Spin Bash',date:'2026-07-04',status:'Attended',notes:''},
+      {id:'act-oldschool',type:'Social event',title:'Old School v New School Spin Show',date:'',status:'Attended',notes:'Date not supplied.'},
+      {id:'act-cisco',type:'Course',title:'Cisco Introduction to Cybersecurity',date:'',status:'Completed',notes:'Completion date not supplied.'},
+    ]);
 
     let routineSteps = JSON.parse(localStorage.getItem('am2pm_routine_steps'));
     if (!Array.isArray(routineSteps) || routineSteps.length === 0) {
@@ -2652,7 +2696,7 @@ Complete agreed filing / follow-up"></textarea>
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     }
     function setPersonalHubTab(tab) {
-      personalHubTab = ['tracking','journal','projects','professional','investments'].includes(tab) ? tab : 'tracking';
+      personalHubTab = ['tracking','journal','projects','professional','investments','life-register'].includes(tab) ? tab : 'tracking';
       document.querySelectorAll('.personal-hub-tab').forEach(btn =>
         btn.classList.toggle('active', btn.dataset.personalTab === personalHubTab));
       renderPersonalHub();
@@ -2697,8 +2741,31 @@ Complete agreed filing / follow-up"></textarea>
       if (personalHubTab === 'tracking') renderPersonalTracking(panel);
       else if (personalHubTab === 'journal') renderPersonalJournal(panel);
       else if (personalHubTab === 'investments') renderInvestments(panel);
+      else if (personalHubTab === 'life-register') renderLifeRegister(panel);
       else renderPersonalProjects(panel, personalHubTab === 'professional');
     }
+
+    function saveRegister(key, value){ savePersonalStore(key, value); }
+    function renderWorkRegister(){
+      const panel=document.getElementById('workRegisterPanel'); if(!panel) return;
+      panel.innerHTML=`<div class="ph-card"><div class="ph-row"><h3>Career applications</h3><span class="ph-muted">${careerApplications.length} records</span></div>
+        ${careerApplications.map(a=>`<div class="ph-help-item"><div class="ph-row"><b>${phEscape(a.organisation)} — ${phEscape(a.role)}</b><span class="ph-muted">${phEscape(a.status)}</span></div>${a.reference?`<div class="ph-muted">Reference: ${phEscape(a.reference)}</div>`:''}${a.appliedDate?`<div class="ph-muted">Applied: ${phEscape(a.appliedDate)}</div>`:''}${a.dateNote?`<div class="ph-muted">${phEscape(a.dateNote)}</div>`:''}<p>${phEscape(a.notes||'')}</p></div>`).join('')}
+        <details><summary class="ph-secondary">Add application</summary><div class="ph-form"><input id="appOrg" placeholder="Organisation"><input id="appRole" placeholder="Role"><input id="appRef" placeholder="Reference (optional)"><input id="appDate" type="date"><select id="appStatus"><option>Draft</option><option>Submitted</option><option>Received / under review</option><option>Interview</option><option>Offer</option><option>Unsuccessful — archived</option><option>Withdrawn</option></select><textarea id="appNotes" placeholder="Notes / next action"></textarea><button class="ph-primary" onclick="addCareerApplication()">Save application</button></div></details></div>
+        <div class="ph-card"><div class="ph-row"><h3>Professional events</h3><span class="ph-muted">${workActivities.length} records</span></div>${workActivities.map(a=>`<div class="ph-help-item"><b>${phEscape(a.title)}</b><div class="ph-muted">${phEscape(a.status)} · ${a.date?phEscape(a.date):'Date not supplied'}</div></div>`).join('')}</div>
+        <div class="ph-card"><div class="ph-row"><h3>Firm operations</h3><span class="ph-muted">${firmProjects.length} projects</span></div>${firmProjects.map(x=>`<div class="ph-help-item"><b>${phEscape(x.title)}</b><div class="ph-muted">${phEscape(x.status)}</div><p>${phEscape(x.notes||'')}</p></div>`).join('')}</div>
+        <div class="ph-card"><div class="ph-row"><h3>Professional project &amp; receivable</h3><span class="ph-muted">LEXIR</span></div>${professionalReceivables.map(r=>`<div class="ph-help-item"><b>${phEscape(r.project)}</b><div class="ph-muted">Counterparty: ${phEscape(r.counterparty)} · ${phEscape(r.status)}</div><div class="ph-muted">Amount: ${r.amount?phEscape(r.amount)+' '+phEscape(r.currency||''):'Not established'} · Received: ${r.received?phEscape(r.received):'Not established'} · Due: ${r.dueDate?phEscape(r.dueDate):'Not established'}</div><div class="ph-muted">Cash / non-cash benefits: ${phEscape(r.cashOrNonCash)}</div><p>${phEscape(r.notes)}</p></div>`).join('')}
+        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value="${phEscape(professionalReceivables[0]?.amount||'')}"><input id="lexCurrency" placeholder="Currency" value="${phEscape(professionalReceivables[0]?.currency||'')}"><input id="lexReceived" placeholder="Amount / benefits received" value="${phEscape(professionalReceivables[0]?.received||'')}"><input id="lexDue" type="date" value="${phEscape(professionalReceivables[0]?.dueDate||'')}"><select id="lexKind"><option ${professionalReceivables[0]?.cashOrNonCash==='Unknown'?'selected':''}>Unknown</option><option ${professionalReceivables[0]?.cashOrNonCash==='Cash'?'selected':''}>Cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Non-cash'?'selected':''}>Non-cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Both'?'selected':''}>Both</option></select><textarea id="lexNotes" placeholder="Notes">${phEscape(professionalReceivables[0]?.notes||'')}</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div>`;
+    }
+    function addCareerApplication(){const org=document.getElementById('appOrg').value.trim(),role=document.getElementById('appRole').value.trim();if(!org||!role){alert('Enter the organisation and role.');return;}careerApplications.push({id:'app-'+Date.now(),organisation:org,role,reference:document.getElementById('appRef').value,appliedDate:document.getElementById('appDate').value,status:document.getElementById('appStatus').value,dateNote:'',notes:document.getElementById('appNotes').value});saveRegister('am2pm_applications',careerApplications);renderWorkRegister();}
+    function updateLexirReceivable(){const r=professionalReceivables[0];if(!r)return;r.amount=document.getElementById('lexAmount').value;r.currency=document.getElementById('lexCurrency').value;r.received=document.getElementById('lexReceived').value;r.dueDate=document.getElementById('lexDue').value;r.cashOrNonCash=document.getElementById('lexKind').value;r.notes=document.getElementById('lexNotes').value;saveRegister('am2pm_receivables',professionalReceivables);renderWorkRegister();}
+    function renderLifeRegister(panel){
+      panel.innerHTML=`<div class="ph-card"><div class="ph-row"><h3>Vehicle maintenance</h3><span class="ph-muted">${vehicleRecords.length} records</span></div>${vehicleRecords.map(v=>`<div class="ph-help-item"><div class="ph-row"><b>${phEscape(v.asset)} — ${phEscape(v.issue)}</b><span class="ph-muted">${phEscape(v.status)}</span></div><div class="ph-muted">Reported: ${v.reportedDate?phEscape(v.reportedDate):'Not established'} · Mileage: ${v.mileage?phEscape(v.mileage):'Not recorded'}</div><p>${phEscape(v.notes||'')}</p><div class="ph-muted">Diagnosis: ${phEscape(v.diagnosis||'Not recorded')} · Quote: ${phEscape(v.quote||'Not recorded')} · Cost: ${phEscape(v.cost||'Not recorded')}</div></div>`).join('')}
+        <details><summary class="ph-secondary">Add maintenance record</summary><div class="ph-form"><input id="vehAsset" placeholder="Vehicle / asset"><input id="vehIssue" placeholder="Issue / service"><input id="vehDate" type="date"><input id="vehMileage" placeholder="Mileage (optional)"><select id="vehStatus"><option>Unresolved</option><option>Diagnosing</option><option>Quoted</option><option>In progress</option><option>Resolved</option></select><textarea id="vehNotes" placeholder="Symptoms, diagnosis, mechanic, costs"></textarea><button class="ph-primary" onclick="addVehicleRecord()">Save record</button></div></details></div>
+        <div class="ph-card"><div class="ph-row"><h3>Learning &amp; activities</h3><span class="ph-muted">${lifeActivities.length} records</span></div>${lifeActivities.map(a=>`<div class="ph-help-item"><div class="ph-row"><b>${phEscape(a.title)}</b><span class="ph-muted">${phEscape(a.status)}</span></div><div class="ph-muted">${phEscape(a.type)} · ${a.date?phEscape(a.date):'Date not supplied'}</div>${a.notes?`<p>${phEscape(a.notes)}</p>`:''}</div>`).join('')}
+        <details><summary class="ph-secondary">Add learning or activity</summary><div class="ph-form"><select id="actType"><option>Course</option><option>Professional event</option><option>Social event</option><option>Other activity</option></select><input id="actTitle" placeholder="Title"><input id="actDate" type="date"><select id="actStatus"><option>Planned</option><option>Attended</option><option>In progress</option><option>Completed</option><option>Cancelled</option></select><textarea id="actNotes" placeholder="Notes"></textarea><button class="ph-primary" onclick="addLifeActivity()">Save activity</button></div></details></div>`;
+    }
+    function addVehicleRecord(){const asset=document.getElementById('vehAsset').value.trim(),issue=document.getElementById('vehIssue').value.trim();if(!asset||!issue){alert('Enter the vehicle / asset and issue.');return;}vehicleRecords.push({id:'veh-'+Date.now(),asset,issue,reportedDate:document.getElementById('vehDate').value,status:document.getElementById('vehStatus').value,mileage:document.getElementById('vehMileage').value,diagnosis:'',quote:'',cost:'',notes:document.getElementById('vehNotes').value});saveRegister('am2pm_vehicle_maintenance',vehicleRecords);renderPersonalHub();}
+    function addLifeActivity(){const title=document.getElementById('actTitle').value.trim();if(!title){alert('Enter an activity title.');return;}lifeActivities.push({id:'act-'+Date.now(),type:document.getElementById('actType').value,title,date:document.getElementById('actDate').value,status:document.getElementById('actStatus').value,notes:document.getElementById('actNotes').value});saveRegister('am2pm_life_activities',lifeActivities);renderPersonalHub();}
 
     function saveInvestments(){localStorage.setItem('am2pm_investments',JSON.stringify(investmentData));}
     function moneyZ(v){return 'K'+(Number(v)||0).toFixed(2);}
@@ -4242,6 +4309,7 @@ Complete agreed filing / follow-up"></textarea>
     }
 
     function renderHome() {
+      renderWorkRegister();
       syncHomeFilterUI();
       renderMorningTransitionBanner();
       const sched = getActiveSchedule();
