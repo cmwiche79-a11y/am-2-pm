@@ -1466,7 +1466,7 @@
 
     /* Personal Life workspace additions */
     .personal-hub { margin-top: 18px; }
-    .personal-hub-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding:4px; background:#fff; border:1px solid var(--emerald-border); border-radius:13px; margin-bottom:12px; }
+    .personal-hub-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; padding:4px; background:#fff; border:1px solid var(--emerald-border); border-radius:13px; margin-bottom:12px; }
     .personal-hub-tab { border:0; border-radius:9px; padding:9px 3px; background:transparent; color:var(--muted); font-size:.66rem; font-weight:800; cursor:pointer; }
     .personal-hub-tab.active { background:var(--emerald); color:#fff; }
     .ph-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px; margin-bottom:10px; box-shadow:var(--shadow); }
@@ -1687,6 +1687,7 @@
             <button type="button" class="personal-hub-tab" data-personal-tab="journal" onclick="setPersonalHubTab('journal')">Journal</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="projects" onclick="setPersonalHubTab('projects')">Personal Projects</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="professional" onclick="setPersonalHubTab('professional')">Professional</button>
+            <button type="button" class="personal-hub-tab" data-personal-tab="investments" onclick="setPersonalHubTab('investments')">Investments</button>
           </div>
           <div id="personalHelpPanel" class="ph-card" style="display:none"></div>
           <div id="personalHubPanel">
@@ -2222,6 +2223,22 @@ Complete agreed filing / follow-up"></textarea>
     let personalProjects = loadPersonalStore('am2pm_personal_projects');
     let professionalProjects = loadPersonalStore('am2pm_professional_projects');
     let personalHubTab = 'tracking';
+    let investmentData = loadPersonalStore('am2pm_investments');
+    if (!investmentData.initialized) {
+      investmentData = {initialized:true, brokers:[{id:'sbz',name:'Stockbrokers Zambia Limited',accountRefs:['484552LJ','0000000484552'],reconciliation:'Unresolved'}], contributions:[
+        {id:'legacy-1',date:'2026-08-20',dateExact:false,amount:25,method:'Airtel Money',reference:'484552LJ',tid:'',status:'unverified',notes:'Exact deposit date unknown; earlier note referenced K20 later updated to K25.'},
+        {id:'legacy-2',date:'',dateExact:false,amount:25,method:'Airtel Money',reference:'484552LJ',tid:'',status:'unverified',notes:'Date unknown within 20–25 August 2026.'},
+        {id:'legacy-3',date:'',dateExact:false,amount:25,method:'Airtel Money',reference:'484552LJ',tid:'',status:'unverified',notes:'Date unknown within 20–25 August 2026.'},
+        {id:'legacy-4',date:'',dateExact:false,amount:25,method:'Airtel Money',reference:'484552LJ',tid:'',status:'unverified',notes:'Date unknown within 20–25 August 2026.'},
+        {id:'legacy-5',date:'2026-08-25',dateExact:true,amount:25,method:'Airtel Money',reference:'484552LJ',tid:'MP260825.1118.C75603',status:'unverified',notes:'Recorded in Gemini chat; external receipt not yet checked.'}
+      ],orders:[{id:'legacy-cec-1',date:'2026-08-28',ticker:'CEC',side:'Buy',quantity:1,price:15.49,status:'rejected',orderType:'GTD',expiry:'2026-09-02',notes:'App attempt blocked by reported K250 minimum order value.'}],holdings:[],events:[],issues:[
+        {title:'Account identifier discrepancy',detail:'484552LJ versus 0000000484552; confirm whether they identify the same account.',status:'open'},
+        {title:'Minimum order threshold discrepancy',detail:'K250 app error versus K500 in retrieved chat notes; verify directly with SBZ.',status:'open'},
+        {title:'Contribution reconciliation',detail:'K125 recorded across five K25 deposits; confirm against Airtel Money and SBZ statements.',status:'open'},
+        {title:'Historical cash balance',detail:'K125 versus earlier K25 assertion; do not treat K125 as confirmed available cash.',status:'open'}
+      ]};
+      localStorage.setItem('am2pm_investments',JSON.stringify(investmentData));
+    }
     let personalLegalFees = loadPersonalStore('am2pm_personal_legal_fees');
 
     let routineSteps = JSON.parse(localStorage.getItem('am2pm_routine_steps'));
@@ -2635,7 +2652,7 @@ Complete agreed filing / follow-up"></textarea>
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     }
     function setPersonalHubTab(tab) {
-      personalHubTab = ['tracking','journal','projects','professional'].includes(tab) ? tab : 'tracking';
+      personalHubTab = ['tracking','journal','projects','professional','investments'].includes(tab) ? tab : 'tracking';
       document.querySelectorAll('.personal-hub-tab').forEach(btn =>
         btn.classList.toggle('active', btn.dataset.personalTab === personalHubTab));
       renderPersonalHub();
@@ -2679,8 +2696,28 @@ Complete agreed filing / follow-up"></textarea>
       if (!panel) return;
       if (personalHubTab === 'tracking') renderPersonalTracking(panel);
       else if (personalHubTab === 'journal') renderPersonalJournal(panel);
+      else if (personalHubTab === 'investments') renderInvestments(panel);
       else renderPersonalProjects(panel, personalHubTab === 'professional');
     }
+
+    function saveInvestments(){localStorage.setItem('am2pm_investments',JSON.stringify(investmentData));}
+    function moneyZ(v){return 'K'+(Number(v)||0).toFixed(2);}
+    function renderInvestments(panel){
+      const total=investmentData.contributions.reduce((a,x)=>a+(Number(x.amount)||0),0);
+      const verified=investmentData.contributions.filter(x=>x.status==='verified').reduce((a,x)=>a+(Number(x.amount)||0),0);
+      panel.innerHTML=`<div class="ph-card"><div class="ph-row"><h3>Investment overview</h3><span class="ph-muted">Stockbrokers Zambia</span></div>
+        <div style="font-size:1.55rem;font-weight:850;color:var(--emerald-dark);margin:8px 0">${moneyZ(total)}</div><div class="ph-muted">Recorded contributions · ${investmentData.contributions.length} deposits</div>
+        <div class="ph-row" style="margin-top:12px"><div><b>${moneyZ(verified)}</b><div class="ph-muted">Verified contributions</div></div><div><b>${moneyZ(total-verified)}</b><div class="ph-muted">Not yet verified</div></div><div><b>${investmentData.holdings.length}</b><div class="ph-muted">Holding records</div></div></div>
+        <p class="ph-muted" style="margin-top:10px">Recorded contributions are not the same as broker cash balance or invested value. No available balance is assumed.</p></div>
+        <div class="ph-card"><h3>Record a contribution</h3><div class="ph-form"><input id="invDate" type="date"><input id="invAmount" type="number" min="0.01" step="0.01" placeholder="Amount (ZMW)"><select id="invMethod"><option>Airtel Money</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select><input id="invRef" placeholder="Account/reference"><input id="invTid" placeholder="Transaction ID (optional)"><select id="invStatus"><option value="unverified">Unverified</option><option value="verified">Verified</option><option value="pending">Pending</option><option value="failed">Failed</option></select><textarea id="invNotes" placeholder="Notes / evidence details"></textarea><button class="ph-primary" onclick="addInvestmentContribution()">Save contribution</button></div></div>
+        <div class="ph-card"><h3>Contribution ledger</h3>${investmentData.contributions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="ph-help-item"><div class="ph-row"><b>${moneyZ(x.amount)}</b><span class="ph-muted">${x.date?phEscape(x.date):'Date unknown'}</span></div><div class="ph-muted">${phEscape(x.method||'—')} · ${phEscape(x.status)}${x.dateExact===false?' · approximate date':''}</div><div class="ph-muted">Ref: ${phEscape(x.reference||'—')} · TID: ${phEscape(x.tid||'—')}</div>${x.notes?`<div class="ph-muted">${phEscape(x.notes)}</div>`:''}<div class="ph-actions"><button class="ph-secondary" onclick="verifyInvestmentContribution('${x.id}')">Mark verified</button><button class="ph-secondary" onclick="deleteInvestmentContribution('${x.id}')">Delete</button></div></div>`).join('')}</div>
+        <div class="ph-card"><h3>Orders & attempted trades</h3>${investmentData.orders.map(o=>`<div class="ph-help-item"><b>${phEscape(o.side)} ${Number(o.quantity)||''} ${phEscape(o.ticker)}</b><div class="ph-muted">${phEscape(o.status)} · ${o.price?moneyZ(o.price)+' per share':''} · ${phEscape(o.notes||'')}</div></div>`).join('')||'<p class="ph-muted">No order records.</p>'}<p class="ph-muted">The CEC order attempt is preserved as rejected, not as a purchase.</p></div>
+        <div class="ph-card"><h3>Unresolved reconciliation items</h3>${investmentData.issues.map(i=>`<div class="ph-help-item"><b>${phEscape(i.title)}</b><p>${phEscape(i.detail)}</p><span class="ph-muted">${phEscape(i.status)}</span></div>`).join('')}</div>`;
+    }
+    function addInvestmentContribution(){const amount=Number(document.getElementById('invAmount').value);if(!(amount>0)){alert('Enter a valid contribution amount.');return;}investmentData.contributions.push({id:'inv-'+Date.now(),date:document.getElementById('invDate').value,dateExact:true,amount,method:document.getElementById('invMethod').value,reference:document.getElementById('invRef').value,tid:document.getElementById('invTid').value,status:document.getElementById('invStatus').value,notes:document.getElementById('invNotes').value});saveInvestments();renderPersonalHub();}
+    function verifyInvestmentContribution(id){const x=investmentData.contributions.find(v=>v.id===id);if(x){x.status='verified';saveInvestments();renderPersonalHub();}}
+    function deleteInvestmentContribution(id){if(!confirm('Delete this contribution record?'))return;investmentData.contributions=investmentData.contributions.filter(v=>v.id!==id);saveInvestments();renderPersonalHub();}
+
     function renderPersonalTracking(panel) {
       panel.innerHTML = `
         <div class="ph-card">
