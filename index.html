@@ -6,14 +6,14 @@
     :root {
       --bg: #f4f7fc;
       --white: #ffffff;
-      --royal: #1d4ed8;
-      --royal-dark: #1e3a8a;
-      --royal-soft: #eff6ff;
-      --royal-border: #dbeafe;
-      --emerald: #059669;
-      --emerald-dark: #065f46;
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
+      --royal: #059669;
+      --royal-dark: #065f46;
+      --royal-soft: #ecfdf5;
+      --royal-border: #a7f3d0;
+      --emerald: #1d4ed8;
+      --emerald-dark: #1e3a8a;
+      --emerald-soft: #eff6ff;
+      --emerald-border: #dbeafe;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -54,7 +54,7 @@
     }
 
     .app.personal-theme {
-      background: #f2f9f6;
+      background: #f4f8ff;
     }
 
     .app.personal-theme .disb-shortcut-btn {
@@ -1518,7 +1518,7 @@
 
     <div class="topbar">
       <div>
-        <div class="brand-sub" id="greetingDate">Good Morning / Fri 25 Dec</div>
+        <div class="brand-sub" id="greetingDate">Good Morning / Tue 29 Dec</div>
         <div class="brand-title">
           <div><span>Am</span>2<span>Pm</span></div>
           <span class="mode-pill-tag" id="topModeBadge">Work</span>
@@ -1619,7 +1619,10 @@
         <div class="ph-card"><div class="ph-row"><h3>Professional events</h3><span class="ph-muted">2 records</span></div><div class="ph-help-item"><b>COMESA Youth Career Talk</b><div class="ph-muted">Attended · Date not supplied</div></div><div class="ph-help-item"><b>GM Legal Practitioners Seminar — Bridging the Gap</b><div class="ph-muted">Attended · 2026-07-31</div></div></div>
         <div class="ph-card"><div class="ph-row"><h3>Firm operations</h3><span class="ph-muted">3 projects</span></div><div class="ph-help-item"><b>Reception Log Book</b><div class="ph-muted">Completed / launched</div><p>Firm operational improvement.</p></div><div class="ph-help-item"><b>Employees Case Management &amp; Progress Diary</b><div class="ph-muted">Completed / launched</div><p>Firm operational improvement.</p></div><div class="ph-help-item"><b>Suggestion Box</b><div class="ph-muted">Form completed; deployment pending</div><p>Physical or digital suggestion box remains to be put in place.</p></div></div>
         <div class="ph-card"><div class="ph-row"><h3>Professional project &amp; receivable</h3><span class="ph-muted">LEXIR</span></div><div class="ph-help-item"><b>LEXIR Company Profile Design</b><div class="ph-muted">Counterparty: Leon Mwape · Delivered — payment / benefits pending</div><div class="ph-muted">Amount: Not established · Received: Not established · Due: Not established</div><div class="ph-muted">Cash / non-cash benefits: Unknown</div><p>Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.</p></div>
-        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value=""><input id="lexCurrency" placeholder="Currency" value=""><input id="lexReceived" placeholder="Amount / benefits received" value=""><input id="lexDue" type="date" value=""><select id="lexKind"><option selected="">Unknown</option><option>Cash</option><option>Non-cash</option><option>Both</option></select><textarea id="lexNotes" placeholder="Notes">Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div></div>
+        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value=""><input id="lexCurrency" placeholder="Currency" value=""><input id="lexReceived" placeholder="Amount / benefits received" value=""><input id="lexDue" type="date" value=""><select id="lexKind"><option selected="">Unknown</option><option>Cash</option><option>Non-cash</option><option>Both</option></select><textarea id="lexNotes" placeholder="Notes">Work reported delivered in 2026. No amount, currency, payment date or agreed non-cash benefit was established in the source. Linked to this single WORK project record.</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div>
+        <div class="ph-card"><div class="ph-row"><h3>Independent professional projects</h3><span class="ph-muted">0 projects</span></div>
+        <div class="ph-form"><input id="workProjectName" maxlength="100" placeholder="Project title"><textarea id="workProjectDesc" placeholder="Purpose, description or intended outcome"></textarea><input id="workProjectDate" type="date" aria-label="Target date (optional)"><button class="ph-primary" onclick="addWorkProfessionalProject()">Create professional project</button></div>
+        <div class="ph-muted">No independent professional projects recorded yet.</div></div></div>
         </div>
       </div>
 
@@ -1696,7 +1699,6 @@
             <button type="button" class="personal-hub-tab active" data-personal-tab="tracking" onclick="setPersonalHubTab('tracking')">Tracking</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="journal" onclick="setPersonalHubTab('journal')">Journal</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="projects" onclick="setPersonalHubTab('projects')">Personal Projects</button>
-            <button type="button" class="personal-hub-tab" data-personal-tab="professional" onclick="setPersonalHubTab('professional')">Professional</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="investments" onclick="setPersonalHubTab('investments')">Investments</button>
             <button type="button" class="personal-hub-tab" data-personal-tab="life-register" onclick="setPersonalHubTab('life-register')">Vehicle &amp; Learning</button>
           </div>
@@ -1852,7 +1854,7 @@
           <div class="big-stat-label" id="rangeLabel">Cleared This Week</div>
           <div class="big-stat-num" id="rangeTotalNum">0 Steps</div>
           <div class="big-stat-sub" id="amPmRatioText">0 AM Shift / 0 PM Shift</div>
-          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
+          <div class="bar-chart" id="weeklyBarChart"><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Mon</span></div><div class="bar-col"><div class="bar-pill today" style="height:10%;"></div><span class="bar-day">Tue</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Wed</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Thu</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Fri</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sat</span></div><div class="bar-col"><div class="bar-pill " style="height:10%;"></div><span class="bar-day">Sun</span></div></div>
         </div>
         <div class="sec-head"><span class="sec-title">Time Allocation (Value Tiers)</span></div>
         <div class="white-card" id="valueBreakdown"><div class="breakdown-row"><div><div class="breakdown-name">Firm Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">undefined item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div><div class="breakdown-row"><div><div class="breakdown-name">Personal Legal Work</div><div class="breakdown-sub">0 item(s)</div></div><div class="breakdown-pct">0%</div></div></div>
@@ -2696,7 +2698,7 @@ Complete agreed filing / follow-up"></textarea>
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     }
     function setPersonalHubTab(tab) {
-      personalHubTab = ['tracking','journal','projects','professional','investments','life-register'].includes(tab) ? tab : 'tracking';
+      personalHubTab = ['tracking','journal','projects','investments','life-register'].includes(tab) ? tab : 'tracking';
       document.querySelectorAll('.personal-hub-tab').forEach(btn =>
         btn.classList.toggle('active', btn.dataset.personalTab === personalHubTab));
       renderPersonalHub();
@@ -2716,7 +2718,6 @@ Complete agreed filing / follow-up"></textarea>
       {key:'tracking',title:'Personal Tracking',body:'Use Tracking to monitor habits or measurable activities over time.',steps:['Create a tracker and give it a clear name.','Choose Daily completion for a habit, or Numerical measure when you want to record an amount.','For numerical trackers, add a unit such as cups, minutes or kilometres.','Record your daily result. Your recent entries appear beneath the tracker.','Use Rename or Delete to manage a tracker.']},
       {key:'journal',title:'Personal Journal',body:'Use Journal to keep dated reflections, experiences and lessons in one place.',steps:['Enter a title and write your reflection.','Add lessons or takeaways if you want to capture what the experience taught you.','Save the entry. Your saved entries appear below the writing area.','Use the entry actions to edit or delete an entry.']},
       {key:'projects',title:'Personal Projects',body:'Use Personal Projects for goals and undertakings outside your day-to-day work.',steps:['Create a project with a title and a short description.','Add a target date if the project has one.','Break the project into milestones or smaller tasks.','Tick milestones as you complete them.','Change the project status to Planned, Active, On Hold or Completed.']},
-      {key:'professional',title:'Professional Projects',body:'Use this area for independent professional, creative or business pursuits outside your legal-practice workflow.',steps:['Create a project and describe the outcome you are working towards.','Set a target date where useful.','Add milestones to break the work into manageable steps.','Mark milestones complete and update the project status as it progresses.']},
       {key:'basics',title:'Saving and managing your information',body:'Personal Life records are saved in this browser on this device.',steps:['Your entries are stored locally using browser storage; they are not automatically synced to another device.','Keep a separate backup if the information is important to you.','Deleting a tracker, journal entry or project removes that record from this app.','The Help button is available only in the Personal Life section.']}
     ];
     function renderPersonalHelp(query='') {
@@ -2742,7 +2743,7 @@ Complete agreed filing / follow-up"></textarea>
       else if (personalHubTab === 'journal') renderPersonalJournal(panel);
       else if (personalHubTab === 'investments') renderInvestments(panel);
       else if (personalHubTab === 'life-register') renderLifeRegister(panel);
-      else renderPersonalProjects(panel, personalHubTab === 'professional');
+      else renderPersonalProjects(panel, false);
     }
 
     function saveRegister(key, value){ savePersonalStore(key, value); }
@@ -2754,7 +2755,10 @@ Complete agreed filing / follow-up"></textarea>
         <div class="ph-card"><div class="ph-row"><h3>Professional events</h3><span class="ph-muted">${workActivities.length} records</span></div>${workActivities.map(a=>`<div class="ph-help-item"><b>${phEscape(a.title)}</b><div class="ph-muted">${phEscape(a.status)} · ${a.date?phEscape(a.date):'Date not supplied'}</div></div>`).join('')}</div>
         <div class="ph-card"><div class="ph-row"><h3>Firm operations</h3><span class="ph-muted">${firmProjects.length} projects</span></div>${firmProjects.map(x=>`<div class="ph-help-item"><b>${phEscape(x.title)}</b><div class="ph-muted">${phEscape(x.status)}</div><p>${phEscape(x.notes||'')}</p></div>`).join('')}</div>
         <div class="ph-card"><div class="ph-row"><h3>Professional project &amp; receivable</h3><span class="ph-muted">LEXIR</span></div>${professionalReceivables.map(r=>`<div class="ph-help-item"><b>${phEscape(r.project)}</b><div class="ph-muted">Counterparty: ${phEscape(r.counterparty)} · ${phEscape(r.status)}</div><div class="ph-muted">Amount: ${r.amount?phEscape(r.amount)+' '+phEscape(r.currency||''):'Not established'} · Received: ${r.received?phEscape(r.received):'Not established'} · Due: ${r.dueDate?phEscape(r.dueDate):'Not established'}</div><div class="ph-muted">Cash / non-cash benefits: ${phEscape(r.cashOrNonCash)}</div><p>${phEscape(r.notes)}</p></div>`).join('')}
-        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value="${phEscape(professionalReceivables[0]?.amount||'')}"><input id="lexCurrency" placeholder="Currency" value="${phEscape(professionalReceivables[0]?.currency||'')}"><input id="lexReceived" placeholder="Amount / benefits received" value="${phEscape(professionalReceivables[0]?.received||'')}"><input id="lexDue" type="date" value="${phEscape(professionalReceivables[0]?.dueDate||'')}"><select id="lexKind"><option ${professionalReceivables[0]?.cashOrNonCash==='Unknown'?'selected':''}>Unknown</option><option ${professionalReceivables[0]?.cashOrNonCash==='Cash'?'selected':''}>Cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Non-cash'?'selected':''}>Non-cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Both'?'selected':''}>Both</option></select><textarea id="lexNotes" placeholder="Notes">${phEscape(professionalReceivables[0]?.notes||'')}</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div>`;
+        <details><summary class="ph-secondary">Update LEXIR receivable details</summary><div class="ph-form"><input id="lexAmount" type="number" min="0" step="0.01" placeholder="Amount (leave blank if unknown)" value="${phEscape(professionalReceivables[0]?.amount||'')}"><input id="lexCurrency" placeholder="Currency" value="${phEscape(professionalReceivables[0]?.currency||'')}"><input id="lexReceived" placeholder="Amount / benefits received" value="${phEscape(professionalReceivables[0]?.received||'')}"><input id="lexDue" type="date" value="${phEscape(professionalReceivables[0]?.dueDate||'')}"><select id="lexKind"><option ${professionalReceivables[0]?.cashOrNonCash==='Unknown'?'selected':''}>Unknown</option><option ${professionalReceivables[0]?.cashOrNonCash==='Cash'?'selected':''}>Cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Non-cash'?'selected':''}>Non-cash</option><option ${professionalReceivables[0]?.cashOrNonCash==='Both'?'selected':''}>Both</option></select><textarea id="lexNotes" placeholder="Notes">${phEscape(professionalReceivables[0]?.notes||'')}</textarea><button class="ph-primary" onclick="updateLexirReceivable()">Save receivable</button></div></details></div>
+        <div class="ph-card"><div class="ph-row"><h3>Independent professional projects</h3><span class="ph-muted">${professionalProjects.length} projects</span></div>
+        <div class="ph-form"><input id="workProjectName" maxlength="100" placeholder="Project title"><textarea id="workProjectDesc" placeholder="Purpose, description or intended outcome"></textarea><input id="workProjectDate" type="date" aria-label="Target date (optional)"><button class="ph-primary" onclick="addWorkProfessionalProject()">Create professional project</button></div>
+        ${professionalProjects.length?professionalProjects.map(p=>`<div class="ph-help-item"><div class="ph-row"><b>${phEscape(p.title)}</b><span class="ph-muted">${phEscape(p.status||'Planned')}</span></div><p>${phEscape(p.description||'')}</p>${p.targetDate?`<div class="ph-muted">Target: ${phEscape(p.targetDate)}</div>`:''}<div class="ph-muted">Milestones: ${(p.milestones||[]).filter(m=>m.done).length}/${(p.milestones||[]).length} completed</div>${(p.milestones||[]).map((m,i)=>`<label class="ph-check"><input type="checkbox" ${m.done?'checked':''} onchange="toggleProjectMilestone(true,${p.id},${i},this.checked)"><span>${phEscape(m.title)}</span></label>`).join('')}<div class="ph-row"><input class="ph-inline-input" id="phMilestone-${p.id}" placeholder="Add milestone"><button class="ph-secondary" onclick="addProjectMilestone(true,${p.id})">+ Add</button></div><div class="ph-actions"><button class="ph-secondary" onclick="changeProjectStatus(true,${p.id})">Change status</button><button class="ph-secondary" onclick="editPersonalProject(true,${p.id})">Edit</button><button class="ph-secondary" onclick="deletePersonalProject(true,${p.id})">Delete</button></div></div>`).join(''):'<div class="ph-muted">No independent professional projects recorded yet.</div>'}</div>`;
     }
     function addCareerApplication(){const org=document.getElementById('appOrg').value.trim(),role=document.getElementById('appRole').value.trim();if(!org||!role){alert('Enter the organisation and role.');return;}careerApplications.push({id:'app-'+Date.now(),organisation:org,role,reference:document.getElementById('appRef').value,appliedDate:document.getElementById('appDate').value,status:document.getElementById('appStatus').value,dateNote:'',notes:document.getElementById('appNotes').value});saveRegister('am2pm_applications',careerApplications);renderWorkRegister();}
     function updateLexirReceivable(){const r=professionalReceivables[0];if(!r)return;r.amount=document.getElementById('lexAmount').value;r.currency=document.getElementById('lexCurrency').value;r.received=document.getElementById('lexReceived').value;r.dueDate=document.getElementById('lexDue').value;r.cashOrNonCash=document.getElementById('lexKind').value;r.notes=document.getElementById('lexNotes').value;saveRegister('am2pm_receivables',professionalReceivables);renderWorkRegister();}
@@ -2912,34 +2916,36 @@ Complete agreed filing / follow-up"></textarea>
       records.unshift({id:Date.now(),title,description:document.getElementById('phProjectDesc').value.trim(),targetDate:document.getElementById('phProjectDate').value,status:'Planned',milestones:[],createdAt:new Date().toISOString()});
       savePersonalStore(professional?'am2pm_professional_projects':'am2pm_personal_projects',records);renderPersonalHub();
     }
+    function addWorkProfessionalProject(){const title=document.getElementById('workProjectName').value.trim();if(!title)return alert('Enter a project title.');professionalProjects.unshift({id:Date.now(),title,description:document.getElementById('workProjectDesc').value.trim(),targetDate:document.getElementById('workProjectDate').value,status:'Planned',milestones:[],createdAt:new Date().toISOString()});savePersonalStore('am2pm_professional_projects',professionalProjects);renderWorkRegister();}
+    function refreshProjectView(professional){if(professional)renderWorkRegister();else renderPersonalHub();}
     function getProjectRecords(professional){return professional?professionalProjects:personalProjects;}
     function saveProjectRecords(professional,records){if(professional)professionalProjects=records;else personalProjects=records;savePersonalStore(professional?'am2pm_professional_projects':'am2pm_personal_projects',records);}
     function addProjectMilestone(professional,id) {
       const p=getProjectRecords(professional).find(x=>x.id===id);const input=document.getElementById(`phMilestone-${id}`);
       if(!p||!input||!input.value.trim())return;
       p.milestones=p.milestones||[];p.milestones.push({title:input.value.trim(),done:false});
-      saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+      saveProjectRecords(professional,getProjectRecords(professional));refreshProjectView(professional);
     }
     function toggleProjectMilestone(professional,id,index,done) {
       const p=getProjectRecords(professional).find(x=>x.id===id);if(!p||!p.milestones||!p.milestones[index])return;
-      p.milestones[index].done=done;saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+      p.milestones[index].done=done;saveProjectRecords(professional,getProjectRecords(professional));refreshProjectView(professional);
     }
     function changeProjectStatus(professional,id) {
       const p=getProjectRecords(professional).find(x=>x.id===id);if(!p)return;
       const statuses=['Planned','Active','On Hold','Completed'];
       const current=statuses.indexOf(p.status||'Planned');
-      p.status=statuses[(current+1)%statuses.length];saveProjectRecords(professional,getProjectRecords(professional));renderPersonalHub();
+      p.status=statuses[(current+1)%statuses.length];saveProjectRecords(professional,getProjectRecords(professional));refreshProjectView(professional);
     }
     function editPersonalProject(professional,id) {
       const records=getProjectRecords(professional);const p=records.find(x=>x.id===id);if(!p)return;
       const title=prompt('Project title:',p.title);if(title===null)return;
       const description=prompt('Project description:',p.description||'');if(description===null)return;
       if(!title.trim())return alert('Project title cannot be blank.');
-      p.title=title.trim();p.description=description.trim();saveProjectRecords(professional,records);renderPersonalHub();
+      p.title=title.trim();p.description=description.trim();saveProjectRecords(professional,records);refreshProjectView(professional);
     }
     function deletePersonalProject(professional,id) {
       if(!confirm('Delete this project and its milestones?'))return;
-      saveProjectRecords(professional,getProjectRecords(professional).filter(p=>p.id!==id));renderPersonalHub();
+      saveProjectRecords(professional,getProjectRecords(professional).filter(p=>p.id!==id));refreshProjectView(professional);
     }
 
     function renderPersonalToday() {
